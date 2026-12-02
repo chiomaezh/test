@@ -346,8 +346,8 @@ html.lb-open.lb-pagelight,html.lb-open.lb-pagelight body{background:#FAFBE3}
 @media(max-width:1000px){.pw-ph{display:inline}}
 @media(max-width:1000px){.strip .s2,#wall .lb-pw{white-space:nowrap}}
 @media(max-width:460px){.strip .s2,#wall .lb-pw{font-size:min(12.5px,calc((100vw - 111px)/25.2));letter-spacing:.08em}}   /* the longer line shrinks just enough to fit beside Menu */
-#wall .wall-form .lb-q{margin-top:9px}   /* 1.5x the gap above it */
-@media(max-width:1000px){#wall .wall-form .lb-q{margin-top:6px}}
+#wall .wall-form .lb-q{margin-top:30px}   /* gap above the question: 18px + 30px (1.8x the previous 27px) */
+@media(max-width:1000px){#wall .wall-form .lb-q{margin-top:20px}}   /* phone: 12px + 20px (1.8x the previous 18px) */
 #wall .menu-btn{position:static;transform:none;color:var(--lb-fg)}
 html.wall-open,html.wall-open body{overflow:hidden;background:#170006}
 html.wall-open body>*:not(#wall){visibility:hidden}   /* page hidden behind, so the colour is one even layer all the way to the device edges, as on the homepage */
@@ -388,7 +388,7 @@ html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
   .lb-d{display:none}
   .lb-star{width:min(13.65vw,56px)}
   .lb-desc2{display:none}
-  .wall-in{left:var(--gutter);width:67.32vw;top:96px;transform:none}   /* phone: starts under the logo, like the text on the homepage */
+  .wall-in{left:var(--gutter);width:67.32vw;top:71px;transform:none}   /* phone: starts under the logo, like the text on the homepage */
   #wall .wall-form .lb-step{gap:12px}
   .wall-sub{margin-bottom:18px}
   .lightbox-overlay{overscroll-behavior:none}
@@ -500,8 +500,8 @@ html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
     <div class="lb-left"><div class="lb-logo">+bureau</div></div>
     <div class="lb-stage"></div>
     <div class="wall-in">
-      <p class="wall-msg">You’ve reached this week’s search limit.<br>Searches renew on Sunday 00:00 (your time).</p>
-      <p class="wall-sub">Register your interest in a paid membership for unlimited searches.</p>
+      <p class="wall-msg">You’ve reached your weekly search limit.<br>Searches renew on Sunday 00:00 (your time).</p>
+      <p class="wall-sub">Register your interest in the paid membership for unlimited searches. Coming soon.</p>
       <form class="lb-form wall-form" id="wallForm" autocomplete="on"><fieldset class="lb-step"><input type="email" name="email" id="wallEmail" placeholder="email" autocomplete="email" aria-label="Email" autocapitalize="none" spellcheck="false" inputmode="email" required><div class="lb-q" id="wallQ">Are you a business or an individual?</div><div class="lb-choices" role="radiogroup" aria-labelledby="wallQ"><label class="lb-choice"><input type="radio" name="wkind" value="business" required checked><span>business</span></label><label class="lb-choice"><input type="radio" name="wkind" value="individual"><span>individual</span></label></div><input type="text" name="company" id="wallName" placeholder="company name" autocomplete="organization" aria-label="Company name" required><div class="lb-row"><button type="submit" class="lb-go lb-submit">sign up →</button></div></fieldset></form>
       <p class="wall-thanks" id="wallThanks" hidden>Thank you, we’ll be in touch.</p>
     </div>
@@ -509,7 +509,7 @@ html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
   </div>
   <div class="lb-foot">
     <div>
-      <p>+bureau is a directory curated by SABI<br class="br-ph"> for the world of consumer enterprise and luxury.<br>Selected by hand, not exhaustive.</p>
+      <p>A directory curated by SABI<br class="br-ph"> for the world of consumer enterprise and luxury.<br>Selected by hand, not exhaustive.</p>
       <p class="c">© 2026 SABI LDN</p>
     </div>
   </div>
@@ -517,7 +517,7 @@ html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
 
 <footer class="foot">
   <div>
-    <p>+bureau is a directory curated by SABI<br class="br-ph"> for the world of consumer enterprise and luxury.<br>Selected by hand, not exhaustive.</p>
+    <p>A directory curated by SABI<br class="br-ph"> for the world of consumer enterprise and luxury.<br>Selected by hand, not exhaustive.</p>
     <p class="c">© 2026 SABI LDN</p>
   </div>
 </footer>
