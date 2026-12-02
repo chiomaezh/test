@@ -337,18 +337,17 @@ html.lb-open.lb-pagelight,html.lb-open.lb-pagelight body{background:#FAFBE3}
 .lb-item.sel .lb-name{background-size:100% 1px}
 .lb-login-li{display:block}
 .lb-desc.on{opacity:1}
-/* weekly search limit: same lightbox as the homepage, 85% opaque, with a short message and a membership sign-up */
-#wall{--lb-bg:rgba(23,0,6,.85);--lb-fg:#FAFBE3;--lb-line:rgba(250,251,227,.35)}
-#wall.lb-light{--lb-bg:rgba(250,251,227,.85);--lb-fg:var(--text);--lb-line:rgba(33,29,29,.35)}
+/* weekly search limit: same lightbox as the homepage, 96% opaque, with a short message and a membership sign-up */
+#wall{--lb-bg:rgba(23,0,6,.96);--lb-fg:#FAFBE3;--lb-line:rgba(250,251,227,.35)}
+#wall.lb-light{--lb-bg:#FAFBE3;--lb-fg:var(--text);--lb-line:rgba(33,29,29,.35)}
 @media(min-width:1001px){#wall .lb-top .lb-pw{margin-right:54px}}   /* the Menu button is a little narrower than Close, so this keeps "powered by" exactly where it is on the homepage */
 #wall .menu-btn{position:static;transform:none;color:var(--lb-fg)}
-html.wall-open,html.wall-open body{overflow:hidden}
-html.wall-open{background:#170006}
-#wall .lb-top,#wall .lb-foot{background:transparent}   /* the overlay itself is the 85% layer; a second one here would show as a darker band */
-html.wall-open .strip{visibility:hidden}   /* the page's own wine top strip would show through as a darker band */   /* the colour also fills behind the browser bars, as on the homepage */
-html.wall-open.wall-light{background:#FAFBE3}
+html.wall-open,html.wall-open body{overflow:hidden;background:#170006}
+html.wall-open body>*:not(#wall){visibility:hidden}   /* page hidden behind, so the colour is one even layer all the way to the device edges, as on the homepage */
+#wall .lb-top,#wall .lb-foot{background:transparent}   /* the overlay itself is the translucent layer; a second one here would show as a darker band */   /* the colour also fills behind the browser bars, as on the homepage */
+html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
 .wall-in{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30ch;font-family:var(--font-body);font-weight:300;font-size:15px}
-.wall-msg{font-family:var(--font-body);font-weight:400;font-size:17px;line-height:1.5;font-style:normal;margin:0 0 10px}   /* the footer text size (15px) + 2px */
+.wall-msg{width:max-content;max-width:calc(100vw - 2*var(--gutter));font-family:var(--font-body);font-weight:400;font-size:17px;line-height:1.5;font-style:normal;margin:0 0 10px}   /* the footer text size (15px) + 2px */
 .wall-sub{font-family:var(--font-body);font-weight:300;font-style:italic;font-size:15px;line-height:1.5;margin:0 0 24px}
 #wall .wall-form{position:static;left:auto;top:auto;transform:none;width:auto}
 .wall-thanks{font-family:var(--font-body);font-weight:400;font-size:17px;line-height:1.5;margin:0}
@@ -494,7 +493,7 @@ html.wall-open.wall-light{background:#FAFBE3}
     <div class="lb-left"><div class="lb-logo">+bureau</div></div>
     <div class="lb-stage"></div>
     <div class="wall-in">
-      <p class="wall-msg">You’ve reached this week’s search limit. Searches renew on Sunday.</p>
+      <p class="wall-msg">You’ve reached this week’s search limit.<br>Searches renew on Sunday 00:00 (your time).</p>
       <p class="wall-sub">Register your interest in a paid membership for unlimited searches.</p>
       <form class="lb-form wall-form" id="wallForm" autocomplete="on"><fieldset class="lb-step"><input type="email" name="email" id="wallEmail" placeholder="email" autocomplete="email" aria-label="Email" autocapitalize="none" spellcheck="false" inputmode="email" required><div class="lb-q" id="wallQ">Are you a business or an individual?</div><div class="lb-choices" role="radiogroup" aria-labelledby="wallQ"><label class="lb-choice"><input type="radio" name="wkind" value="business" required checked><span>business</span></label><label class="lb-choice"><input type="radio" name="wkind" value="individual"><span>individual</span></label></div><input type="text" name="company" id="wallName" placeholder="company name" autocomplete="organization" aria-label="Company name" required><div class="lb-row"><button type="submit" class="lb-go lb-submit">sign up →</button></div></fieldset></form>
       <p class="wall-thanks" id="wallThanks" hidden>Thank you, we’ll be in touch.</p>
