@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* arriving on the homepage: show the lightbox straight away, before the sheet has loaded */(function(){var h=location.hash;if(h===""||h==="#"||h==="#/"||h==="#/home"){var d=document.documentElement;d.classList.add("lb-boot","lb-open");try{if(localStorage.getItem("bureau.lbMode")==="light")d.classList.add("lb-pagelight")}catch(e){}}})()</script>
+<script>/* arriving on the homepage: show the lightbox straight away, before the sheet has loaded */(function(){var h=location.hash;if(h===""||h==="#"||h==="#/"||h==="#/home"){var d=document.documentElement;d.classList.add("lb-boot","lb-open");d.classList.add("lb-pagelight")}})()</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#170006" id="themeColor" />
@@ -342,8 +342,11 @@ html.lb-open.lb-pagelight,html.lb-open.lb-pagelight body{background:#FAFBE3}
 #wall.lb-light{--lb-bg:rgba(250,251,227,.85);--lb-fg:var(--text);--lb-line:rgba(33,29,29,.35)}
 @media(min-width:1001px){#wall .lb-top .lb-pw{margin-right:54px}}   /* the Menu button is a little narrower than Close, so this keeps "powered by" exactly where it is on the homepage */
 #wall .menu-btn{position:static;transform:none;color:var(--lb-fg)}
-html.wall-open,html.wall-open body{overflow:hidden;background:#170006}   /* the colour also fills behind the browser bars, as on the homepage */
-html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
+html.wall-open,html.wall-open body{overflow:hidden}
+html.wall-open{background:#170006}
+#wall .lb-top,#wall .lb-foot{background:transparent}   /* the overlay itself is the 85% layer; a second one here would show as a darker band */
+html.wall-open .strip{visibility:hidden}   /* the page's own wine top strip would show through as a darker band */   /* the colour also fills behind the browser bars, as on the homepage */
+html.wall-open.wall-light{background:#FAFBE3}
 .wall-in{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30ch;font-family:var(--font-body);font-weight:300;font-size:15px}
 .wall-msg{font-family:var(--font-body);font-weight:400;font-size:17px;line-height:1.5;font-style:normal;margin:0 0 10px}   /* the footer text size (15px) + 2px */
 .wall-sub{font-family:var(--font-body);font-weight:300;font-style:italic;font-size:15px;line-height:1.5;margin:0 0 24px}
@@ -779,15 +782,14 @@ function showWall(on){
   var w=$('wall'); w.classList.toggle('on',on); w.setAttribute('aria-hidden',on?'false':'true');
   document.documentElement.classList.toggle('wall-open',on); clearInterval(wallT);
   if(on){
-    try{ wallLight(localStorage.getItem('bureau.lbMode')==='light') }catch(e){ wallLight(false) }
+    wallLight(false);   /* the limit lightbox always opens wine */
     $('wallForm').hidden=false; $('wallThanks').hidden=true; $('wallForm').reset(); $('wallName').placeholder='company name'; $('wallName').setAttribute('aria-label','Company name');
     wallTick(); wallT=setInterval(wallTick,1000); alignMark('wallMenu'); setTimeout(function(){ w.focus({preventScroll:true}) },60);
   }
 }
 $('wallMenu').addEventListener('click',openHome);
 $('wallMode').addEventListener('click',function(){
-  var light=!$('wall').classList.contains('lb-light'); wallLight(light);
-  try{ localStorage.setItem('bureau.lbMode',light?'light':'dark') }catch(e){}
+  wallLight(!$('wall').classList.contains('lb-light'));
 });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&$('wall').classList.contains('on')){ if(location.hash==='#/limit') location.hash=DIR; else showWall(false) } });
 [].forEach.call(document.querySelectorAll('#wallForm input[name="wkind"]'),function(r){   /* the name field follows the choice, as in create an account */
@@ -1121,7 +1123,7 @@ function showHome(on){
   else { lbPin=null; $('lbDesc').classList.remove('on'); if(window.lbClearSel) lbClearSel(); var mb=$('menuBtn'); if(mb) try{mb.focus({preventScroll:true})}catch(e){} window.dispatchEvent(new Event('scroll')); }
 }
 (function(){
-  try{ if(localStorage.getItem('bureau.lbMode')==='light') $('home').classList.add('lb-light') }catch(e){}
+  $('home').classList.add('lb-light');   /* the homepage always opens paper white */
   alignClose();
   if(document.documentElement.classList.contains('lb-boot')){ lbMode($('home').classList.contains('lb-light')); try{tickClock()}catch(e){} }   /* lightbox already showing while the sheet loads */
   $('home').addEventListener('pointermove',function(e){
@@ -1135,7 +1137,6 @@ function showHome(on){
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&$('home').classList.contains('on')) closeHome() });
   $('lbMode').addEventListener('click',function(){
     var light=!$('home').classList.contains('lb-light'); lbMode(light);
-    try{ localStorage.setItem('bureau.lbMode',light?'light':'dark') }catch(e){}
   });
   /* hovering (or focusing) a menu item shows what it is */
   var d=$('lbDesc');
