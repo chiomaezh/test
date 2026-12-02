@@ -341,6 +341,13 @@ html.lb-open.lb-pagelight,html.lb-open.lb-pagelight body{background:#FAFBE3}
 #wall{--lb-bg:rgba(23,0,6,.96);--lb-fg:#FAFBE3;--lb-line:rgba(250,251,227,.35)}
 #wall.lb-light{--lb-bg:#FAFBE3;--lb-fg:var(--text);--lb-line:rgba(33,29,29,.35)}
 @media(min-width:1001px){#wall .lb-top .lb-pw{margin-right:54px}}   /* the Menu button is a little narrower than Close, so this keeps "powered by" exactly where it is on the homepage */
+/* phone / tablet: the strip reads "The Directory, powered by sabi.london" */
+.pw-ph{display:none}
+@media(max-width:1000px){.pw-ph{display:inline}}
+@media(max-width:1000px){.strip .s2,#wall .lb-pw{white-space:nowrap}}
+@media(max-width:460px){.strip .s2,#wall .lb-pw{font-size:min(12.5px,calc((100vw - 111px)/25.2));letter-spacing:.08em}}   /* the longer line shrinks just enough to fit beside Menu */
+#wall .wall-form .lb-q{margin-top:9px}   /* 1.5x the gap above it */
+@media(max-width:1000px){#wall .wall-form .lb-q{margin-top:6px}}
 #wall .menu-btn{position:static;transform:none;color:var(--lb-fg)}
 html.wall-open,html.wall-open body{overflow:hidden;background:#170006}
 html.wall-open body>*:not(#wall){visibility:hidden}   /* page hidden behind, so the colour is one even layer all the way to the device edges, as on the homepage */
@@ -404,7 +411,7 @@ html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
 </head>
 <body>
 
-<div class="strip"><span class="s1">A curated directory<span class="ph-x"> for consumer enterprise and luxury</span></span><span class="s2">Powered by <a href="https://www.sabi.london" target="_blank" rel="noopener">sabi.london</a></span><button type="button" class="menu-btn" id="menuBtn" aria-haspopup="dialog" aria-controls="home"><span>Menu</span><i aria-hidden="true">+</i></button></div>
+<div class="strip"><span class="s1">A curated directory<span class="ph-x"> for consumer enterprise and luxury</span></span><span class="s2"><span class="pw-ph">The Directory, </span>Powered by <a href="https://www.sabi.london" target="_blank" rel="noopener">sabi.london</a></span><button type="button" class="menu-btn" id="menuBtn" aria-haspopup="dialog" aria-controls="home"><span>Menu</span><i aria-hidden="true">+</i></button></div>
 
 <header class="head">
   <a class="logo" href="#/" aria-label="+bureau">+bureau</a>
@@ -486,7 +493,7 @@ html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
 <div class="lightbox-overlay" id="wall" tabindex="-1" role="dialog" aria-modal="true" aria-label="Search limit" aria-hidden="true">
   <div class="lb-top">
     <span class="lb-tag">A resource for consumer enterprise and luxury</span>
-    <span class="lb-pw">Powered by <a href="https://www.sabi.london" target="_blank" rel="noopener">sabi.london</a></span>
+    <span class="lb-pw"><span class="pw-ph">The Directory, </span>Powered by <a href="https://www.sabi.london" target="_blank" rel="noopener">sabi.london</a></span>
     <button type="button" class="menu-btn" id="wallMenu"><span>Menu</span><i aria-hidden="true">+</i></button>
   </div>
   <div class="lb-body">
