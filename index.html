@@ -294,7 +294,8 @@ html.lb-open.lb-pagelight,html.lb-open.lb-pagelight body{background:#FAFBE3}
 @keyframes lbSpin{to{transform:rotate(360deg)}}
 .lb-desc{position:absolute;left:50%;top:50%;transform:translateY(-50%);width:30ch;min-height:16em;display:flex;flex-direction:column;justify-content:center;text-align:left;color:var(--lb-fg);font-style:italic;font-family:var(--font-body);font-weight:300;font-size:15px;line-height:1.5;opacity:0;transition:opacity .25s ease;pointer-events:none}
 #lbDescT{display:block}
-.lb-desc.just{left:var(--gutter);top:auto;transform:none;bottom:var(--ab-bottom,40%);width:36ch;min-height:0;justify-content:flex-end}   /* PC: the About text sits a good distance above the menu (set in placeAbout) */
+.lb-nw{white-space:nowrap}
+.lb-desc.just{left:var(--gutter);top:auto;transform:none;bottom:var(--ab-bottom,40%);width:var(--ab-w,36ch);min-height:0;justify-content:flex-end}   /* PC: the About text sits a good distance above the menu (set in placeAbout) */
 .lb-desc.just #lbDescT{text-align:justify;hyphens:auto}
 .lb-go{display:inline-block;margin-top:14px;font-family:var(--font-mono);font-style:normal;font-weight:300;font-size:12px;letter-spacing:1.4px;text-transform:lowercase;text-decoration:underline;text-underline-offset:3px}
 .lb-go[hidden]{display:none}
@@ -350,13 +351,20 @@ html.lb-open.lb-pagelight,html.lb-open.lb-pagelight body{background:#FAFBE3}
 @media(max-width:1000px){#wall .wall-form .lb-q{margin-top:20px}}   /* phone: 12px + 20px (1.8x the previous 18px) */
 #wall .menu-btn{position:static;transform:none;color:var(--lb-fg)}
 html.wall-open,html.wall-open body{overflow:hidden;background:#170006}
-html.wall-open body>*:not(#wall){visibility:hidden}   /* page hidden behind, so the colour is one even layer all the way to the device edges, as on the homepage */
+html.wall-open body>*:not(#wall):not(.sabi-cursor):not(.sabi-note),html.wall-open .strip,html.wall-open .strip *{visibility:hidden!important}   /* page hidden behind, so the colour is one even layer all the way to the device edges, as on the homepage */
 #wall .lb-top,#wall .lb-foot{background:transparent}   /* the overlay itself is the translucent layer; a second one here would show as a darker band */   /* the colour also fills behind the browser bars, as on the homepage */
 html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
 .wall-in{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30ch;font-family:var(--font-body);font-weight:300;font-size:15px}
-.wall-msg{width:max-content;max-width:calc(100vw - 2*var(--gutter));font-family:var(--font-body);font-weight:400;font-size:17px;line-height:1.5;font-style:normal;margin:0 0 10px}   /* the footer text size (15px) + 2px */
+.wall-msg{width:max-content;max-width:calc(100vw - 2*var(--gutter));font-family:var(--font-body);font-weight:400;font-size:16px;line-height:1.5;font-style:normal;margin:0 0 10px}   /* the footer text size (15px) + 2px */
 .wall-sub{font-family:var(--font-body);font-weight:300;font-style:italic;font-size:15px;line-height:1.5;margin:0 0 24px}
 #wall .wall-form{position:static;left:auto;top:auto;transform:none;width:auto}
+@media(min-width:1001px){   /* PC: two blocks that meet at the centre of the page. Text on the left, form on the right, tops aligned, the form centred vertically */
+  .wall-in{left:0;top:0;right:0;bottom:0;width:auto;transform:none;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-content:center;align-items:start}
+  .wall-text{justify-self:end;text-align:left}
+  .wall-sub{width:0;min-width:100%}   /* the italic line takes the width of the message above, so it sets in two lines */
+  #wall .wall-form{justify-self:start;width:30ch}
+  .wall-thanks{grid-column:2;grid-row:1;justify-self:start}
+}
 .wall-thanks{font-family:var(--font-body);font-weight:400;font-size:17px;line-height:1.5;margin:0}
 .lb-desc.on a.lb-mail{pointer-events:auto;font-style:normal;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .lb-nav{align-self:start;display:flex;justify-content:center;padding-top:20px}
@@ -473,7 +481,7 @@ html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
         <li><button type="button" class="lb-item" id="lbDir" data-desc="A curated directory of people, companies, services and resources to support consumer brands in the masstige to luxury segment."><span class="lb-name">Directory</span></button><p class="lb-d">Find companies, services and resources across consumer enterprise and luxury.</p></li>
         <li><button type="button" class="lb-item" id="lbCal" aria-disabled="true" data-desc="A calendar for the major global events and key dates across the consumer industries."><span class="lb-name">Calendar</span><span class="lb-meta">Coming soon</span></button><p class="lb-d">A calendar of the industry’s events, launches and key dates.</p></li>
         <li class="lb-login-li"><button type="button" class="lb-item lb-loginitem" id="lbLogin3"><span class="lb-name">Log in</span></button></li>
-        <li><button type="button" class="lb-item" id="lbContact" data-desc="Send enquiries and feedback to office@sabi.london"><span class="lb-name">Contact</span></button></li>
+        <li><button type="button" class="lb-item" id="lbContact" data-desc="Send questions, feedback, and support queries to office@sabi.london"><span class="lb-name">Contact</span></button></li>
       </ul>
     </div>
     <div class="lb-stage"><div class="lb-star" id="lbStar" aria-hidden="true"></div></div>
@@ -501,8 +509,8 @@ html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
     <div class="lb-left"><div class="lb-logo">+bureau</div></div>
     <div class="lb-stage"></div>
     <div class="wall-in">
-      <p class="wall-msg">You’ve reached your weekly search limit.<br>Searches renew on Sunday 00:00 (your time).</p>
-      <p class="wall-sub">Register your interest in the paid membership for unlimited searches. Coming soon.</p>
+      <div class="wall-text"><p class="wall-msg">You’ve reached your weekly search limit.<br>Searches renew on Sundays 00:00 (your time).</p>
+      <p class="wall-sub">Register your interest in the paid membership for unlimited searches. Coming soon.</p></div>
       <form class="lb-form wall-form" id="wallForm" autocomplete="on"><fieldset class="lb-step"><input type="email" name="email" id="wallEmail" placeholder="email" autocomplete="email" aria-label="Email" autocapitalize="none" spellcheck="false" inputmode="email" required><div class="lb-q" id="wallQ">Are you a business or an individual?</div><div class="lb-choices" role="radiogroup" aria-labelledby="wallQ"><label class="lb-choice"><input type="radio" name="wkind" value="business" required checked><span>business</span></label><label class="lb-choice"><input type="radio" name="wkind" value="individual"><span>individual</span></label></div><input type="text" name="company" id="wallName" placeholder="company name" autocomplete="organization" aria-label="Company name" required><div class="lb-row"><button type="submit" class="lb-go lb-submit">sign up →</button></div></fieldset></form>
       <p class="wall-thanks" id="wallThanks" hidden>Thank you, we’ll be in touch.</p>
     </div>
@@ -1011,7 +1019,9 @@ function floatStep(t){
       return;
     }
     if(o[0]==='#lbForm'){   /* the form is the same: a box per field and per word, not one big rectangle */
-      [].forEach.call(n.querySelectorAll('input,.lb-submit,.lb-or,.lb-q,.lb-choice span'),function(c){ if(getComputedStyle(c).visibility==='hidden') return; var cr=c.getBoundingClientRect(); if(cr.width>1&&cr.height>1) obs.push({l:cr.left,r:cr.right,t:cr.top,b:cr.bottom,p:o[1]}) });
+      [].forEach.call(n.querySelectorAll('input,.lb-submit,.lb-or,.lb-q,.lb-choice span'),function(c){ if(getComputedStyle(c).visibility==='hidden') return; var cr=c.getBoundingClientRect(); if(!(cr.width>1&&cr.height>1)) return;
+        var t=cr.top; if(c.tagName==='INPUT'&&c.type!=='radio'&&c.type!=='checkbox') t=Math.max(cr.top,cr.bottom-parseFloat(getComputedStyle(c).fontSize)*1.9);   /* a text field is only a band: its line plus the height of its text, not the whole tall box */
+        obs.push({l:cr.left,r:cr.right,t:t,b:cr.bottom,p:o[1]}) });
       return;
     }
     q=n.getBoundingClientRect(); if(q.width>0) obs.push({l:q.left,r:q.right,t:q.top,b:q.bottom,p:o[1]});
@@ -1021,7 +1031,7 @@ function floatStep(t){
     [].forEach.call(document.querySelectorAll('.lb-menu .lb-name'),function(n){ var q=n.getBoundingClientRect(); if(q.width>0) obs.push({l:q.left,r:q.right,t:q.top,b:q.bottom,p:wide?22:16}) });
     [].forEach.call(document.querySelectorAll('.lb-menu .lb-meta'),function(n){ if(parseFloat(getComputedStyle(n).opacity)<.05) return; var q=n.getBoundingClientRect(); if(q.width>0) obs.push({l:q.left,r:q.right,t:q.top,b:q.bottom,p:wide?22:16}) });
   }
-  obs.forEach(function(o){ o.p*=.1225 });   /* the gap it keeps from things it rebounds off: 65% smaller, twice (so 12% of the original) */
+  obs.forEach(function(o){ o.p*=.06125 });   /* the gap it keeps from things it rebounds off: half of what it was */
   /* if words appear over the star, which side to leave by: the nearest side that is still inside the space (so it can never be pinned against an edge behind the words) */
   function exitSide(o,ax,ay,need){
     var c=[[-1,0,ax-(o.l-need),o.l-need>=sx+x0],[1,0,(o.r+need)-ax,o.r+need<=sx+x1],[0,-1,ay-(o.t-need),o.t-need>=sy+y0],[0,1,(o.b+need)-ay,o.b+need<=sy+y1]], best=null;
@@ -1151,7 +1161,9 @@ function showHome(on){
   function descText(el,b){   /* the email in the Contact text is a mail link */
     var t=b.getAttribute('data-desc'), m='office@sabi.london', i=t.indexOf(m);
     if(i<0){ el.textContent=t; return }
-    el.textContent=t.slice(0,i); var a=document.createElement('a'); a.className='lb-mail'; a.href='mailto:'+m; a.textContent=m; el.appendChild(a);
+    /* the sentence stays on one line, the email goes on the line below */
+    el.textContent=''; var pre=document.createElement('span'); pre.className='lb-nw'; pre.textContent=t.slice(0,i).replace(/\s+$/,''); el.appendChild(pre); el.appendChild(document.createElement('br'));
+    var a=document.createElement('a'); a.className='lb-mail'; a.href='mailto:'+m; a.textContent=m; el.appendChild(a);
   }
   function showDesc(b){
     descText($('lbDescT'),b);
@@ -1160,10 +1172,15 @@ function showHome(on){
     d.classList.add('on'); placeAbout();
   }
   function placeAbout(){
-    if(narrow()||!d.classList.contains('just')){ d.style.removeProperty('--ab-bottom'); return }
-    var body=document.querySelector('.lb-body').getBoundingClientRect(), mt=document.querySelector('.lb-menu').getBoundingClientRect().top, lg=document.querySelector('.lb-logo').getBoundingClientRect().bottom, th=$('lbDescT').offsetHeight;
-    var gap=Math.max(24,Math.min(55,mt-th-lg-16));
-    d.style.setProperty('--ab-bottom',Math.round(body.bottom-mt+gap)+'px');
+    if(narrow()||!d.classList.contains('just')){ d.style.removeProperty('--ab-bottom'); d.style.removeProperty('--ab-w'); return }
+    /* the paragraph is centred in the space between the logo and the top of the menu; if that space is tight (short window,
+       five menu links) the box widens a little, up to 48ch, so it sets in fewer lines and still has air above and below */
+    var body=document.querySelector('.lb-body').getBoundingClientRect(), mt=document.querySelector('.lb-menu').getBoundingClientRect().top, lg=document.querySelector('.lb-logo').getBoundingClientRect().bottom;
+    var w=36, th; d.style.setProperty('--ab-w',w+'ch');
+    th=$('lbDescT').offsetHeight;
+    while(w<48 && (mt-lg-th)<56){ w+=2; d.style.setProperty('--ab-w',w+'ch'); th=$('lbDescT').offsetHeight }
+    var free=Math.max(0,mt-lg-th);
+    d.style.setProperty('--ab-bottom',Math.round(body.bottom-mt+free/2)+'px');
   }
   addEventListener('resize',placeAbout);
   var d2=$('lbDesc2');
