@@ -999,6 +999,20 @@ function edgeOut(o,ax,ay){   /* unit direction and distance to the nearest side 
   for(var i=1;i<4;i++) if(c[i][2]<m[2]) m=c[i];
   return m;
 }
+var textCtx=null;
+function textRect(c){   /* where the words inside a text field actually are (what is typed, or the placeholder when it is empty) */
+  try{
+    var v=c.value||c.placeholder||''; if(!v) return null;
+    if(!textCtx) textCtx=document.createElement('canvas').getContext('2d');
+    var cs=getComputedStyle(c), cr=c.getBoundingClientRect(), fs=parseFloat(cs.fontSize)||16, ls=parseFloat(cs.letterSpacing)||0;
+    textCtx.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+    var txt=(c.type==='password'&&c.value)?new Array(c.value.length+1).join('\u2022'):v;
+    var w=textCtx.measureText(txt).width+ls*txt.length, pl=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.borderLeftWidth)||0);
+    var pt=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.borderTopWidth)||0), pb=(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.borderBottomWidth)||0);
+    var th=fs*1.3, tt=cr.top+pt+(cr.height-pt-pb-th)/2;
+    return {l:cr.left+pl,r:cr.left+pl+w,t:tt,b:tt+th};
+  }catch(e){ return null }
+}
 function floatStep(t){
   var el=$('lbStar'), st=document.querySelector('.lb-stage'), sr=st.getBoundingClientRect(), sz=el.offsetWidth, rad=sz/2;
   var wide=innerWidth>1000, area=document.querySelector('.lb-body').getBoundingClientRect();   /* PC and phone: the whole space between the top and footer lines, edge to edge */
@@ -1018,10 +1032,18 @@ function floatStep(t){
         [].forEach.call(rg.getClientRects(),function(cr){ if(cr.width>1&&cr.height>1) obs.push({l:cr.left,r:cr.right,t:cr.top,b:cr.bottom,p:o[1]}) }) });
       return;
     }
-    if(o[0]==='#lbForm'){   /* the form is the same: a box per field and per word, not one big rectangle */
-      [].forEach.call(n.querySelectorAll('input,.lb-submit,.lb-or,.lb-q,.lb-choice span'),function(c){ if(getComputedStyle(c).visibility==='hidden') return; var cr=c.getBoundingClientRect(); if(!(cr.width>1&&cr.height>1)) return;
-        var t=cr.top; if(c.tagName==='INPUT'&&c.type!=='radio'&&c.type!=='checkbox') t=Math.max(cr.top,cr.bottom-parseFloat(getComputedStyle(c).fontSize)*1.9);   /* a text field is only a band: its line plus the height of its text, not the whole tall box */
-        obs.push({l:cr.left,r:cr.right,t:t,b:cr.bottom,p:o[1]}) });
+    if(o[0]==='#lbForm'){   /* the form is the same: each field is just its line plus whatever is written in it (typed text, or the placeholder when empty); each question / word is its own tight box */
+      [].forEach.call(n.querySelectorAll('input:not([type=radio]):not([type=checkbox]),.lb-submit,.lb-or,.lb-q,.lb-choice span,.lb-eye'),function(c){
+        if(getComputedStyle(c).visibility==='hidden') return;
+        var cr=c.getBoundingClientRect(); if(cr.width<=1||cr.height<=1) return;
+        if(c.tagName==='INPUT'){
+          obs.push({l:cr.left,r:cr.right,t:cr.bottom-1.5,b:cr.bottom,p:o[1]});   /* the field's line */
+          var tr=textRect(c); if(tr) obs.push({l:tr.l,r:tr.r,t:tr.t,b:tr.b,p:o[1]});
+        } else {
+          var rg=document.createRange(); rg.selectNodeContents(c);
+          [].forEach.call(rg.getClientRects(),function(r){ if(r.width>1&&r.height>1) obs.push({l:r.left,r:r.right,t:r.top,b:r.bottom,p:o[1]}) });
+        }
+      });
       return;
     }
     q=n.getBoundingClientRect(); if(q.width>0) obs.push({l:q.left,r:q.right,t:q.top,b:q.bottom,p:o[1]});
