@@ -166,32 +166,41 @@ body.is-search main,body.is-search .view.on{min-height:0}
 .p-note.on{opacity:.7}
 .p-note.err{color:var(--err,#2E000D)}   /* save limit reached: same note, error colour */
 .p-act:focus-visible{outline:2px solid var(--text);outline-offset:-2px}
-/* ═══ Lead printout (A4 portrait). Screen: hidden. Print / Save as PDF: only this is shown ═══ */
+/* ═══ Lead printout (A4 portrait) ═══
+   .ps is the sheet. #printSheet (hidden on screen) is only the fallback shown by the browser's own Print dialog;
+   .ps-render is the off-screen copy that is drawn to an image and saved as the PDF. */
 #printSheet{display:none}
 @page{size:A4 portrait;margin:0;background:#FAFBE3}
+.ps{display:flex;flex-direction:column;--g:18mm;width:100%;box-sizing:border-box;background:#FAFBE3;color:#211D1D;font-family:var(--font-body);font-weight:300}
+.ps a{color:#211D1D}
+.ps a:hover{opacity:1}
+.ps-main{padding:14mm var(--g) 9mm}
+.ps-name{font-weight:400;font-size:34px;line-height:1.05;letter-spacing:.5px;margin:0 0 24px}
+.ps-desc{font-weight:300;font-size:15px;line-height:1.75;max-width:60ch;white-space:pre-line;margin:0}
+.ps-dl{display:grid;grid-template-columns:105px 1fr;row-gap:12px;column-gap:16px;margin:32px 0 0}
+.ps-dl dt{font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.6;padding-top:2px}
+.ps-dl dd{font-family:var(--font-mono);font-weight:300;font-size:12px;letter-spacing:.8px;text-transform:uppercase;line-height:1.6;margin:0}
+.ps-dl dd .ps-site{text-transform:none;letter-spacing:.4px}
+.ps-similar{border-top:.5px solid #423A3A;padding:24px var(--g) 22px}
+.ps-title{font-family:var(--font-mono);font-weight:300;font-size:14px;line-height:1.1;letter-spacing:1.3px;text-transform:uppercase}
+.ps-sim{margin-top:14px}
+.ps-sim-i{display:block;padding:14px 0;border-bottom:.5px solid #423A3A;text-decoration:none;break-inside:avoid}
+.ps-sim-i:first-child{border-top:.5px solid #423A3A}
+.ps-sim-i b{font-weight:500;font-size:15px}
+.ps-sim-i p{font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:.8px;text-transform:uppercase;opacity:.7;margin:5px 0 0;line-height:1.5}
+.ps-foot{margin-top:auto;padding:22px var(--g);border-top:.5px solid #423A3A;break-inside:avoid}
+.ps-foot p{font-weight:400;font-size:14px;line-height:1.5;margin:0}
+.ps-foot .c{font-family:var(--font-mono);font-weight:300;font-size:12px;letter-spacing:.5px;margin-top:.6rem}
+/* the saved PDF: exactly A4 (794 x 1123 px), the generous spacing of the approved draft, footer pinned to the bottom */
+.ps-render{position:fixed;left:-10000px;top:0;width:794px;min-height:1123px;z-index:-1;pointer-events:none}
+.ps-render .ps-main{padding:20mm var(--g) 14mm}
+.ps-render .ps-dl{row-gap:14px;margin-top:44px}
+.ps-render .ps-similar{padding:32px var(--g) 0}
+.ps-render .ps-foot{padding:28px var(--g)}
 @media print{
   html,body{background:#FAFBE3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;height:auto!important;min-height:0!important;overflow:visible!important;padding:0!important;margin:0!important;display:block!important}
   body>*:not(#printSheet){display:none!important}
-  #printSheet{display:flex;flex-direction:column;--g:18mm;width:100%;box-sizing:border-box;background:#FAFBE3;color:#211D1D;font-family:var(--font-body);font-weight:300}
-  #printSheet a{color:#211D1D}
-  #printSheet a:hover{opacity:1}
-  .ps-main{padding:14mm var(--g) 9mm}
-  .ps-name{font-weight:400;font-size:34px;line-height:1.05;letter-spacing:.5px;margin:0 0 24px}
-  .ps-desc{font-weight:300;font-size:15px;line-height:1.75;max-width:60ch;white-space:pre-line;margin:0}
-  .ps-dl{display:grid;grid-template-columns:105px 1fr;row-gap:12px;column-gap:16px;margin:32px 0 0}
-  .ps-dl dt{font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.6;padding-top:2px}
-  .ps-dl dd{font-family:var(--font-mono);font-weight:300;font-size:12px;letter-spacing:.8px;text-transform:uppercase;line-height:1.6;margin:0}
-  .ps-dl dd .ps-site{text-transform:none;letter-spacing:.4px}
-  .ps-similar{border-top:.5px solid #423A3A;padding:24px var(--g) 22px}
-  .ps-title{font-family:var(--font-mono);font-weight:300;font-size:14px;line-height:1.1;letter-spacing:1.3px;text-transform:uppercase}
-  .ps-sim{margin-top:14px}
-  .ps-sim-i{display:block;padding:14px 0;border-bottom:.5px solid #423A3A;text-decoration:none;break-inside:avoid}
-  .ps-sim-i:first-child{border-top:.5px solid #423A3A}
-  .ps-sim-i b{font-weight:500;font-size:15px}
-  .ps-sim-i p{font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:.8px;text-transform:uppercase;opacity:.7;margin:5px 0 0;line-height:1.5}
-  .ps-foot{margin-top:auto;padding:22px var(--g);border-top:.5px solid #423A3A}
-  .ps-foot p{font-weight:400;font-size:14px;line-height:1.5;margin:0}
-  .ps-foot .c{font-family:var(--font-mono);font-weight:300;font-size:12px;letter-spacing:.5px;margin-top:.6rem}
+  #printSheet{display:flex}
 }
 
 .saved-note{font-family:var(--font-body);font-style:italic;font-weight:inherit;font-size:14px;line-height:1.7;letter-spacing:0;opacity:1;color:var(--text)}
@@ -788,7 +797,7 @@ input.ac-sel::-webkit-calendar-picker-indicator{opacity:0;position:absolute;righ
   </div>
 </footer>
 
-<div id="printSheet" aria-hidden="true"></div>
+<div id="printSheet" class="ps" aria-hidden="true"></div>
 <script>
 /* ════════════════════════════════════════════════════════════
    CONFIG — the open decisions from the brief live here so they are
@@ -1216,16 +1225,16 @@ function renderProfile(id){
       '<p class="p-desc">'+c.dh+'</p>'+
       (rows.length?'<div class="imprint"><dl style="grid-template-columns:105px 1fr;margin-top:44px">'+rows.join('')+'</dl></div>':'')+
       '<div class="p-actions"><span class="p-note" id="pNote" role="status"></span>'+
-        '<button type="button" class="p-act print" id="pPrint" data-id="'+c.id+'" aria-label="Print or save this lead as a PDF"><svg viewBox="0 0 18 18" width="21.6" height="21.6" fill="none" stroke="currentColor" stroke-width="1.196" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.8 6.2V1.4H13.2V6.2"/><path d="M4.8 13.6H3.2A1.4 1.4 0 0 1 1.8 12.2V7.6A1.4 1.4 0 0 1 3.2 6.2H14.8A1.4 1.4 0 0 1 16.2 7.6V12.2A1.4 1.4 0 0 1 14.8 13.6H13.2"/><path d="M4.8 10.6H13.2V16.8H4.8Z"/></svg></button>'+
-        '<button type="button" class="p-act send" id="pSend" data-id="'+c.id+'" aria-label="Send this lead"><svg viewBox="0 0 18 18" width="21.6" height="21.6" fill="none" stroke="currentColor" stroke-width="1.196" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6.2 6.6H4.2A1.8 1.8 0 0 0 2.4 8.4V15A1.8 1.8 0 0 0 4.2 16.8H13.8A1.8 1.8 0 0 0 15.6 15V8.4A1.8 1.8 0 0 0 13.8 6.6H11.8"/><path d="M9 11.6V1.5M5.9 4.5 9 1.4 12.1 4.5"/></svg></button>'+
+        '<button type="button" class="p-act send" id="pSend" data-id="'+c.id+'" aria-label="Share this lead as a PDF"><svg viewBox="0 0 18 18" width="21.6" height="21.6" fill="none" stroke="currentColor" stroke-width="1.196" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6.2 6.6H4.2A1.8 1.8 0 0 0 2.4 8.4V15A1.8 1.8 0 0 0 4.2 16.8H13.8A1.8 1.8 0 0 0 15.6 15V8.4A1.8 1.8 0 0 0 13.8 6.6H11.8"/><path d="M9 11.6V1.5M5.9 4.5 9 1.4 12.1 4.5"/></svg></button>'+
         '<button type="button" class="p-act save" id="pSave" data-id="'+c.id+'" aria-pressed="'+(isSaved(c.id)?'true':'false')+'" aria-label="'+(isSaved(c.id)?'Remove from saved':'Save this lead')+'"><svg viewBox="0 0 14 18" width="16.8" height="21.6" stroke="currentColor" stroke-width="1.196" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 1.65H10.6A1.75 1.75 0 0 1 12.35 3.4V15.9Q12.35 16.6 11.8 16.2L7 12.5L2.2 16.2Q1.65 16.6 1.65 15.9V3.4A1.75 1.75 0 0 1 3.4 1.65Z"/></svg></button>'+'</div>'+
       '</div>'+
     '<div><span class="sec-title">Similar leads</span><div class="sim">'+(simHtml||'<p class="mono" style="font-size:12px">No credible matches yet.</p>')+'</div></div>';
+  setTimeout(function(){ try{ pdfLibs().catch(function(){}) }catch(e){} },400);
 }
 
 
 /* ═══ Lead page: save (bottom right of the bio) and send ═══ */
-function pNote(t,err){var n=$('pNote'); if(!n)return; n.textContent=t; n.classList.toggle('err',!!err); n.classList.add('on'); clearTimeout(pNote.t); pNote.t=setTimeout(function(){n.classList.remove('on')},1800)}
+function pNote(t,err,ms){var n=$('pNote'); if(!n)return; n.textContent=t; n.classList.toggle('err',!!err); n.classList.add('on'); clearTimeout(pNote.t); pNote.t=setTimeout(function(){n.classList.remove('on')},ms||1800)}
 
 /* ═══ Lead printout: fills #printSheet, opens the browser's print dialog (Save as PDF keeps the site fonts and the links) ═══ */
 function printSheetHtml(c){
@@ -1239,19 +1248,70 @@ function printSheetHtml(c){
   }).join('');
   return '<div class="ps-main"><h1 class="ps-name">'+esc(c.name)+'</h1><p class="ps-desc">'+esc(c.desc)+'</p>'+(rows?'<dl class="ps-dl">'+rows+'</dl>':'')+'</div>'+
     (sim?'<div class="ps-similar"><span class="ps-title">Similar leads</span><div class="ps-sim">'+sim+'</div></div>':'')+
-    '<div class="ps-foot"><p>+bureau is a platform built by SABI,<br>a creative consultancy offering strategy and design<br>for culture shaping presence and storytelling</p><p class="c">© 2026 SABI LDN</p></div>';
+    '<div class="ps-foot"><p><a href="https://bureau.sabi.london" style="text-decoration:none">+bureau</a> is a platform built by SABI,<br>a creative consultancy offering strategy and design<br>for culture shaping presence and storytelling</p><p class="c">© 2026 SABI LDN</p></div>';
 }
-document.addEventListener('click',function(e){
-  var b=e.target.closest('#pPrint'); if(!b) return;
-  var c=DB[+b.dataset.id]; if(!c) return;
+/* PDF: the page draws the A4 sheet off-screen with the site's own fonts, turns it into an image, and saves it as a PDF with the links laid over it.
+   Two small libraries (html2canvas, jsPDF) are loaded from cdnjs the first time a lead page is opened. If anything fails, the browser's Print dialog opens instead. */
+var PDF_LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+function loadScript(u){return new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=res;s.onerror=function(){rej(new Error('could not load '+u))};document.head.appendChild(s)})}
+function pdfLibs(){ if(window.html2canvas&&window.jspdf) return Promise.resolve(); return Promise.all(PDF_LIBS.map(loadScript)) }
+function pdfName(c){ return c.name.replace(/[^\w\s.\-]/g,'').replace(/\s+/g,' ').trim()+' - bureau.pdf' }
+function makeLeadPdf(c){
+  var PW=794, PH=1123, K=210/PW, SC=3, host=null;
+  return pdfLibs().then(function(){ return document.fonts&&document.fonts.ready }).then(function(){
+    host=document.createElement('div'); host.className='ps ps-render'; host.setAttribute('aria-hidden','true'); host.innerHTML=printSheetHtml(c);
+    document.body.appendChild(host);
+    var pages=Math.max(1,Math.ceil(host.scrollHeight/PH)); host.style.minHeight=(pages*PH)+'px';   /* footer sits at the bottom of the last page */
+    var hr=host.getBoundingClientRect();
+    var links=[].map.call(host.querySelectorAll('a[href]'),function(a){ var r=a.getBoundingClientRect(); return {url:a.href,x:r.left-hr.left,y:r.top-hr.top,w:r.width,h:r.height} });
+    return html2canvas(host,{scale:SC,backgroundColor:'#FAFBE3',logging:false,useCORS:true,windowWidth:PW}).then(function(cv){
+      var doc=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+      doc.setProperties({title:c.name+' - bureau',creator:'+bureau by SABI'});
+      for(var p=0;p<pages;p++){
+        var t=document.createElement('canvas'); t.width=cv.width; t.height=PH*SC;
+        t.getContext('2d').drawImage(cv,0,p*PH*SC,cv.width,PH*SC,0,0,cv.width,PH*SC);
+        if(p) doc.addPage();
+        doc.addImage(t.toDataURL('image/jpeg',.94),'JPEG',0,0,210,297,undefined,'FAST');
+      }
+      links.forEach(function(l){ var p=Math.min(pages-1,Math.max(0,Math.floor(l.y/PH))); doc.setPage(p+1); doc.link(l.x*K,(l.y-p*PH)*K,l.w*K,l.h*K,{url:l.url}) });
+      return doc;
+    });
+  }).then(function(doc){ if(host) host.remove(); return doc },function(e){ if(host) host.remove(); throw e });
+}
+function printFallback(c){   /* the browser's own Print dialog, showing only the sheet */
   var sheet=$('printSheet'), old=document.title;
   sheet.innerHTML=printSheetHtml(c);
-  document.title=c.name.replace(/[^\w\s.\-]/g,'').trim()+' - bureau';   /* becomes the suggested PDF file name */
+  document.title=c.name.replace(/[^\w\s.\-]/g,'').trim()+' - bureau';
   function done(){ document.title=old; sheet.innerHTML=''; window.removeEventListener('afterprint',done) }
   window.addEventListener('afterprint',done);
   var go=function(){ setTimeout(function(){ window.print() },60) };
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(go); else go();
-});
+}
+var pdfBusy=false, pdfFiles={};
+function pdfSaveFile(file){ var a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=file.name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove() },4000) }
+/* phones / tablets: the share sheet with the PDF attached (WhatsApp, Messages, Mail...). Laptops, and anything that cannot share files: a plain download. */
+function pdfDeliver(file,fresh){
+  var touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches, can=false;
+  try{ can=touch&&!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[file]}) }catch(e){}
+  if(!can){ pdfSaveFile(file); pNote('pdf saved'); return Promise.resolve() }
+  return navigator.share({files:[file],title:file.name.replace(/\.pdf$/,'')}).then(function(){ var n=$('pNote'); if(n) n.classList.remove('on') },function(e){
+    var n=$('pNote');
+    if(e&&e.name==='AbortError'){ if(n) n.classList.remove('on'); return }                                   /* they closed the share sheet: nothing to say */
+    if(e&&e.name==='NotAllowedError'&&fresh){ pNote('pdf ready – tap again to send',false,6000); return }   /* the phone wants a fresh tap after the wait; the PDF is kept, so the next tap sends it straight away */
+    pdfSaveFile(file); pNote('pdf saved');
+  });
+}
+function sharePdf(c,btn){
+  if(pdfBusy) return;
+  if(pdfFiles[c.id]) return pdfDeliver(pdfFiles[c.id],false);   /* already made: send it inside this very tap */
+  var n=$('pNote'); pdfBusy=true; btn.disabled=true;
+  if(n){ n.textContent='making pdf…'; n.classList.remove('err'); n.classList.add('on'); clearTimeout(pNote.t) }
+  makeLeadPdf(c).then(function(doc){
+    var file=new File([doc.output('blob')],pdfName(c),{type:'application/pdf'}); pdfFiles[c.id]=file;
+    return pdfDeliver(file,true);
+  },function(err){ console.warn('PDF failed, opening the print dialog instead',err); if(n) n.classList.remove('on'); printFallback(c) })
+  .then(function(){ pdfBusy=false; btn.disabled=false });
+}
 document.addEventListener('click',function(e){
   var b=e.target.closest('#pSave,#pSend'); if(!b)return;
   var id=+b.dataset.id, c=DB[id]; if(!c)return;
@@ -1261,10 +1321,7 @@ document.addEventListener('click',function(e){
     b.setAttribute('aria-pressed',on?'true':'false'); b.setAttribute('aria-label',on?'Remove from saved':'Save this lead');
     pNote(on?'saved':'unsaved');
   } else {
-    var url=location.href.split('#')[0]+'#/c/'+id;
-    if(navigator.share){ navigator.share({title:c.name,text:c.name+' on SABI',url:url}).catch(function(){}) }
-    else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){pNote('link copied')},function(){pNote(url)}) }
-    else pNote(url);
+    sharePdf(c,b);
   }
 });
 
