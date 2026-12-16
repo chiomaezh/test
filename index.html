@@ -1,1365 +1,1686 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* arriving on the homepage: show the lightbox straight away, before the sheet has loaded */(function(){var h=location.hash;if(h===""||h==="#"||h==="#/"||h==="#/home"){var d=document.documentElement;d.classList.add("lb-boot","lb-open");d.classList.add("lb-pagelight")}})()</script>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#170006" id="themeColor" />
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="stylesheet" href="https://use.typekit.net/bwp0bbg.css">
-<title>+bureau — SABI</title>
-<meta name="description" content="+bureau, a curated business directory by SABI London.">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#FAFBE3;--text:#211D1D;--border:#423A3A;--dark:#170006;
-  --tint:rgba(33,29,29,.07);--sel:rgba(183,184,168,.4);
-  --font-body:'owners-text',sans-serif;--font-mono:'gemeli-mono',ui-monospace,monospace;
-  --font-logo:'all-round-gothic',sans-serif;--gutter:32px;
-}
-::selection{background:var(--sel)}
-html{-webkit-text-size-adjust:100%;background:var(--bg);overscroll-behavior-y:none}   /* no rubber-band when the page is pulled past its top or bottom */
-body{font-family:var(--font-body);font-weight:350;background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-a{color:var(--text)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.mono{font-family:var(--font-mono);font-weight:300}
-.up{text-transform:uppercase}
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A London-based creative consultancy for brands with ambitious imagination. Strategy, communications, production, and design services for culture-shaping presence and storytelling.">
 
-/* strip */
-.strip{height:calc(36px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);box-shadow:0 -100vh 0 var(--dark);position:relative;z-index:1;background:var(--dark);color:var(--bg);display:grid;place-items:center;text-align:center;padding:0 var(--gutter);font-family:var(--font-mono);font-weight:300;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase}
-.strip .s1,.strip .s2{grid-area:1/1;opacity:0}
-/* 16s loop: tagline ~8s, fades out, then "powered by" fades in for ~8s, and round again */
-.strip .s1{animation:stripA 16s ease-in-out infinite}
-.strip .s2{animation:stripB 16s ease-in-out infinite}
-@keyframes stripA{0%{opacity:0}4%{opacity:1}46%{opacity:1}50%,100%{opacity:0}}
-@keyframes stripB{0%,50%{opacity:0;visibility:hidden}54%,96%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.strip .s1{animation:none;opacity:1}.strip .s2{animation:none;opacity:0;visibility:hidden}}
-/* PC: no animation - tagline on the left, "powered by" on the right */
-@media(min-width:1001px){
-  .strip{display:flex;justify-content:space-between;align-items:center;text-align:left}
-  .strip .s1,.strip .s2{animation:none;opacity:1;visibility:visible}
-}
-.strip a{color:var(--bg);text-decoration:underline;text-underline-offset:3px}
+  <meta property="og:title" content="SABI">
+  <meta property="og:description" content="A creative consultancy for brands with ambitious imagination.">
+  <meta property="og:image" content="/favicon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SABI">
+  <meta name="twitter:description" content="A creative consultancy for brands with ambitious imagination.">
+  <meta name="twitter:image" content="/favicon.png">
 
-/* header */
-.head{display:flex;justify-content:space-between;align-items:center;padding:26px var(--gutter);border-bottom:.5px solid var(--border)}   /* PC: 30% more room above and below the logo (was 20px) */
-.logo{font-family:var(--font-logo);font-weight:400;font-size:30px;line-height:1;letter-spacing:0;text-transform:lowercase;text-decoration:none}
-.nav{display:flex;gap:36px}
-.nav a,.nav button{font-weight:500;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none}
-.nav .on{opacity:.4;pointer-events:none}
-.head-r{display:flex;justify-content:flex-end;gap:28px;align-items:center}
-.head-r button,.head-r a{font-weight:500;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none}
-.count-pill{font-family:var(--font-mono);font-weight:300;font-size:11px;background:var(--tint);padding:3px 7px;border-radius:5px;margin-left:6px;letter-spacing:1px}
-a:hover,button:hover{opacity:.7}
+  <link rel="stylesheet" href="https://use.typekit.net/bwp0bbg.css">
+  
+  <title>SABI | Brand Therapy</title>
+  <style>
+    * { box-sizing: border-box; }
 
-main{flex:1;display:flex;flex-direction:column}
-.view{display:none;flex:1}
-.view.on{display:flex}
+    ::selection {
+      background: var(--text-select-bg);
+      color: var(--text-select-text);
+    }
+    ::-moz-selection {
+      background: var(--text-select-bg);
+      color: var(--text-select-text);
+    }
 
-/* ── Search: newspaper columns, wide-bleed lists ── */
-/* Search page is a fixed-height app screen: strip, header and the results panel never scroll; only the categories/tags pane does */
-body.is-search{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior-x:none}
-body.is-search>.foot{display:none}
-body.is-search main,body.is-search .view.on{min-height:0}
-.fields .foot{display:none}   /* no footer on the search page (phone and PC); results and lead pages keep theirs */
-.search{display:grid;grid-template-columns:minmax(278px,25.4%) 1fr;grid-template-rows:minmax(0,1fr);flex:1;width:100%;min-height:0;overflow:hidden}
-.rail{border-right:.5px solid var(--border);padding:0 var(--gutter);overflow-y:hidden;overflow-x:hidden;overscroll-behavior-x:none;min-height:0}
-.rail-in{padding:32px 0 28px;display:flex;flex-direction:column;gap:28px}
-.tag-label{display:inline-block;align-self:flex-start;background:var(--tint);font-family:var(--font-mono);font-weight:400;font-size:11px;letter-spacing:1.3px;line-height:1.2;text-transform:uppercase;padding:8px 14px;border-radius:6px}
-.intro{font-style:italic;font-size:15px;line-height:1.5;font-weight:400;max-width:30ch}
-.counter{margin-top:0}
-.counter-n{font-family:var(--font-body);font-weight:300;font-size:clamp(65px,calc(9vw - 7px),125px);line-height:.9;letter-spacing:-2px;font-variant-numeric:tabular-nums}
-.counter-l{font-family:var(--font-body);font-weight:300;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;margin-top:10px}
-.chosen{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-#chosen:empty{display:none}   /* one chip per row */
-.chip{display:inline-flex;gap:8px;align-items:center;font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:var(--text);color:var(--bg);padding:6px 9px;border-radius:5px}
-.chip .x{flex:none;display:block;opacity:.7}
-.chip.ghost{background:transparent;color:var(--text);opacity:.5;padding-left:0}
-.go{font-weight:500;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:14px 22px;border-radius:6px;color:var(--bg);background:#2E000D;border:.5px solid #2E000D;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.go:hover{opacity:1;background:#1f0009}
-.go[hidden]{display:none}
-.go .mag{flex:none;display:block}
-.head-r .go-head{font-weight:400;text-transform:lowercase;padding:8px 13px;gap:5.5px;font-size:12.1px;letter-spacing:1.05px;border-radius:4px}   /* 70% of the previous 13px / 11px-padding button */
-.go[disabled]{opacity:.35;cursor:not-allowed}
-.hint{font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:.5px;line-height:1.5;margin-top:-14px}
-.hint:empty{display:none}
-.hint.dim{opacity:.5}
+    :root {
+      --bg: #FAFBE3;
+      --text: #211D1D;
+      --border: #423A3A;
+      --text-select-bg: #170006;
+      --text-select-text: #FFFFFF;
+      --font-body: 'owners-text', sans-serif;
+      --font-mono: 'gemeli-mono', serif;
+    }
 
-.fields{padding:32px var(--gutter) 0;display:flex;flex-direction:column;gap:44px;overflow-y:auto;overflow-x:hidden;overscroll-behavior-x:none;min-height:0}
-.fields .foot{margin:0 calc(var(--gutter) * -1);flex:none}
-.sec-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--border);padding-bottom:12px;margin-bottom:6px}
-.sec-h h2{font-family:var(--font-mono);font-weight:300;font-size:12px;letter-spacing:1.3px;text-transform:uppercase}
-.sec-h span{font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:1px;opacity:.6}
-.cat-list{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
-.opt{display:flex;gap:14px;align-items:baseline;text-align:left;width:100%;border-bottom:.5px solid var(--border);padding:12px 8px;font-family:var(--font-mono);font-weight:300;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;transition:opacity .15s}
-.opt .n{font-size:11px;opacity:.55;min-width:2ch}
-.opt:hover{background:var(--tint);opacity:1}
-.opt[aria-pressed=true]{background:var(--text);color:var(--bg);opacity:1}
-.opt[aria-pressed=true]:hover{background:var(--text)}
-.opt[disabled]{opacity:.28;cursor:not-allowed;pointer-events:none}
-.opt[aria-pressed=true][disabled]{opacity:1;pointer-events:auto;cursor:pointer;background:transparent;color:var(--text);outline:1px dashed var(--border);outline-offset:-3px;text-decoration:line-through}
-.opt:focus-visible,.go:focus-visible,.nav a:focus-visible{outline:2px solid var(--text);outline-offset:-2px}
-.tag-list{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
-.pill{font-family:var(--font-mono);font-weight:300;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;border:.5px solid var(--border);border-radius:6px;padding:8px 12px;transition:opacity .15s}
-.pill:hover{background:var(--tint);opacity:1}
-.pill[aria-pressed=true]{background:var(--text);color:var(--bg)}
-.pill.off{opacity:.3}
-.pill.off:hover{opacity:.6}
-.pill[disabled]{opacity:.28;cursor:not-allowed;pointer-events:none}
-.pill[aria-pressed=true][disabled]{opacity:1;pointer-events:auto;cursor:pointer;background:transparent;color:var(--text);text-decoration:line-through;border-style:dashed}
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: var(--bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--text);
+    }
 
-/* ── Results ── */
-.wide{width:100%;padding:32px var(--gutter);display:flex;flex-direction:column;gap:28px}
-.r-top{margin-bottom:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
-.r-top .chosen{max-width:640px;align-items:flex-end}
-.back{font-family:var(--font-mono);font-weight:300;font-size:13px;letter-spacing:1.5px;text-transform:lowercase;text-decoration:none;border-bottom:.5px solid var(--border);padding-bottom:2px;white-space:nowrap;display:inline-block}
-.back.back-top{display:none}
-.r-title{font-weight:400;font-size:clamp(15px,calc(3vw - 6px),19px);letter-spacing:2px;text-transform:uppercase;line-height:1.1;margin-top:20px}
-.rows{border-top:.5px solid var(--border)}
-.row{display:grid;grid-template-columns:minmax(150px,1fr) 2.2fr minmax(240px,1.6fr) minmax(190px,1fr) 44px;gap:var(--gutter);align-items:baseline;padding:18px 8px;border-bottom:.5px solid var(--border);text-decoration:none;width:100%;text-align:left}
-.row:hover{background:var(--tint);opacity:1}
-.row .m{font-family:var(--font-mono);font-weight:300;font-size:11.5px;letter-spacing:1px;text-transform:uppercase}
-.row .nm{font-weight:500;font-size:15px;letter-spacing:.2px}
-.row .ds{font-weight:300;font-size:14px;line-height:1.55}
-.row .m{opacity:.8;line-height:1.5}
-.row .hql{display:none}   /* the "HQ" label only shows on phone, where there is no column header */
-.row .bk{justify-self:end;font-family:var(--font-mono);font-size:16px}
-.rows .row.hd{font-family:var(--font-mono);font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;opacity:.6;padding-top:12px;padding-bottom:12px;pointer-events:none}
-#sentinel{height:1px}
-.empty{font-family:var(--font-mono);font-weight:300;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:60px 0;text-align:center}
+    img {
+      max-width: 220px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+      opacity: 0;
+      animation: fadeIn 1.8s ease forwards;
+    }
 
-/* ── Profile ── */
-.prof{display:grid;grid-template-columns:minmax(200px,22%) 1fr minmax(245px,30%);width:100%;flex:1}
-.prof>div{padding:32px var(--gutter)}
-.prof>div+div{border-left:.5px solid var(--border)}
-.p-name{font-weight:400;font-size:clamp(21px,calc(3.4vw - 8px),32px);line-height:1.05;letter-spacing:.5px;margin:20px 0 24px}
-.p-desc{font-weight:300;font-size:14px;line-height:1.75;max-width:60ch;white-space:pre-line}
-.imprint dl{display:grid;grid-template-columns:110px 1fr;row-gap:14px;column-gap:16px;margin-top:20px}
-.imprint dt{font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.6;padding-top:2px}
-.imprint dd{font-family:var(--font-mono);font-weight:300;font-size:12px;letter-spacing:.8px;text-transform:uppercase;line-height:1.6}
-.imprint .sp{height:12px;grid-column:1/-1}
-.bm{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:28px;font-weight:500;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;border:.5px solid var(--border);border-radius:6px;padding:13px 18px}
-.bm[aria-pressed=true]{background:var(--text);color:var(--bg)}
-.sec-title{font-family:var(--font-mono);font-weight:300;font-size:14px;line-height:1.1;letter-spacing:1.3px;text-transform:uppercase;color:var(--ink,#211D1D);opacity:1}
-.sim{margin-top:14px}
-.p-meta{margin-top:0}
-.p-chips{margin-top:34px}
-.reset{font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:1px;opacity:1;text-transform:lowercase;background:none;border:0;border-bottom:.5px solid var(--border);padding:0 0 2px;margin-top:0;color:inherit;cursor:pointer;align-self:flex-start}
-.reset[hidden]{display:none}
-@media(max-width:1000px){.p-chips{flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:0;order:2}
-  .prof>div:nth-child(1){display:flex;flex-direction:column}
-  .prof>div:nth-child(1) .back{order:1;align-self:flex-start;margin:0 0 24px}   /* bottom link sits above the chosen filters */
-  .back.back-top{display:inline-block;margin:0 0 64px}
-  .prof>div.no-search{display:none}}   /* no saved search: the top link is enough, drop the bottom one */
-.p-site{font-family:var(--font-mono);font-weight:300;font-size:12px;letter-spacing:.8px;margin:0 0 28px}
-.sim-i{display:grid;grid-template-columns:1fr;padding:14px 0;border-bottom:.5px solid var(--border);text-decoration:none;text-align:left;width:100%}
-.sim-i:first-of-type{border-top:.5px solid var(--border)}
-.sim-i .i{font-family:var(--font-mono);font-weight:300;font-size:11px;opacity:.6;padding-top:3px}
-.sim-i b{font-weight:500;font-size:15px}
-.sim-i p{font-family:var(--font-mono);font-weight:300;font-size:11px;letter-spacing:.8px;text-transform:uppercase;opacity:.7;margin-top:5px;line-height:1.5}
+    /* ── Ticker strip (sits above the nav) ── */
+    .ticker {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      background: #170006;
+      overflow: hidden;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px 0 32px;
+      opacity: 0;
+      animation: fadeIn 1.8s ease forwards;
+    }
 
-/* footer */
-.foot{padding:28px var(--gutter);border-top:.5px solid var(--border);display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;font-size:13px}
-.foot p{font-weight:400;font-size:15px;line-height:1.5}
-.foot .c{font-family:var(--font-mono);font-weight:300;font-size:13px;letter-spacing:.5px;margin-top:.6rem}
-.foot nav{display:flex;gap:2.5rem;align-items:flex-start}
-.foot nav a{font-weight:300;font-size:13px}
+    /* ── Typewriter quote (replaces the old scrolling reel) ── */
+    .ticker-quote-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 14.5px;
+      letter-spacing: 1.8px;
+      line-height: 1;
+      color: var(--bg);
+    }
 
-@media(min-width:1001px){
-  .row .ds{margin-right:73px}   /* gap between Details and Categories & tags: 32px column gap + 73px = 105px */
-  .row .m:nth-child(4),.row.hd span:nth-child(4){margin-left:10px}   /* Categories & tags to HQ: 32px column gap + 10px = 42px */
-  .row .bk{font-size:0;line-height:0;align-self:start;width:22px;height:16px;position:relative;justify-self:end}
-  .row:not(.hd) .bk::after{content:'';position:absolute;right:0;top:0;width:22px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'%3E%3Cpath d='M1 8.4H20.5M13.5 1.6 20.5 8.4 13.5 15.2' fill='none' stroke='black' stroke-width='1.25'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'%3E%3Cpath d='M1 8.4H20.5M13.5 1.6 20.5 8.4 13.5 15.2' fill='none' stroke='black' stroke-width='1.25'/%3E%3C/svg%3E") no-repeat center/100% 100%}   /* bigger arrow without pushing the row text down */
-}
-@media(max-width:1000px){
-  /* Phone / tablet: header and the search-results panel stay frozen at the top; only categories and tags scroll beneath */
-  .head{background:var(--bg);height:60px;padding-top:0;padding-bottom:0}   /* was 52px: about 30% more room above and below the logo */
-}
-@media(min-width:721px) and (max-width:1000px){
-  .head{height:58px}   /* tablet logo is a little bigger, so a little less */
-}
-@media(max-width:1000px){
-  .search{display:flex;flex-direction:column}
-  .rail{flex:none;border-right:0;border-bottom:.5px solid var(--border)}
-  .rail-in{padding-bottom:32px}   /* space above the panel's bottom line = space below the header line */
-  .fields{flex:1}
-  #resetBtn{margin-top:-7px}   /* gap above = gap under 'search results' */
-  #chosen{margin-top:-7px}   /* chips sit at exactly the same height as on the results page */
-  #chosen,.r-top .chosen{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:8px;max-width:none}
-  .r-top{flex-direction:column;flex-wrap:nowrap;gap:40px}
-  #resultsBox{padding-top:16.8px}   /* 30% less again above 'refine search' */
-  .r-title{margin-top:40px}   /* phone: selected filters sit side by side to save height */
-  .counter-n{font-size:80px}
-  .prof{grid-template-columns:1fr}
-  .prof>div+div{border-left:0;border-top:.5px solid var(--border)}
-  /* phone order: main panel, then similar leads, then back link + chosen filters */
-  .prof>div:nth-child(2){order:1;border-top:0;padding-top:16.8px;padding-bottom:64px}   /* 30% less again above the top back link */
-  .p-name{font-size:clamp(23px,calc(3.4vw - 3px),37px)}
-  .p-desc{font-size:15px}
-  .prof>div:nth-child(3){order:2;padding-bottom:34px}
-  .prof>div:nth-child(1){order:3;border-top:0;padding-bottom:80px}   /* 2.5x the usual 32px under the back link */
-  .prof>div:nth-child(3) .sim-i:last-child{border-bottom:0}
-  .rows{border-top:0;position:relative}   /* line under the chips runs the full width of the screen, like the one under the header */
-  .rows::before{content:'';position:absolute;top:0;left:calc(var(--gutter) * -1);right:calc(var(--gutter) * -1);border-top:.5px solid var(--border)}
-  .row{grid-template-columns:1fr 36px;row-gap:6px}
-  .row .ds,.row .m{grid-column:1/2}
-  .row .bk{grid-row:1;grid-column:2}
-  .row .ds{margin-bottom:18px}   /* details -> metadata gap: 24px */
-  .row .nm{margin-bottom:3.5px}   /* space under the company name: 7px -> 10.5px (+50%) */
-  .row .nm{order:-3}.row .ds{order:-2}.row .m:nth-child(4){order:-1}   /* phone: name, details, HQ, then categories & tags */
-  .row .m:nth-child(4){margin-bottom:12.6px;opacity:1}   /* HQ line: location in full black; 24px above it and 12.6px below it (30% less) */
-  .row .hql{display:inline;margin-right:24px;opacity:.8}   /* "HQ" label in the same muted mono style as the categories & tags line */   /* 12px between HQ and categories & tags */
-  .row:not(.hd){padding-bottom:54px}                 /* space under the last piece of metadata: 54px */
-  .row .m:empty{display:none}   /* phone: an empty Ethos / HQ leaves no gap */
-  .row.hd{display:none}
-}
-@media(max-width:720px){
-  .br-desk{display:none}
-  :root{--gutter:20px}
-  .head{grid-template-columns:auto 1fr;gap:12px}
-  .nav{display:none}
-  .strip{font-size:11px;letter-spacing:1.2px}
-  .logo{font-size:26px}
-  .cat-list{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(min-width:721px){.br-ph{display:none}}
-/* phone: the strip is pinned to the very top of the screen (like sabi.london) so iPhone Safari tints its top bar to match; the page is pushed down by the strip's height */
-@media(max-width:1000px){
-  .strip{position:fixed;top:0;left:0;right:0;z-index:60}
-  body{padding-top:var(--stripH,36px)}
-}
-#loader{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);align-items:center;justify-content:center;opacity:1;transition:opacity .3s ease}
-#loader.on{display:flex}
-#loader.out{opacity:0}
-#loader svg{width:58px;height:58px;fill:var(--text);shape-rendering:geometricPrecision}   /* no will-change: the asterisk is redrawn as a vector every frame, so it stays crisp while turning */
-.row .ct{display:inline-block;max-width:100%}
+    .ticker-quote {
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip;
+    }
 
-/* ═══ Strip menu button + homepage lightbox ═══ */
-.menu-btn{font-family:var(--font-mono);font-weight:300;font-size:inherit;letter-spacing:inherit;text-transform:uppercase;color:var(--bg);height:22px;padding:0;display:inline-flex;align-items:center;gap:8px;line-height:1;white-space:nowrap}
-.menu-btn span{line-height:1.35;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s ease}
-.menu-btn:hover span{background-size:100% 1px}
-/* the + and × are drawn as two hairlines so they sit exactly on the vertical centre of the word, whatever the font does */
-.menu-btn i,.lb-close i{font-size:0;width:9px;height:9px;position:relative;display:inline-block;flex:none}
-.menu-btn i::before,.menu-btn i::after,.lb-close i::before,.lb-close i::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:currentColor}
-.menu-btn i::after{transform:rotate(90deg)}
-.lb-close i::before{transform:rotate(45deg)}.lb-close i::after{transform:rotate(-45deg)}
-.menu-btn i,.lb-close i{top:-1px}
-.lb-close i{width:12.15px;height:12.15px}   /* the × is 35% bigger than the + on the Menu button */
-.menu-btn:hover{opacity:1}
-@media(min-width:1001px){.strip .s2{margin-left:auto;margin-right:28px}}
-@media(max-width:1000px){.menu-btn{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%)}}
-/* phone / tablet: just "powered by sabi.london" on the left and Menu on the right, at the same size as Log in */
-@media(max-width:1000px){.strip{font-size:12.5px;letter-spacing:1.4px;justify-items:start;text-align:left}.strip .s1{display:none}.strip .s2{animation:none;opacity:1;visibility:visible}}
+    .ticker-cursor {
+      display: inline-block;
+      align-self: center;
+      width: 0.12em;
+      height: 1.35em;
+      margin-left: 3px;
+      background: currentColor;
+      animation: cursor-blink 0.9s step-end infinite;
+    }
 
-.lightbox-overlay{position:fixed;inset:0;z-index:100;--lb-bg:var(--dark);--lb-fg:var(--bg);--lb-line:rgba(250,251,227,.35);background:var(--lb-bg);color:var(--lb-fg);font-family:var(--font-mono);font-weight:300;display:flex;flex-direction:column;overflow:hidden;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s}
-html.lb-boot .lightbox-overlay{visibility:visible;clip-path:inset(0 0 0 0)}
-html.lb-boot .lightbox-overlay,html.lb-boot .lightbox-overlay *{transition:none!important}
-html.lb-boot .lb-body,html.lb-boot .lb-foot{opacity:1}
-html.lb-boot.lb-pagelight .lightbox-overlay{--lb-bg:var(--bg);--lb-fg:var(--text);--lb-line:rgba(33,29,29,.35)}
-.lightbox-overlay.instant,.lightbox-overlay.instant *{transition:none!important}   /* arriving straight on the homepage: no drop-down */
-.lightbox-overlay.on{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1),visibility 0s}
-html.lb-open,html.lb-open body{overflow:hidden;background:#170006}
-html.lb-open.lb-pagelight,html.lb-open.lb-pagelight body{background:#FAFBE3}
-/* phone: while the lightbox is open the page behind it is hidden (layout and scroll position kept), so nothing can peek out below the lightbox / under the iPhone toolbar */
-@media(max-width:1000px){html.lb-open body>*:not(#home){visibility:hidden}}
-/* the lightbox is as tall as the whole screen (so its colour fills under the iPhone toolbar); the bottom padding lifts the content back up above the toolbar so the footer keeps its place */
-@supports(height:100lvh){.lightbox-overlay{box-sizing:border-box;bottom:auto;height:calc(100lvh + 12px);padding-bottom:calc(100lvh - 100svh + 12px)}   /* 12px overshoot so no hairline of the page shows at the bottom; padding matches so the content does not move */}
-.lightbox-overlay.lb-light{--lb-bg:var(--bg);--lb-fg:var(--text);--lb-line:rgba(33,29,29,.35)}
-.lightbox-overlay:focus{outline:0}
-.lightbox-overlay a,.lightbox-overlay button{color:var(--lb-fg)}
-.lb-top{flex:none;height:calc(36px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--gutter) 0;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase}
-.lb-top a{text-decoration:underline;text-underline-offset:3px}
-.lb-top .lb-pw{margin-left:auto;margin-right:42px}
-.lb-close{font-family:var(--font-mono);font-weight:300;font-size:inherit;letter-spacing:inherit;text-transform:uppercase;height:22px;padding:0;display:inline-flex;align-items:center;gap:8px;line-height:1;white-space:nowrap}
-.lb-close span{line-height:1.35;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s ease}
-.lb-close:hover{opacity:1}
-.lb-close:hover span{background-size:100% 1px}
-.lb-body{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(278px,25.4%) 1fr 56px;gap:var(--gutter);padding:0 var(--gutter);border-top:.5px solid var(--lb-line);opacity:0;transition:opacity .35s ease .2s}
-.lightbox-overlay.on .lb-body,.lightbox-overlay.on .lb-foot{opacity:1}
-.lb-left{overflow-y:auto;padding:26px 0 28px;scrollbar-width:none;display:flex;flex-direction:column}
-.lb-left::-webkit-scrollbar{display:none}
-.lb-logo{align-self:flex-start;font-family:var(--font-logo);font-weight:400;font-size:30px;line-height:1;text-transform:lowercase;margin:0;letter-spacing:0;text-decoration:none}   /* same size and place as the +bureau on the directory header */
-.lb-menu{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:auto;align-self:flex-start}
-.lb-item{display:flex;justify-content:flex-start;align-items:baseline;gap:14px;text-align:left;padding:4px 0;font-family:var(--font-body);font-weight:500;font-size:11px;line-height:1.4;letter-spacing:1.4px;text-transform:uppercase}
-.lb-meta{opacity:1;color:rgba(139,140,120,.5)}   /* same colour as the inactive links in the SABI site's top nav */
-.lb-item[aria-disabled=true]{cursor:default}
-@media(hover:hover){.lb-meta{opacity:0;transition:opacity .25s ease}.lb-item:hover .lb-meta,.lb-item:focus-visible .lb-meta,.lb-item[aria-expanded=true] .lb-meta{opacity:1}}   /* "soon" appears on hover (always shown on touch screens) */
-.lightbox-overlay .lb-item:hover{opacity:1}
-.lb-d{display:none}
-.lb-stage{position:relative;display:grid;place-items:center;min-width:0}
-.lb-star{width:min(12.74vh,24.5%);aspect-ratio:1;display:grid;place-items:center}
-.lightbox-overlay.lb-light .lb-star svg{fill:#000}
-.lb-star svg{width:100%;height:100%;fill:var(--lb-fg);transition:transform .7s cubic-bezier(.3,1.5,.4,1)}
-@keyframes lbSpin{to{transform:rotate(360deg)}}
-.lb-desc{position:absolute;left:50%;top:50%;transform:translateY(-50%);width:30ch;min-height:16em;display:flex;flex-direction:column;justify-content:center;text-align:left;color:var(--lb-fg);font-style:italic;font-family:var(--font-body);font-weight:300;font-size:15px;line-height:1.5;opacity:0;transition:opacity .25s ease;pointer-events:none}
-#lbDescT{display:block}
-.lb-nw{white-space:nowrap}
-.lb-desc.just{left:var(--gutter);top:auto;transform:none;bottom:var(--ab-bottom,40%);width:var(--ab-w,36ch);min-height:0;justify-content:flex-end}   /* PC: the About text sits a good distance above the menu (set in placeAbout) */
-.lb-desc.just #lbDescT{text-align:justify;hyphens:auto}
-.lb-go{display:inline-block;margin-top:14px;font-family:var(--font-mono);font-style:normal;font-weight:300;font-size:12px;letter-spacing:1.4px;text-transform:lowercase;text-decoration:underline;text-underline-offset:3px}
-.lb-go[hidden]{display:none}
-.lb-form{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30ch;display:grid;grid-template-columns:minmax(0,1fr)}   /* the login fields and the two create-an-account steps sit in the same grid cell, so the form is always as tall as the tallest of them and nothing moves when you switch */
-.lb-form[hidden]{display:none}
-.lb-form{transition:opacity .25s ease}
-.lb-form.dim{opacity:0;pointer-events:none}   /* fades out while a Directory/Calendar description is showing, so they never overlap */
-.lb-form input{font-family:var(--font-body);font-weight:300;font-size:15px;color:var(--lb-fg);background:transparent;border:0;border-bottom:1px solid var(--lb-line);border-radius:0;padding:8px 0;outline:0;width:100%}
-.lb-step{grid-area:1/1;align-self:start;display:flex;flex-direction:column;gap:18px;border:0;padding:0;margin:0;min-width:0}
-.lb-form.fit .lb-step:not([data-step="login"]){gap:0;justify-content:space-between}   /* create-an-account steps: first row stays put, last row lands exactly where "forgot password?" is, and the fields in between are spaced evenly (see lbFit) */
-.lb-step:not([data-step="login"])>*{position:relative}
-.lb-step.off{visibility:hidden;pointer-events:none}   /* the inactive steps still take up room (same height) but cannot be seen, focused or clicked */
-.lb-q{font-family:var(--font-body);font-weight:300;font-size:15px;white-space:nowrap;padding:8px 0;border-bottom:1px solid transparent;color:var(--lb-fg)}   /* sits where a field would: same height as an input */
-.lb-choices{display:flex;align-items:center;gap:24px;margin-top:4px;line-height:18px}
-.lb-choice{position:relative;display:inline-block;cursor:pointer}
-.lb-form .lb-choice input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;padding:0;border:0;pointer-events:none}   /* real radio buttons (keyboard and validation for free), drawn as the words below */
-.lb-choice span{display:inline-block;padding:1px 0;font-family:var(--font-body);font-weight:400;font-size:11px;line-height:16px;letter-spacing:1.4px;text-transform:uppercase;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s ease}   /* same as the menu words: the chosen one gets the underline */
-.lb-choice input:checked+span{background-size:100% 1px}
-.lb-choice input:focus-visible+span{outline:1px solid var(--lb-fg);outline-offset:3px}
-.lb-form input:not([type=radio]){line-height:20px;height:37px}   /* every field is exactly the same height, whatever is typed in it */
-@media(min-width:1001px){.lb-form input[type=password]:not(:placeholder-shown){padding-top:5px;padding-bottom:5px}}   /* the larger dots get the room they need inside that same height */
-.lb-form{--lb-dot-pc:23px}   /* PC: size of the text while the password is hidden, so each dot is close to the size of a letter; raise or lower to taste */
-@media(min-width:1001px){.lb-form input[type=password]:not(:placeholder-shown){font-size:var(--lb-dot-pc)}}   /* only while hidden dots are showing: the placeholder and the revealed letters stay the normal size */
-.lb-pwwrap{position:relative}
-.lb-pwwrap input{padding-right:30px}
-.lb-eye{position:absolute;right:0;top:50%;transform:translateY(-50%);width:24px;height:24px;padding:0;background:none;border:0;color:var(--lb-fg);opacity:.6;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.lb-eye:hover,.lb-eye[aria-pressed=true]{opacity:1}
-.lb-eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.lb-eye .lb-eye-slash{display:block}
-.lb-eye[aria-pressed=true] .lb-eye-slash{display:none}   /* eye open = password showing; eye with a line through it = hidden */
-.lb-form input::placeholder{color:var(--lb-fg);opacity:.55}
-.lb-form input:focus{border-bottom-color:var(--lb-fg)}
-.lb-row{display:block;margin-top:4px;line-height:18px}   /* plain inline flow: "or" shares the buttons' text baseline whatever font loads */
-.lb-row .lb-submit{display:inline-block;margin:0;vertical-align:baseline;line-height:18px}
-.lb-or{display:inline;margin:0 12px;font-family:var(--font-body);font-weight:300;font-size:12px;line-height:18px;vertical-align:baseline}
-.lb-alt{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:0}
-.lb-form .lb-submit{align-self:flex-start;margin:4px 0 0;background:none;border:0;padding:0;color:var(--lb-fg);cursor:pointer}
-/* underline draws left to right on the menu item you select (same as Close) */
-.lb-name{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s ease}
-.lb-item.sel .lb-name{background-size:100% 1px}
-.lb-login-li{display:block}
-.lb-desc.on{opacity:1}
-/* weekly search limit: same lightbox as the homepage, 96% opaque, with a short message and a membership sign-up */
-#wall{--lb-bg:rgba(23,0,6,.96);--lb-fg:#FAFBE3;--lb-line:rgba(250,251,227,.35)}
-#wall.lb-light{--lb-bg:#FAFBE3;--lb-fg:var(--text);--lb-line:rgba(33,29,29,.35)}
-@media(min-width:1001px){#wall .lb-top .lb-pw{margin-right:54px}}   /* the Menu button is a little narrower than Close, so this keeps "powered by" exactly where it is on the homepage */
-/* phone / tablet: the strip reads "The Directory, powered by sabi.london" */
-.pw-ph{display:none}
-@media(max-width:1000px){.pw-ph{display:inline}}
-@media(max-width:1000px){.strip .s2,#wall .lb-pw{white-space:nowrap}}
-@media(max-width:460px){.strip .s2,#wall .lb-pw{font-size:min(12.5px,calc((100vw - 111px)/25.2));letter-spacing:.08em}}   /* the longer line shrinks just enough to fit beside Menu */
-#wall .wall-form .lb-q{margin-top:30px}   /* gap above the question: 18px + 30px (1.8x the previous 27px) */
-@media(max-width:1000px){#wall .wall-form .lb-q{margin-top:20px}}   /* phone: 12px + 20px (1.8x the previous 18px) */
-#wall .menu-btn{position:static;transform:none;color:var(--lb-fg)}
-html.wall-open,html.wall-open body{overflow:hidden;background:#170006}
-html.wall-open body>*:not(#wall):not(.sabi-cursor):not(.sabi-note),html.wall-open .strip,html.wall-open .strip *{visibility:hidden!important}   /* page hidden behind, so the colour is one even layer all the way to the device edges, as on the homepage */
-#wall .lb-top,#wall .lb-foot{background:transparent}   /* the overlay itself is the translucent layer; a second one here would show as a darker band */   /* the colour also fills behind the browser bars, as on the homepage */
-html.wall-open.wall-light,html.wall-open.wall-light body{background:#FAFBE3}
-.wall-in{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30ch;font-family:var(--font-body);font-weight:300;font-size:15px}
-.wall-msg{width:max-content;max-width:calc(100vw - 2*var(--gutter));font-family:var(--font-body);font-weight:400;font-size:16px;line-height:1.5;font-style:normal;margin:0 0 10px}   /* the footer text size (15px) + 2px */
-.wall-sub{font-family:var(--font-body);font-weight:300;font-style:italic;font-size:15px;line-height:1.5;margin:0 0 24px}
-#wall .wall-form{position:static;left:auto;top:auto;transform:none;width:auto}
-@media(min-width:1001px){   /* PC: two blocks that meet at the centre of the page. Text on the left, form on the right, tops aligned, the form centred vertically */
-  .wall-in{left:0;top:0;right:0;bottom:0;width:auto;transform:none;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-content:center;align-items:start}
-  .wall-text{justify-self:end;text-align:left}
-  .wall-sub{width:0;min-width:100%}   /* the italic line takes the width of the message above, so it sets in two lines */
-  #wall .wall-form{justify-self:start;width:30ch}
-  .wall-thanks{grid-column:2;grid-row:1;justify-self:start}
+    @keyframes cursor-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-cursor { animation: none; }
+    }
+
+    /* ── Send icon, top right of the strip, links to Substack ── */
+    .ticker-icon-btn {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      margin-left: 12px;
+      padding: 0;
+      background: none;
+      border: none;
+      color: var(--bg);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .ticker-icon-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+      fill: var(--bg);
+      shape-rendering: geometricPrecision;
+    }
+
+    .ticker-icon-btn:focus-visible {
+      outline: 1px solid var(--bg);
+      outline-offset: 2px;
+    }
+
+    /* ── Lightbox (blank shell, full page — wire up content here later) ── */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 0, 6, 0.95);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 64px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--bg);
+      padding: 0;
+    }
+
+    .lightbox-close svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      stroke: var(--bg);
+      stroke-width: 0.6;
+      fill: none;
+      shape-rendering: geometricPrecision;
+    }
+
+    .lightbox-close:focus-visible {
+      outline: 1px solid var(--bg);
+      outline-offset: 2px;
+    }
+
+    /* ── Lightbox copy ── */
+    .lightbox-content {
+      max-width: 380px;
+      padding-left: 24px;
+      padding-right: 24px;
+      padding-top: 0;
+      padding-bottom: 0;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--bg);
+      text-align: left;
+    }
+
+    .lightbox-heading {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 16px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--bg);
+      margin: 0 0 44px 0;
+    }
+
+    .lightbox-content p {
+      margin: 0 0 16px 0;
+    }
+
+    .lightbox-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-success {
+      display: none;
+    }
+
+    /* Needs to out-specificity ".lightbox-content p:last-child" above,
+       otherwise its margin-top gets silently reset to 0 and the success
+       message loses its gap above where the Name field used to sit. */
+    .lightbox-content .form-success {
+      margin: 60px 0 0;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .form-success.is-visible {
+      display: block;
+    }
+
+    /* ── Sign-up form (Name + phone number, underline style) ── */
+    .lightbox-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 40px 0 40px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-end;
+      margin-top: 12px;
+    }
+
+    .form-field {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .form-field--code {
+      flex: 0 0 72px;
+    }
+
+    .lightbox-form input {
+      width: 100%;
+      display: block;
+      background: none;
+      border: none;
+      border-bottom: 1.6px solid var(--bg);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 18.5px;
+      letter-spacing: 1px;
+      line-height: 1.4;
+      padding: 6px 2px;
+      margin: 0;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+      transition: border-color 0.2s ease;
+    }
+
+    .lightbox-form input::placeholder {
+      color: rgba(250, 251, 227, 0.55);
+    }
+
+    /* Name field: typed name is owners text (same size as before); the "first name" filler stays gemeli mono, lowercase.
+       Number field: the "number" filler and the typed digits are both gemeli mono. */
+    .lightbox-form input[name="name"] {
+      font-family: var(--font-body);
+      letter-spacing: 0.3px;
+    }
+    .lightbox-form input[name="name"]::placeholder {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      letter-spacing: 1px;
+      text-transform: lowercase;
+    }
+    .lightbox-form input[name="number"]::placeholder {
+      text-transform: lowercase;
+    }
+
+    /* Area code field: fixed "+" prefix that can't be deleted, only the
+       digits are part of the editable input */
+    .code-input-wrap {
+      display: flex;
+      align-items: baseline;
+      border-bottom: 1.6px solid var(--bg);
+      padding: 6px 2px;
+      transition: border-color 0.2s ease;
+    }
+
+    .code-prefix {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 18.5px;
+      letter-spacing: 1px;
+      color: var(--bg);
+      flex: 0 0 auto;
+    }
+
+    .code-input-wrap input {
+      border-bottom: none;
+      padding: 0 0 0 2px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    /* Error state — only shown after a failed submit attempt */
+    .form-field.has-error input,
+    .code-input-wrap.has-error {
+      border-color: rgba(80, 41, 47, 0.85);
+    }
+
+    .form-error-msg {
+      visibility: hidden;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 12px;
+      line-height: 10px;
+      letter-spacing: 0.5px;
+      color: #cb9593;
+      margin-top: 10px;
+    }
+
+    .form-field.has-error .form-error-msg,
+    .form-consent.has-error .form-error-msg {
+      visibility: visible;
+    }
+
+    /* ── Consent checkbox + small print ── */
+    .form-consent {
+      margin: 24px 0 0;
+    }
+
+    .consent-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .consent-label input[type="checkbox"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .consent-box {
+      flex: 0 0 auto;
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      border: 1.6px solid var(--bg);
+      border-radius: 3px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .consent-label input[type="checkbox"]:checked ~ .consent-box {
+      background-color: var(--bg);
+    }
+
+    .form-consent.has-error .consent-box {
+      border-color: rgb(80, 41, 47);
+    }
+
+    .consent-error-msg {
+      /* Indent to line up with the paragraph text, not the checkbox —
+         matches the checkbox width (15px) + the label's gap (10px). */
+      margin-left: 25px;
+    }
+
+    .consent-link {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    .consent-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 12.5px;
+      letter-spacing: 0.3px;
+      line-height: 1.5;
+      color: var(--bg);
+      opacity: 0.85;
+    }
+
+    /* ── Submit button — hairline arrow, more to come later ── */
+    .lightbox-submit {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 53px;
+      height: 30px;
+      margin-left: auto;
+      margin-right: -2px;
+      margin-top: -13.7px;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .lightbox-submit svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      stroke: var(--bg);
+      stroke-width: 1.4;
+      stroke-linecap: butt;
+      stroke-linejoin: miter;
+      fill: none;
+      shape-rendering: geometricPrecision;
+    }
+
+    .lightbox-submit:focus-visible {
+      outline: 1px solid var(--bg);
+      outline-offset: 2px;
+    }
+
+    /* ── Desktop only: split the lightbox into two columns — heading + copy
+         on the left, form fields on the right — both confined to the
+         centre three-fifths (60%) of the page, bottoms aligned ── */
+    @media (min-width: 761px) {
+      .lightbox-box {
+        justify-content: center;
+        padding-right: 0;
+      }
+
+      .lightbox-content {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 80px;
+        width: auto;
+        max-width: none;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .lightbox-copy {
+        flex: 1 1 0;
+        max-width: 380px;
+        text-align: right;
+      }
+
+      .lightbox-form {
+        flex: 1 1 0;
+        max-width: 320px;
+        margin: 0;
+      }
+    }
+
+    /* ── Top navigation ── */
+    .site-nav {
+      position: fixed;
+      top: 36px;
+      left: 0;
+      display: flex;
+      justify-content: space-between;
+      width: calc(20vw + 96px); /* was 33.33vw — narrower container = ~0.6x the space-between gap, same on both sides by construction */
+      padding: 28px 32px;
+      opacity: 0;
+      animation: fadeIn 1.8s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    .nav-link {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-link:visited,
+    .nav-link:active,
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 560px) {
+      .ticker { height: 42px; padding: 0 12px 0 20px; }
+      .ticker-quote-wrap { font-size: 13.5px; letter-spacing: 1.6px; }
+
+      .site-nav {
+        top: 30px;
+        width: auto;
+        right: 0;
+        padding: 26px 20px 20px 20px;
+        gap: 20px;
+      }
+      .nav-link { font-size: 13px; letter-spacing: 1px; }
+
+      .site-footer {
+        padding-bottom: 26px;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px;
+      opacity: 0;
+      animation: fadeIn 1.8s ease forwards;
+      animation-delay: 0.4s;
+      font-family: var(--font-body);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: "desc weather" "contact weather";
+      align-items: end;
+    }
+
+    .footer-desc { grid-area: desc; }
+    .footer-row { grid-area: contact; display: contents; }
+    .footer-col-left { grid-area: contact; }
+    .footer-col-right { grid-area: weather; }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-col-left {
+      align-items: flex-start;
+      transform: scale(0.9);
+      transform-origin: bottom left;
+    }
+
+    .footer-col-right {
+      align-items: flex-end;
+    }
+
+    /* ── World clock / weather block ── */
+    .station {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      /* Small uniform nudge down to match the contact block's top/bottom —
+         purely visual (transform), doesn't touch layout, alignment, or
+         font-size, and applies consistently across every breakpoint since
+         it's on .station itself rather than a per-breakpoint wrapper.
+         Adjust this single value up/down if it needs to move further. */
+      transform: translateY(3px);
+    }
+
+    /* Desktop / PC only: the weather block has its own fixed height (115px) and
+       is no longer stretched to match the left column. Phone portrait (<=760px)
+       and phone landscape keep their own layouts below. */
+    @media (min-width: 761px) and (not ((orientation: landscape) and (max-height: 500px))) {
+      .station {
+        height: var(--pc-station-h, 115px);
+        gap: 0;
+        justify-content: space-between;
+        /* PC only: JS scales the whole weather block down (see matchStationRowWidths) so it is
+           exactly as tall as the contact block, anchored on the bottom-right corner so its
+           bottom stays level with the bottom of the contact block. */
+        transform-origin: bottom right;
+      }
+      /* PC only: weather icon at 0.85x of its current on-screen size (32.4px -> 27.54px).
+         Written as ".station .station-icon" so it out-ranks the base ".station-icon" rule further
+         down the file (the old rule here lost that tie, so it never actually applied). */
+      .station .station-icon {
+        width: 27.54px;
+        height: 27.54px;
+      }
+    }
+
+    /* City + time rows reveal independently of the weather row — the time's
+       font-size is derived from the city label, not from the weather fetch,
+       so it shouldn't be held hostage by a slow/hung network request. */
+    .station-row:nth-child(1),
+    .station-row:nth-child(2) {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .station.clock-ready .station-row:nth-child(1),
+    .station.clock-ready .station-row:nth-child(2) {
+      opacity: 1;
+    }
+
+    /* Weather row (icon + temperature) reveals once the fetch settles. */
+    .station-row:nth-child(3) {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .station.is-ready .station-row:nth-child(3) {
+      opacity: 1;
+    }
+
+    .station-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .station-city {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1;
+      letter-spacing: 4.1px;
+      text-transform: uppercase;
+      color: #000000;
+      font-weight: 400;
+      position: relative;
+      top: -0.9px;
+    }
+
+    .station-time {
+      font-family: var(--font-body);
+      font-size: 34.2px;
+      letter-spacing: 0.9px;
+      color: #000000;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .station-meta {
+      display: flex;
+      align-items: center;
+      gap: 6.3px;
+      font-family: var(--font-body);
+      font-size: 27px;
+      letter-spacing: 0.9px;
+      color: #000000;
+    }
+
+    .station-icon {
+      width: 32.4px;
+      height: 32.4px;
+      flex-shrink: 0;
+    }
+    .station-icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Clickable retry — only appears in place of the icon when the weather
+       fetch has failed. Sized to fill .station-icon exactly (100%/100%), so
+       it automatically matches the normal icon's dimensions at every
+       breakpoint without needing its own separate size rules. Same hairline
+       stroke treatment as the lightbox close/submit icons for consistency. */
+    .station-refresh-btn {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .station-refresh-btn svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      stroke: var(--text);
+      stroke-width: 1.4;
+      stroke-linecap: butt;
+      stroke-linejoin: miter;
+      fill: none;
+      shape-rendering: geometricPrecision;
+    }
+
+    /* Error state (same treatment as the Play page's weather reel): when the
+       weather fetch fails, the icon slot becomes the retry button and a small
+       "weather / update" note sits to its left, bottom-aligned, with the
+       temperature hidden. */
+    .station-meta.is-error {
+      align-items: flex-end;
+      gap: 13.5px;
+    }
+    .station-meta.is-error [data-icon] { order: 2; }
+    .station-meta.is-error .station-refresh-text { order: 1; }
+    /* The empty temperature span would otherwise still take part in the
+       flex layout (including its share of the gap), so drop it entirely. */
+    .station-meta.is-error [data-temp] { display: none; }
+    .station-refresh-text {
+      display: none;
+      flex-direction: column;
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 10px;
+      line-height: 1.15;
+      letter-spacing: 0.5px;
+      text-transform: lowercase;
+      text-align: left;
+      color: var(--text);
+      white-space: normal;
+    }
+    .station-meta.is-error .station-refresh-text { display: flex; }
+
+    /* ── Description block ── */
+  .footer-desc {
+  max-width: 420px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+  text-align: left;
+  margin: 0 0 14px 0;
 }
-.wall-thanks{font-family:var(--font-body);font-weight:400;font-size:17px;line-height:1.5;margin:0}
-.lb-desc.on a.lb-mail{pointer-events:auto;font-style:normal;color:inherit;text-decoration:underline;text-underline-offset:3px}
-.lb-nav{align-self:start;display:flex;justify-content:center;padding-top:20px}
-.lb-login{writing-mode:vertical-rl;white-space:nowrap;font-family:var(--font-mono);font-weight:300;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;padding:0}
-.lb-login:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.lb-clockbox{position:absolute;right:var(--gutter);bottom:28px;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
-.lb-foot{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;padding:22px var(--gutter) 26px;border-top:.5px solid var(--lb-line);opacity:0;transition:opacity .35s ease .2s}
-.lb-foot p{font-family:var(--font-body);font-weight:400;font-size:15px;line-height:1.5}
-.lb-foot .c{font-family:var(--font-mono);font-weight:300;font-size:13px;letter-spacing:.5px;margin-top:.6rem}
-.lb-clock{font-family:var(--font-body);font-size:13px;opacity:1}
-.lb-mode{font-family:var(--font-mono);font-weight:300;font-size:12px;letter-spacing:inherit;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
-@media(prefers-reduced-motion:reduce){.lb-star{animation:none}.lightbox-overlay,.lightbox-overlay.on{transition:none}}
-@media(max-width:1000px){
-  .lightbox-overlay{overflow-y:auto}
-  .lb-top{position:sticky;top:0;background:var(--lb-bg);z-index:2;font-size:12.5px;letter-spacing:1.4px;box-shadow:0 .5px 0 var(--lb-line)}   /* hairline under the top row, where the strip ends on the other pages */
-  .lb-top .lb-tag{display:none}
-  .lb-top .lb-pw{margin:0}
-  .lb-login-li{display:block}
-  .lb-meta,.lb-item:hover .lb-meta{opacity:0}
-  .lb-item[aria-expanded=true] .lb-meta{opacity:1}
-  .lb-close{margin-left:auto}
-  .lb-nav{display:none}
-  .lb-body{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:0;padding:0 var(--gutter) 20px;overflow:visible;flex:1 0 auto;border-top:0}
-  .lb-left{display:contents}
-  .lb-logo{grid-area:1/1/2/3;font-size:26px;margin:17px 0 0}
-  .lb-stage{grid-area:2/1/3/3;min-height:220px;padding:0}
-  .lb-menu{grid-area:3/1/4/2;align-self:end;gap:14px;margin:0;padding:21px 0 26px}   /* last link sits above the London/time line */
-  .lb-item{font-size:12px;padding:4px 0}
-  .lb-d{display:none}
-  .lb-star{width:min(13.65vw,56px)}
-  .lb-desc2{display:none}
-  .wall-in{left:var(--gutter);width:67.32vw;top:71px;transform:none}   /* phone: starts under the logo, like the text on the homepage */
-  #wall .wall-form .lb-step{gap:12px}
-  .wall-sub{width:max-content;max-width:calc(100vw - 2*var(--gutter))}   /* phone: as wide as the message above, so it sets in two lines */
-  .wall-sub{margin-bottom:18px}
-  .lightbox-overlay{overscroll-behavior:none}
+
+/* ── Contact block ── */
+.contact-block {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  text-align: left;
 }
-@media(max-width:1000px) and (orientation:portrait){   /* phone, upright: the lightbox never scrolls; everything is sized to fit the screen */
-  .lightbox-overlay{overflow:hidden}
-  .lb-body{flex:1 1 0;min-height:0}
-  .lb-stage{min-height:0}
-  .lb-form{left:var(--gutter);width:67.32vw;top:calc(44% - 64px);transform:translateY(-50%)}   /* 10% wider than before: room for 16 dots */
-  .lb-form input[type=password]:not(:placeholder-shown){width:111.12%;transform:scale(.9);transform-origin:left bottom}   /* dots 10% smaller. Scaled rather than given a smaller font so the field stays at 16px and iPhones do not zoom in on it */
-  .lb-row{flex-wrap:nowrap;white-space:nowrap}
-  .lb-q{font-size:14px}   /* so the whole question stays on one line in the narrower phone form */
-  .lb-form input{font-size:16px}
-  .lb-desc,.lb-desc.just{left:var(--gutter);width:66.7vw;min-height:12em;top:calc(44% - 64px);bottom:auto;transform:translateY(-50%);justify-content:center;font-size:14px;line-height:1.55}
-  .lb-desc.on{pointer-events:auto}
-  .lb-clockbox{position:static;grid-area:3/2/4/3;align-self:end;margin:0;padding:0}
-  .lb-foot{flex-direction:column;align-items:flex-start;gap:20px;margin-top:auto;padding:28px var(--gutter)}   /* footer sits at the bottom of the screen with the same 28px under it as the other pages */
-}
-</style>
+
+    .contact-label {
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .contact-line {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: #000000;
+      font-weight: 300;
+    }
+
+    .contact-link {
+      color: #000000 !important;
+      text-decoration: underline;
+    }
+    .contact-link:visited,
+    .contact-link:active,
+    .contact-link:hover {
+      color: #000000 !important;
+    }
+
+    @media (max-width: 760px) {
+      img { max-width: 165px; }
+      .site-footer {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "desc desc" "contact weather";
+        align-items: start;
+        gap: 45px 12px;
+        padding: 20px;
+      }
+      .footer-row { display: contents; }
+      .footer-col-left {
+        align-items: flex-start;
+        transform: none;
+        align-self: stretch;
+      }
+      .footer-col-right {
+        align-items: flex-end;
+        transform: none;
+        align-self: stretch;
+      }
+      .contact-block {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .station {
+        height: 100%;
+        justify-content: space-between;
+      }
+      .footer-desc { text-align: center; font-size: 15px; max-width: none; margin: 0 0 4px 0; justify-self: center; }
+      .contact-block { text-align: left; }
+      /* Base (desktop) sizes were lowered 0.5px; phone keeps its original sizes */
+      .contact-label { font-size: 15px; }
+      .contact-line { font-size: 16.5px; }
+      .station-city { font-size: 15px; letter-spacing: 2px; }
+      .station-time { font-size: 28px; }
+      .station-meta { font-size: 22px; }
+      .station-icon { width: 23px; height: 23px; }
+      /* Icon pinned to the left edge of the label and temperature to the right edge,
+         so a one-digit temperature ("9°C") doesn't leave the icon floating inwards.
+         (Error state keeps its own layout.) */
+      .station-meta:not(.is-error) { width: 100%; justify-content: space-between; }
+      /* Row gap tightened (8px -> 5.5px) so the weather block, and therefore the
+         contact block that stretches to match it, comes out at 82px tall. */
+      .station { width: auto; gap: 5.5px; }
+
+      .lightbox-box {
+        align-items: flex-end;
+        justify-content: center;
+        padding-right: 0;
+      }
+      .lightbox-content {
+        padding-bottom: 25px;
+        transform: translateY(32px);
+      }
+    }
+
+    /* ── Phone landscape (short viewport): keep the compact single-row
+         footer instead of the tall stacked portrait layout. Capped at
+         max-height so tablets in landscape (which have plenty of room)
+         keep the normal desktop-style footer untouched. ── */
+    @media (orientation: landscape) and (max-height: 500px) {
+      img { max-width: 110px; }
+
+      .ticker { height: 42px; padding: 0 12px 0 20px; }
+      .ticker-quote-wrap { font-size: 13.5px; letter-spacing: 1.6px; }
+
+      .site-nav { top: 24px; padding: 36px 20px 14px 20px; width: 33.33vw; }
+
+      .site-footer {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "desc weather" "contact weather";
+        align-items: end;
+        gap: 0;
+        padding: 14px 24px;
+      }
+
+      .footer-row { display: contents; }
+      .footer-col-left {
+        grid-area: contact;
+        align-items: flex-start;
+        transform: none;
+        align-self: end;
+      }
+      .footer-col-right {
+        grid-area: weather;
+        align-items: flex-end;
+        transform: none;
+        align-self: end;
+      }
+
+      .footer-desc {
+        text-align: left;
+        font-size: 12px;
+        line-height: 1.15;
+        max-width: 280px;
+        margin: 0 0 16px 0;
+        justify-self: start;
+      }
+
+      .contact-block { gap: 4px; text-align: left; }
+      .contact-label { font-size: 10px; letter-spacing: 1.5px; }
+      .contact-line { font-size: 11px; }
+
+      /* Weather block scaled down (all sizes x 10/11, same proportions as before) so LONDON
+         is the same size as CONTACT (10px). Its height is matched to the contact block in JS
+         (matchLeftColumnHeightToStation) and its 3px visual nudge is removed so the bottoms align. */
+      .station { gap: 2.7px; transform: none; justify-content: space-between; }
+      .station-city { font-size: 10px; letter-spacing: 1.36px; }
+      .station-time { font-size: 16.4px; line-height: 1; }
+      /* Weather row laid out like portrait: icon pinned to the left edge of the LONDON column,
+         temperature to the right edge, icon about 1.1x the temperature size (portrait is 23px
+         icon / 21px temperature; scaled by 10/15 for the smaller LONDON that is 15.3px / 14px). */
+      .station-meta { font-size: 14px; gap: 3.6px; line-height: 1; }
+      .station-meta:not(.is-error) { width: 100%; justify-content: space-between; }
+      .station-icon { width: 15.3px; height: 15.3px; }
+      /* Error state scaled down with the icon so the note + retry icon still fit the narrow row */
+      .station-meta.is-error .station-icon { width: 12.7px; height: 12.7px; }
+      .station-meta.is-error { gap: 5.5px; }
+      .station-refresh-text { font-size: 7.3px; }
+
+      .lightbox-close {
+        top: 0;
+      }
+
+      .lightbox-box {
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0 0 0 24px;
+      }
+      .lightbox-content {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 40px;
+        font-size: 15px;
+      }
+      .lightbox-copy {
+        flex: 1 1 0;
+        max-width: 340px;
+      }
+      .lightbox-heading {
+        font-size: 17px;
+      }
+
+      .lightbox-form {
+        flex: 1 1 0;
+        max-width: 300px;
+      }
+
+    }
+
+    /* Phone portrait: ticker, nav and footer are plain fixed elements again, exactly as in the
+       earlier version that behaved correctly around the lightbox (no full-screen fixed wrapper).
+       The logo is centred between nav and footer by script. The footer sits flush to the bottom,
+       lifted only inside in-app browsers that need clear space under it. */
+    @media (max-width: 760px) and (orientation: portrait) {
+      .in-twitter .site-footer { bottom: 56px; }
+      .in-instagram .site-footer,
+      .in-tiktok .site-footer,
+      .in-app .site-footer { bottom: 25px; }
+    }
+    /* Phone portrait: the company description is always exactly two lines, broken after "design".
+       Each line is kept on one line (nowrap) and the font shrinks only as far as needed to fit
+       the screen width: 15px on wider phones (unchanged), smaller on narrow ones. 23.3 is the
+       longer line's width in em at 15px; the script below (fitDescToTwoLines) then fine-tunes it
+       against the real font. */
+    @media (max-width: 760px) and (orientation: portrait) {
+      .footer-desc {
+        white-space: nowrap;
+        font-size: min(15px, calc((100vw - 40px) / 23.3));
+      }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9ZHK592471"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9ZHK592471');
+</script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xxr0mg59uq");
+</script>
+  <script>
+    // Twitter/X's in-app browser floats its own bar and a tweet panel over the bottom of the page.
+    // Flag it once (before first paint) so the CSS can keep the footer clear of that bar.
+    // Adding ?twitter to the address forces it on, handy for testing in Safari.
+    if (/Twitter/i.test(navigator.userAgent) || /[?&]twitter\b/.test(location.search)) {
+      document.documentElement.classList.add('in-twitter');
+    }
+    // Instagram and TikTok in-app browsers: same idea, flagged so the CSS can add bottom space.
+    // ?instagram / ?tiktok force them on for testing in Safari.
+    if (/Instagram/i.test(navigator.userAgent) || /[?&]instagram\b/.test(location.search)) {
+      document.documentElement.classList.add('in-instagram');
+    }
+    if (/musical_ly|BytedanceWebview|TikTok|trill/i.test(navigator.userAgent) || /[?&]tiktok\b/.test(location.search)) {
+      document.documentElement.classList.add('in-tiktok');
+    }
+    // Catch-all for any other in-app browser (TikTok when it doesn't name itself, Facebook, LinkedIn, etc.).
+    // Real iPhone browsers (Safari, Chrome, Firefox) all include "Safari/" in their user agent; in-app
+    // webviews usually don't. On Android, in-app webviews are marked "; wv)". Twitter/X is excluded
+    // because it has its own spacing above. ?inapp forces it on for testing.
+    (function () {
+      var ua = navigator.userAgent;
+      var isTwitter = document.documentElement.classList.contains('in-twitter');
+      var iosInApp = /iPhone|iPod/.test(ua) && !/Safari\//.test(ua);
+      var androidInApp = /Android/.test(ua) && /; wv\)/.test(ua);
+      if (!isTwitter && (iosInApp || androidInApp || /[?&]inapp\b/.test(location.search))) {
+        document.documentElement.classList.add('in-app');
+      }
+    })();
+  </script>
 </head>
 <body>
+  <h1 style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">Creative direction for conceptually ambitious brands.</h1>
 
-<div class="strip"><span class="s1">A curated directory<span class="ph-x"> for consumer enterprise and luxury</span></span><span class="s2"><span class="pw-ph">The Directory, </span>Powered by <a href="https://www.sabi.london" target="_blank" rel="noopener">sabi.london</a></span><button type="button" class="menu-btn" id="menuBtn" aria-haspopup="dialog" aria-controls="home"><span>Menu</span><i aria-hidden="true">+</i></button></div>
-
-<header class="head">
-  <a class="logo" href="#/" aria-label="+bureau">+bureau</a>
-  <div class="head-r">
-    <button class="go go-head" id="goBtn" type="button"><span>See results</span><svg class="mag" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.4" cy="5.6" r="4.2"/><path d="M7.3 8.7 1.5 14.5"/></svg></button>
-  </div>
-</header>
-
-<main>
-  <!-- SEARCH -->
-  <section class="view" id="v-search" aria-label="Search">
-    <div class="search">
-      <aside class="rail"><div class="rail-in">
-        <div class="counter">
-          <div class="counter-n" id="counterN">0</div>
-          <div class="counter-l" id="counterL">search results</div>
+  <div class="lightbox-overlay" id="smsLightbox" role="dialog" aria-modal="true" aria-label="Lightbox">
+    <div class="lightbox-box">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19"/>
+          <line x1="19" y1="5" x2="5" y2="19"/>
+        </svg>
+      </button>
+      <div class="lightbox-content" id="lightboxContent">
+        <div class="lightbox-copy">
+          <p class="lightbox-heading">Thoughtline</p>
+          <p>A creative prompt subscription.<br>A bite of incentive via SMS.</p>
+          <p>Weekly dispatch, Tuesdays 12:00 GMT.</p>
+          <p>Hypotheticals about culture, enterprise,<br>marketing, and design.<br>50 words, 18 seconds read time.</p>
+          <p>Just thoughts. No wrong answers.<br>(No replies at all, actually &ndash; it&rsquo;s one-way.)</p>
         </div>
-        <p class="hint mono" id="hint"></p>
-        <div class="chosen" id="chosen" aria-live="polite"></div>
-        <button type="button" class="reset" id="resetBtn" hidden>Clear all filters</button>
-        <p class="intro" id="intro">Discover your next connection.<br>Filter the directory by selecting up to three categories, then refine your results further by choosing relevant tags.</p>
-      </div></aside>
-      <div class="fields">
-        <div>
-          <div class="sec-h"><h2>Categories</h2><span id="catMeta"></span></div>
-          <div class="cat-list" id="catList"></div>
-        </div>
-        <div>
-          <div class="sec-h"><h2>Tags</h2><span id="tagMeta"></span></div>
-          <div class="tag-list" id="tagList"></div>
-        </div>
+        <form class="lightbox-form" id="lightboxForm" novalidate>
+          <div class="form-field" data-field="name">
+            <input type="text" name="name" placeholder="first name" autocomplete="name" autocapitalize="sentences" autocorrect="off" spellcheck="false" required>
+            <div class="form-error-msg">Required.</div>
+          </div>
+          <div class="form-row">
+            <div class="form-field form-field--code" data-field="areaCode">
+              <div class="code-input-wrap">
+                <span class="code-prefix" aria-hidden="true">+</span>
+                <input type="text" name="areaCode" placeholder="000" autocomplete="tel-country-code" inputmode="numeric" pattern="[0-9]*" maxlength="3" required>
+              </div>
+              <div class="form-error-msg">Required.</div>
+            </div>
+            <div class="form-field form-field--number" data-field="number">
+              <input type="tel" name="number" placeholder="number" autocomplete="tel-national" inputmode="numeric" required>
+              <div class="form-error-msg">Required.</div>
+            </div>
+          </div>
+          <div class="form-consent" data-field="consent">
+            <label class="consent-label">
+              <input type="checkbox" name="consent" required>
+              <span class="consent-box" aria-hidden="true"></span>
+              <span class="consent-text">I agree to receive SABI&rsquo;s weekly prompts by SMS. I understand that I can unsubscribe anytime by texting STOP. I've read the <a href="https://sabi.london/legal" target="_blank" class="consent-link">privacy policy</a>.</span>
+            </label>
+            <div class="form-error-msg consent-error-msg">Required.</div>
+          </div>
+          <button type="submit" class="lightbox-submit" aria-label="Submit">
+            <svg viewBox="0 0 60 34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M14 4 L14 14 Q14 20 20 20 L56 20"/>
+              <polyline points="44 10 56 20 44 30"/>
+            </svg>
+          </button>
+        </form>
+        <p class="form-success" id="formSuccess">You&rsquo;re on the list :)<br>Text you l8r</p>
       </div>
     </div>
-  </section>
-
-  <!-- RESULTS -->
-  <section class="view" id="v-results" aria-label="Results"><div class="wide" id="resultsBox"></div></section>
-
-  <!-- PROFILE -->
-  <section class="view" id="v-profile" aria-label="Company profile"><div class="prof" id="profBox"></div></section>
-
-  <!-- SAVED -->
-  <section class="view" id="v-saved" aria-label="Saved"><div class="wide" id="savedBox"></div></section>
-</main>
-
-<!-- ═══ Homepage lightbox (route #/): the +bureau front door. Opens over whichever page the visitor was on; × returns there ═══ -->
-<div class="lightbox-overlay" id="home" tabindex="-1" role="dialog" aria-modal="true" aria-label="+bureau home" aria-hidden="true">
-  <div class="lb-top">
-    <span class="lb-tag">A resource for consumer enterprise and luxury</span>
-    <span class="lb-pw">Powered by <a href="https://www.sabi.london" target="_blank" rel="noopener">sabi.london</a></span>
-    <button type="button" class="lb-close" id="homeClose"><span>Close</span><i aria-hidden="true">×</i></button>
   </div>
-  <div class="lb-body">
-    <div class="lb-left">
-      <div class="lb-logo">+bureau</div>
-      <ul class="lb-menu" id="lbMenu">
-        <li class="lb-about"><button type="button" class="lb-item" id="lbAbout" aria-expanded="false" data-desc="+bureau is for the brands seeking cultural currency while maintaining a distinct, exceptional quality. It connects people to specialists, resources and opportunities on the inside, looking beyond the most widely recognised names towards the more quiet but highly regarded influences in the business of consumer products."><span class="lb-name">About</span></button><p class="lb-d">+bureau is for brands that want to grow their cultural currency while staying distinct, elusive and exclusive. It connects them with the resources and people on the inside, going beyond the biggest names and the usual industry functions to something more specialised.</p></li>
-        <li><button type="button" class="lb-item" id="lbDir" data-desc="A curated directory of people, companies, services and resources to support consumer brands in the masstige to luxury segment."><span class="lb-name">Directory</span></button><p class="lb-d">Find companies, services and resources across consumer enterprise and luxury.</p></li>
-        <li><button type="button" class="lb-item" id="lbCal" aria-disabled="true" data-desc="A calendar for the major global events and key dates across the consumer industries."><span class="lb-name">Calendar</span><span class="lb-meta">Coming soon</span></button><p class="lb-d">A calendar of the industry’s events, launches and key dates.</p></li>
-        <li class="lb-login-li"><button type="button" class="lb-item lb-loginitem" id="lbLogin3"><span class="lb-name">Log in</span></button></li>
-        <li><button type="button" class="lb-item" id="lbContact" data-desc="Send questions, feedback, and support queries to office@sabi.london"><span class="lb-name">Contact</span></button></li>
-      </ul>
+
+  
+    <div class="ticker">
+      <div class="ticker-quote-wrap">
+        <span class="ticker-quote" id="tickerQuote" aria-live="polite"></span><span class="ticker-cursor" aria-hidden="true"></span>
+      </div>
+      <button type="button" class="ticker-icon-btn" id="tickerLightboxTrigger" aria-label="Open lightbox">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3,6 L21,12 L3,18 L6.2,12 Z"/>
+        </svg>
+      </button>
     </div>
-    <div class="lb-stage"><div class="lb-star" id="lbStar" aria-hidden="true"></div></div>
-    <div class="lb-desc" id="lbDesc" aria-live="polite"><span id="lbDescT"></span><a class="lb-go" id="lbGo" href="#/directory" hidden>start your search →</a></div>
-    <div class="lb-desc lb-desc2" id="lbDesc2" aria-hidden="true"><span id="lbDescT2"></span></div>
-    <form class="lb-form" id="lbForm" hidden autocomplete="on" data-step="login"><fieldset class="lb-step" data-step="login"><input type="email" name="email" id="lbUser" placeholder="email" autocomplete="email" aria-label="Email" autocapitalize="none" spellcheck="false" inputmode="email"><div class="lb-pwwrap"><input type="password" name="password" id="lbPass" placeholder="password" autocomplete="current-password" aria-label="Password"><button type="button" class="lb-eye" id="lbEye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12C4 7.5 7.7 5.2 12 5.2S20 7.5 22.5 12C20 16.5 16.3 18.8 12 18.8S4 16.5 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="lb-eye-slash" d="M3.5 3.5L20.5 20.5"/></svg></button></div><div class="lb-row"><button type="button" class="lb-go lb-submit" id="lbCreate">create an account</button><span class="lb-or">or</span><button type="submit" class="lb-go lb-submit">log in →</button></div><div class="lb-alt"><button type="button" class="lb-go lb-submit" id="lbForgot">forgot password?</button></div></fieldset><fieldset class="lb-step off" data-step="su1" disabled><input type="email" name="email" id="lbSuEmail" placeholder="email" autocomplete="email" aria-label="Email" autocapitalize="none" spellcheck="false" inputmode="email" required><div class="lb-pwwrap"><input type="password" name="new-password" id="lbSuPass" placeholder="password" autocomplete="new-password" aria-label="Password" minlength="8" required><button type="button" class="lb-eye" id="lbEye2" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12C4 7.5 7.7 5.2 12 5.2S20 7.5 22.5 12C20 16.5 16.3 18.8 12 18.8S4 16.5 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="lb-eye-slash" d="M3.5 3.5L20.5 20.5"/></svg></button></div><div class="lb-pwwrap"><input type="password" name="confirm-password" id="lbSuPass2" placeholder="confirm password" autocomplete="new-password" aria-label="Confirm password" required><button type="button" class="lb-eye" id="lbEye3" aria-label="Show confirm password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12C4 7.5 7.7 5.2 12 5.2S20 7.5 22.5 12C20 16.5 16.3 18.8 12 18.8S4 16.5 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="lb-eye-slash" d="M3.5 3.5L20.5 20.5"/></svg></button></div><div class="lb-row"><button type="button" class="lb-go lb-submit" id="lbSuBack">← back to login</button><span class="lb-or">or</span><button type="button" class="lb-go lb-submit" id="lbSuNext">next →</button></div></fieldset><fieldset class="lb-step off" data-step="su2" disabled><div class="lb-q" id="lbSuQ">Are you a business or an individual?</div><div class="lb-choices" role="radiogroup" aria-labelledby="lbSuQ"><label class="lb-choice"><input type="radio" name="kind" value="business" required checked><span>business</span></label><label class="lb-choice"><input type="radio" name="kind" value="individual"><span>individual</span></label></div><input type="text" name="company" id="lbSuName" placeholder="company name" autocomplete="organization" aria-label="Company name" required><div class="lb-row"><button type="button" class="lb-go lb-submit" id="lbSuBack2">← back</button><span class="lb-or">or</span><button type="submit" class="lb-go lb-submit" id="lbSuSubmit">submit →</button></div></fieldset></form>
-    <div class="lb-clockbox"><span class="lb-clock" id="lbClock"></span><button type="button" class="lb-mode" id="lbMode">Light mode</button></div>
-  </div>
-  <div class="lb-foot">
-    <div>
-      <p>+bureau is a platform built by SABI,<br>a creative consultancy offering strategy and design<br>for culture shaping presence and storytelling</p>
-      <p class="c">© 2026 SABI LDN</p>
-    </div>
-  </div>
-</div>
 
-<!-- ═══ Weekly search limit: the homepage lightbox at 85% opacity, with a membership sign-up ═══ -->
-<div class="lightbox-overlay" id="wall" tabindex="-1" role="dialog" aria-modal="true" aria-label="Search limit" aria-hidden="true">
-  <div class="lb-top">
-    <span class="lb-tag">A resource for consumer enterprise and luxury</span>
-    <span class="lb-pw"><span class="pw-ph">The Directory, </span>Powered by <a href="https://www.sabi.london" target="_blank" rel="noopener">sabi.london</a></span>
-    <button type="button" class="menu-btn" id="wallMenu"><span>Menu</span><i aria-hidden="true">+</i></button>
-  </div>
-  <div class="lb-body">
-    <div class="lb-left"><div class="lb-logo">+bureau</div></div>
-    <div class="lb-stage"></div>
-    <div class="wall-in">
-      <div class="wall-text"><p class="wall-msg">You’ve reached your weekly search limit.<br>Searches renew on Sundays 00:00 (your time).</p>
-      <p class="wall-sub">Register your interest in the paid membership for unlimited searches. Coming soon.</p></div>
-      <form class="lb-form wall-form" id="wallForm" autocomplete="on"><fieldset class="lb-step"><input type="email" name="email" id="wallEmail" placeholder="email" autocomplete="email" aria-label="Email" autocapitalize="none" spellcheck="false" inputmode="email" required><div class="lb-q" id="wallQ">Are you a business or an individual?</div><div class="lb-choices" role="radiogroup" aria-labelledby="wallQ"><label class="lb-choice"><input type="radio" name="wkind" value="business" required checked><span>business</span></label><label class="lb-choice"><input type="radio" name="wkind" value="individual"><span>individual</span></label></div><input type="text" name="company" id="wallName" placeholder="company name" autocomplete="organization" aria-label="Company name" required><div class="lb-row"><button type="submit" class="lb-go lb-submit">sign up →</button></div></fieldset></form>
-      <p class="wall-thanks" id="wallThanks" hidden>Thank you, we’ll be in touch.</p>
-    </div>
-    <div class="lb-clockbox"><span class="lb-clock" id="wallClock"></span><button type="button" class="lb-mode" id="wallMode">Light mode</button></div>
-  </div>
-  <div class="lb-foot">
-    <div>
-      <p>A directory curated by SABI<br class="br-ph"> for the world of consumer enterprise and luxury.<br>Selected by hand, not exhaustive.</p>
-      <p class="c">© 2026 SABI LDN</p>
-    </div>
-  </div>
-</div>
+    <nav class="site-nav">
+      <a href="https://sabi.london/about" class="nav-link">About</a>
+      <a href="https://sabi.london/services/"class="nav-link">Services</a>
+      <a href="https://sabi.london/projects/" class="nav-link">Index</a>
+    </nav>
 
-<footer class="foot">
-  <div>
-    <p>A directory curated by SABI<br class="br-ph"> for the world of consumer enterprise and luxury.<br>Selected by hand, not exhaustive.</p>
-    <p class="c">© 2026 SABI LDN</p>
-  </div>
-</footer>
+    
+      <img src="sabi-logo.png" alt="SABI">
 
-<script>
-/* ════════════════════════════════════════════════════════════
-   CONFIG — the open decisions from the brief live here so they are
-   easy to change while testing against real data.
-   ════════════════════════════════════════════════════════════ */
-var CONFIG = {
-  MIN_CATEGORIES: 1,   // a search needs at least this many categories
-  MAX_CATEGORIES: 3,
-  MAX_TAGS: 5,         // at most this many tags can be selected (for now)
-   // ...and allows at most this many
-  CAT_LOGIC: 'OR',     // selected categories: a company needs ANY of them
-  TAG_LOGIC: 'OR',     // selected tags (on top of the category match): 'OR' = company needs ANY selected tag, 'AND' = ALL
-  DIM_TAGS: true,      // dim (still clickable) tags that no company in the selected categories has
-  PAGE_SIZE: 10,
-  MAX_BOOKMARKS: 50
-};
-var FREE_SEARCHES=5;   /* searches per week before the membership wall */
-var DIR='#/directory';   /* the directory's own address; '#/' is the +bureau homepage */
+    <footer class="site-footer">
+      <p class="footer-desc">A creative consultancy offering direction and design <br class="desc-break">for culture-shaping presence and storytelling.</p>
 
-var CATS = ['Public Relations & Communications', 'Media', 'Creative Content & Production', 'Events', 'Space', 'Networking & Community', 'Human Resources & Education', 'Consulting & Mentoring', 'Consumer & Market Insights', 'Sales & Merchandising', 'Curation & Sourcing', 'Finance', 'Legal', 'Environment & Sustainability'];
-var TAGS = ['Art & Design', 'Fashion', 'Beauty & Cosmetics', 'Health & Wellness', 'Sports', 'Food & Beverage', 'Hospitality', 'Travel', 'Automotive', 'Technology', 'AI', 'Virtual Reality (VR) & Augmented Reality (AR)', 'Website', 'E-commerce', 'Retail', 'Wholesale', 'Showroom', 'Sample sales', 'Trade show', 'Resale', 'Vintage & Antiques', 'Shipping & fulfilment', 'Storage', 'Exhibition space', 'Advertising', 'Brand partnerships', 'Social Media', 'Influencer marketing', 'Affiliate marketing', 'Email marketing', 'Newsletter', 'Editorial', 'Translation', 'Books & Publishing', 'Press & News', 'Media training', 'Content production', 'Music', 'Photography & Videography', 'Studio space', 'Creative direction', 'Casting', 'Model management', 'Talent management', 'Entertainment', 'Trend forecasting', 'Research', 'Consulting', 'Mentoring', 'Business accelerator', 'Grants & Awards', 'Venture Capital', 'Private Equity', 'Investor', 'Real estate', 'Accounting', 'Tax', 'Licensing', 'Intellectual property', 'Quality, Safety & Compliance', 'Certification', 'Employee Training', 'Job board', 'Appointments', 'Recruitment', 'Office resources', 'Coworking space', 'Meeting space', "Members' club", 'Private transport'];
+      <div class="footer-row">
+        <div class="footer-col footer-col-left">
+          <div class="contact-block">
+            <span class="contact-label">Contact</span>
+            <a href="mailto:office@sabi.london" target="_blank" rel="noopener" class="contact-line contact-link">office@sabi.london</a>
+            <a href="tel:+447400192837" class="contact-line contact-link">+44 7400 192837</a>
+          </div>
+        </div>
 
-/* ════════════════════════════════════════════════════════════
-   DATA — the test dataset, loaded exactly as exported from the sheet.
-   Columns: Category | Company | Details | Tags | Similar | Ethos | Model | HQ (City) | Country
-   (any stray "Category / Company…" header row is skipped)
-   In production this is served from a rate-limited server API, never shipped as a client-side file.
-   ════════════════════════════════════════════════════════════ */
-var RAW = [
-  ["Finance, Consulting & Mentoring", "Bridge Mentorship by True Beauty Ventures", "A collaboration between Beauty Independent and True Beauty Ventures, is a 6-month accelerator program designed to help emerging beauty and wellness brands in North America become \"funding ready\". It provides structured mentorship, coaching, and access to a network of industry experts, service providers, and investors", "Mentoring, Consulting, Venture Capital, Private Equity, Business accelerator", "Glossier for Good, True Beauty Ventures, Diet Paratha Family Tree Mentoring, Beauty Independent", "", "", "", "","https://www.truebeautyventures.com/mentorship"],
-  ["Public Relations & Communications", "Forster Jones & Associates", "Strategic global communications and policy advice for individuals or companies", "Consulting, Talent management", "Marquis", "Black owned", "", "", "","https://forsterjones.com/"],
-  ["Spaces, Events", "Lighthouse Club", "Private members' club for recovery and wellness targeted to creative professionals.", "Members' club, Hospitality", "Mills Fabrica, Uncommon", "", "", "", "","https://lighthouseclub.co.uk/"],
-  ["Consulting & Mentoring, Human Resources & Education, Networking & Community", "Diet Paratha Family Tree Mentoring", "Diet Paratha’s Family Tree mentoring programme creates impactful opportunities by providing pathways to develop creative careers. Alongside distributing grants to talent, ensuring they have the resources to create art and build sustainable careers.", "Mentoring", "Black Seed VC, Black Ambition, Glossier for Good, Fifteen Percent Pledge", "Asian owned", "", "", "","https://dietparatha.com/mentoring"],
-  ["Consulting & Mentoring, Finance", "Black Ambition", "An organisation working to support entrepreneurs from underrepresented and minority backgrounds to succeed at raising startup capital needed for their businesses. Working to close America’s wealth and opportunity gaps through an annual prize competition and training initiatives for entrepreneurs at historically Black colleges and universities (HBCUs).", "Grants & Awards", "Black Seed VC, Fifteen Percent Pledge, Glossier for Good, Diet Paratha Family Tree Mentoring, Arrive", "Black owned", "", "", "","https://blackambitionprize.com/"],
-  ["Finance, Consulting & Mentoring", "Fifteen Percent Pledge", "A non-profit advocacy organisation aiming to close the racial wealth gap. It calls for retailers to pledge 15% of their purchasing power to Black-owned businesses and has since partnered with several major organisations to increase Black business representation and wealth generation. They offer grants to underrepresented creators and entrepreneurs and provide an expansive database of Black-owned businesses.", "Grants & Awards", "Black Ambition, Black Seed VC, Glossier for Good, Diet Paratha Family Tree Mentoring, The Angel Group", "Black owned", "", "", "","https://15percentpledge.org/"],
-  ["Finance, Consulting & Mentoring", "Glossier for Good", "Glossier for Good invests in entrepreneurs and nonprofits expanding the definition of beauty with their products, programs, and initiatives.", "Investor, Mentoring, Grants & Awards", "Fifteen Percent Pledge, Black Ambition, Black Seed VC, Diet Paratha Family Tree Mentoring, The Angel Group", "", "", "", "","https://uk.glossier.com/pages/glossier-for-good?srsltid=AfmBOorvdhnlYNgJ0Iw7P2uJnHAb4YJE3AIOiRJreyCCFf5CA4s_u9B9"],
-  ["Consumer & Market Insights", "Vogue Business Beauty Index", "An annual report on the world's top 30 beauty brands, published by Vogeu Business. Includes insider interviews, valuable case studies, and actionable insights.", "Beauty & Cosmetics, E-commerce, Research", "", "", "", "", "","https://www.voguebusiness.com/tag/vogue-business-beauty-index"],
-  ["Consumer & Market Insights, Sales & Merchandising", "The Lyst Index", "The Lyst Index is a global fashion intelligence resource and shopping destination providing quarterly insights reports and rankings of the biggest names in fashion, sales, engagement and more.", "Research, Retail, E-commerce, Fashion & Accessories", "", "", "", "", "","https://www.lyst.co.uk/the-lyst-index/the-lyst-index-q1-25/?paid_session_id=af3c0621-ae3e-4119-b41d-dfb1cef8f7a9"],
-  ["Consumer & Market Insights, Sales & Merchandising", "Windowswear", "A database for insights supporting visual designers working on physical retail and e-commerce environments for brands. Content includes visual merchandising, window displays, retail & interior design, product packaging, e-commerce, technology and more from the hottest global brands.", "Research, Fashion & Accessories, Retail, E-commerce, Grants & Awards, Art & Design", "Retail Dive, Similarweb, Deselle Partners, Paragone, Salt", "", "", "", "","https://www.windowswear.com/"],
-  ["Finance", "Stripes", "Global growth investors in consumer products and brands. Past and current portfolio includes Erewhon, A24, Khaite, Pleo, Kosas, Flex, and Remitly", "Investor, Venture Capital, Private Equity, Fashion & Accessories, Technology, Beauty & Cosmetics, Health & Wellness", "Imaginary Ventures, Beach House Group, Iris Ventures", "", "", "", "","https://www.stripes.co/"],
-  ["Sales & Merchandising", "Rainbow Wave", "Independent wholesale agency offering an integrated solution to sales and communications. Supporting clients with tailored strategic advice.", "Consulting, Wholesale", "Arddun Agency, Claret Showroom", "", "", "", "","https://rainbowwave.com/"],
-  ["Sales & Merchandising", "Arddun Agency", "London-based international wholesale and consulting agency, specialising in womenswear and lifestyle brands.", "Wholesale, Retail, Fashion & Accessories, Consulting", "Rainbow Wave, Claret Showroom", "", "", "", "","https://arddunagency.com/"],
-  ["Sales & Merchandising", "The Nold", "An innovative resale and sample sale platform aiming to help brands retake ownership of the lifecycle of their products. It is an online marketplace for authentic samples, archival collections, pre-loved items and overstock items that is brand-led rather than community based; in other words, the items are sourced directly from brands themselves.", "Fashion & Accessories, Sample sales, Retail", "The Music Room, Arlettie", "", "", "", "","https://thenold.com/?srsltid=AfmBOopvOG3ZGNwrQg3ak-gJV2C8XM554zlpxNqcysavaeKyx4-XEaiB"],
-  ["Sales & Merchandising", "Arlettie", "Exclusive luxury sample sales for luxury and fashion brands in Paris, London and Milan.", "Fashion & Accessories, Sample sales, Retail", "The Music Room, The Nold", "", "", "", "","https://www.arlettie.com/en/"],
-  ["Sales & Merchandising, Spaces", "The Music Room", "Sample sale space for the latest designer brands, sample sales, fashion shows, press days, art & culture events.", "Fashion & Accessories, Sample sales, Retail", "Arlettie, The Nold, Showcase", "", "", "", "","https://www.themusicroom.co.uk/work-with-us"],
-  ["Sales & Merchandising", "Showcase", "Host and organizer of luxury sample sales in London, New York, Sydney, and other locations. Partnering with global fashion houses, brands, and designers to offer exclusive discounts on items like clothing, skincare, and homeware. These sales are members-only and operate on a timed-slot basis to manage the shopping experience", "Showroom, Fashion & Accessories, Sample sales", "Arlettie, The Music Room, The Nold", "", "", "", "","https://www.showcase.co/"],
-  ["Sales & Merchandising", "Claret Showroom", "Wholesale agency covering Europe, The Middle East & The USA.", "Showroom, Fashion & Accessories, Wholesale", "Arddun Agency, Rainbow Wave, Showcase", "", "", "", "","https://www.claretshowroom.com/"],
-  ["Consumer & Market Insights, Curation & Sourcing", "Maddox Art Investment Guide", "Maddox Galleries art investment advisory segment.", "Hospitality, Investor, Consulting, Art & Design", "Malata, Dreweatts 1759, 1st Dibs, Rajan Bijlani, Artnet, Artsy", "", "", "", "","https://maddoxgallery.com/art-investment-advisory/"],
-  ["Consumer & Market Insights, Media", "TechCrunch", "Tech news and analysis with a focus on founders and startup teams", "Technology, Research, Press & News", "Wellfound:Weekly, Afro Tech, Wired, Morning Brew", "", "", "", "","https://techcrunch.com/"],
-  ["Consumer & Market Insights, Media", "Digiday", "A news platform for the media, marketing, and technology industry.", "Technology, Advertising, Press & News", "Morning Brew, TechCrunch, Wellfound:Weekly, Afro Tech, Wired", "", "", "", "","https://digiday.com/"],
-  ["Consumer & Market Insights, Media", "Wired", "A digital and monthly print magazine that focuses on how emerging technologies affect culture, the economy, and politics. It's known for its in-depth coverage of science, technology, culture, and business, and its striking photography and design. Published by Condé Nast.", "Technology, Research, Health & Wellness, Press & News", "TechCrunch, Wellfound:Weekly, Morning Brew, Afro Tech, Puck News", "", "", "", "","https://www.wired.com/"],
-  ["Creative Content & Production", "VMV studio", "Colourama + lifestyle photography/videography space availabe for hire in West London", "Content production, Studio space, Photography & Videography", "", "", "", "", "","https://www.vmv.studio/"],
-  ["Creative Content & Production", "Studio/Space by VMV", "Colourama + lifestyle photography/videography space availabe for hire in West London", "Content production, Photography & Videography", "Makerversity, Bloqs", "", "", "London", "United Kingdom","https://www.vmv.studio/space"],
-  ["Finance", "Slow Ventures", "A generalist early stage venture capital firm based in San Francisco, Boston, and New York,", "Private Equity, Venture Capital, Investor", "Iris Ventures", "", "", "San Francisco", "United States","https://slow.co/"],
-  ["Public Relations & Communications", "RKM", "PR and Communications agency for the Beauty, Aesthetics and Wellness sectors.", "Consulting, Beauty & Cosmetics, Health & Wellness, Influencer marketing, Social Media", "1996 PR, Shamoon Marketing Communications, Monty, SEEN Group, Brandstand Communications", "", "", "London", "United Kingdom","https://rkmcom.com/pr-and-communications-agency/"],
-  ["Public Relations & Communications", "Shamoon Marketing Communications", "A full-service communications agency specializing in beauty, health, medical aesthetics and lifestyle.", "Health & Wellness, Beauty & Cosmetics, Editorial, Consulting, Press & News", "1996 PR, RKM, SEEN Group, The Editor's List, Black Skin Directory", "", "", "New York", "United States","https://www.shamoonmc.com/"],
-  ["Media", "Tilted Axis Press", "An independent publisher of contemporary literature by the Global Majority, translated into or written in a variety of Englishes.", "Translation, Books & Publishing", "Diet Paratha, Weglot Translate", "", "", "", "","https://www.tiltedaxispress.com/"],
-  ["Curation & Sourcing", "Beowulf Capital", "A private investment firm that uses its own balance sheet and partner capital to invest in a concentrated portfolio of private companies, with a special interest in systems and information management", "Technology, Research, E-commerce", "", "", "", "", "","https://beowulfcap.com/"],
-  ["Curation & Sourcing", "Artnet", "An online platform for the international art market, offering services like art market analysis, auction results, and online art sales", "Hospitality, Art & Design", "Beowulf Capital, Artsy, Maddox Art Investment Guide", "", "", "", "","https://www.artnet.com/"],
-  ["Curation & Sourcing", "Artsy", "Artsy is the world's largest online art marketplace.", "Hospitality, Art & Design, Investor", "Dreweatts 1759, Beowulf Capital", "", "", "", "","https://www.artsy.net/"],
-  ["Media", "Allure", "A leading women's fashion magazine focused on beauty, published monthly by Condé Nast", "Fashion & Accessories, Beauty & Cosmetics, Affiliate marketing, Press & News", "Cosmetics Business, Beauty Independent, Goop, Violet Grey", "", "", "", "","https://www.allure.com/"],
-  ["Human Resources & Education", "Wellfound Jobs", "Job board", "Technology, Health & Wellness, Job board, Research", "Welcome To The Jungle", "", "", "", "","https://wellfound.com/jobs"],
-  ["Consumer & Market Insights, Human Resources & Education, Media", "Wellfound:Weekly", "News", "Technology, Health & Wellness, News, Research", "TechCrunch, Wired, Afro Tech, Morning Brew, Retail Dive, Little Black Book", "", "", "", "","https://wellfound.com/discover/blog/newsletters"],
-  ["Media, Consumer & Market Insights", "Puck News", "An American digital media company founded in 2021. Puck's coverage aims to cover the 'four centers of power' in the United States: Silicon Valley, Hollywood, Washington, D.C. and Wall Street", "Research, Newsletter, Fashion & Accessories, Press & News", "The Stanza, Business of Fashion, Dogma, Morning Brew, Wired, Feed Me", "", "", "", "","https://puck.news/?_gl=1%2A1fls2aw%2A_up%2AMQ..%2A_ga%2AMTYyNDM1MjkxNi4xNzQzMTY5MjMy%2A_ga_SEFD191RFM%2AMTc0MzE2OTIzMS4xLjAuMTc0MzE2OTIzMS4wLjAuMTU2NTUxMzIzNQ.."],
-  ["Media, Consumer & Market Insights", "The Stanza", "A newsletter about the business of hospitality, style, fashion, and the consumer experience from an investor's perspective. By Nadine Cho.", "Health & Wellness, Hospitality, Travel, Food & Beverage, Newsletter, Press & News", "Puck News, The Sybarite, Family Style, Eaten Magazine, Grub Street (New York Magazine)", "", "", "", "","https://www.thestanzamedia.com/"]
-];
+        <div class="footer-col footer-col-right">
+          <div class="station" id="station">
+            <div class="station-row">
+              <span class="station-city">London</span>
+            </div>
+            <div class="station-row">
+              <span class="station-time" data-time>--:--</span>
+            </div>
+            <div class="station-row">
+              <span class="station-meta">
+                <span class="station-icon" data-icon></span>
+                <span data-temp>--°C</span>
+                <span class="station-refresh-text" data-refresh-text hidden>WEATHER<br>UPDATE</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
 
-/* The sample uses a few labels that differ from the taxonomy in the brief.
-   They are mapped here so those companies stay reachable; edit or empty this to see the raw behaviour. */
-var ALIAS_CAT = {'Spaces':'Space'};
-var ALIAS_TAG = {'News':'Press & News','Fashion & Accessories':'Fashion'};   /* old spellings still in the sheet or sample data map to the current tag name */
+  <script>
+    // ── Typewriter quote reel (replaces the old scrolling ticker) ──
+    const TICKER_QUOTES = [
+      'All the good ideas are outside',
+      'No detail too casual',
+      'Signed, on and off paper',
+      'We saw you see it first',
+      'Tuesday afternoons are cancelled',
+      'The business of good impressions'
+      // Add a 6th quote here as another string in the array, if needed.
+    ];
 
-function list(s,alias){
-  var out=[], keep=CATS.concat(TAGS).filter(function(l){return l.indexOf(',')>-1});   /* labels that contain a comma, e.g. "Quality, Safety & Compliance" */
-  s=(s||'');
-  keep.forEach(function(l,i){ s=s.split(l).join('\u0001'+i+'\u0001'); });
-  s.split(',').forEach(function(x){
-    x=x.replace(/\u0001(\d+)\u0001/g,function(m,i){return keep[+i]});
-    x=x.trim(); if(!x)return;
-    x=(alias&&alias[x])||x;
-    if(out.indexOf(x)<0)out.push(x);
-  });
-  return out;
-}
-function buildDB(raw){
-  return raw.map(function(r,i){
-    var f=r[10]||r[2]||'';   /* "Details formatted" column (with *italics*) if present, else plain Details */
-    return {id:i,name:r[1],cats:list(r[0],ALIAS_CAT),desc:f.replace(/\*([^*\n]+?)\*/g,'$1'),dh:esc(f).replace(/\*([^*\n]+?)\*/g,'<em>$1</em>'),tags:list(r[3],ALIAS_TAG),similar:list(r[4]),ethos:list(r[5]),model:r[6],city:r[7],country:r[8],site:r[9]||''};
-  });
-}
-var DB = buildDB(RAW);   /* built-in sample data; replaced by the live sheet below when it loads */
+    const TYPE_SPEED_MS = 83;      // per character, typing (1.5x slower than before)
+    const DELETE_SPEED_MS = 45;    // per character, deleting (1.5x slower than before)
+    const HOLD_MS = 3500;          // pause once fully typed
+    const GAP_MS = 400;            // pause once fully deleted, before next quote
 
-/* ═══ Live data: published Google Sheet (CSV) ═══
-   Edit the sheet and the site follows within a few minutes. Columns are matched by HEADING, so their order doesn't matter.
-   If the sheet can't be reached, the built-in data above is used instead. */
-var SHEET_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQG4r_MCwDPlvqoweYlKuewQ4O4tO9q7_hfoN6I0J9H8WWpRMs0wXNcgsmwxNwBFoFb4i2_UUowVg-Z/pub?gid=0&single=true&output=csv';
-var SHEET_COLS={   /* our field -> accepted headings (case / spacing / punctuation ignored) */
-  cat:['category','categories'], name:['company','companyname','name','lead'], desc:['details','detail','description'], descf:['detailsformatted','detailsitalics','detailsformatting'],
-  tags:['tags','tag'], similar:['similar','similarleads','similarcompanies'], ethos:['ofnote','ethos','distinctions'],
-  model:['model','businessmodel'], city:['city','hqcity','location'], country:['country','hqcountry'],
-  site:['website','url','link','site'], live:['live','published','publish','show']
-};
-function parseCSV(t){
-  var rows=[],row=[],f='',q=false,i=0,ch;
-  t=t.replace(/^\uFEFF/,'');
-  for(;i<t.length;i++){
-    ch=t[i];
-    if(q){ if(ch==='"'){ if(t[i+1]==='"'){f+='"';i++} else q=false } else f+=ch }
-    else if(ch==='"') q=true;
-    else if(ch===','){ row.push(f); f='' }
-    else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&t[i+1]==='\n')i++; row.push(f); f=''; rows.push(row); row=[] }
-    else f+=ch;
-  }
-  if(f!==''||row.length){ row.push(f); rows.push(row) }
-  return rows;
-}
-function sheetToRaw(rows){
-  if(rows.length<2) return null;
-  var norm=function(h){return String(h).toLowerCase().replace(/[^a-z0-9]/g,'')}, hd=rows[0].map(norm), ix={};
-  Object.keys(SHEET_COLS).forEach(function(k){ ix[k]=-1; SHEET_COLS[k].some(function(a){var j=hd.indexOf(a); if(j>-1){ix[k]=j;return true}}) });
-  if(ix.name<0||ix.cat<0) return null;   /* not the directory tab: keep built-in data */
-  var get=function(r,k){return ix[k]<0?'':String(r[ix[k]]==null?'':r[ix[k]]).trim()};
-  var out=[];
-  rows.slice(1).forEach(function(r){
-    if(!get(r,'name')) return;
-    if(ix.live>-1 && !/^(true|yes|y|1|x|✓|✔)$/i.test(get(r,'live'))) return;   /* only ticked rows go on the site */
-    out.push([get(r,'cat'),get(r,'name'),get(r,'desc'),get(r,'tags'),get(r,'similar'),get(r,'ethos'),get(r,'model'),get(r,'city'),get(r,'country'),get(r,'site'),get(r,'descf')]);
-  });
-  return out;
-}
-function loadSheet(done){
-  var finished=false, end=function(){ if(!finished){finished=true;done()} };
-  setTimeout(end,5000);   /* never keep the visitor waiting more than 5s */
-  try{
-    fetch(SHEET_URL,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text() })
-    .then(function(t){ var raw=sheetToRaw(parseCSV(t)); if(raw&&raw.length){ RAW=raw; DB=buildDB(raw) } })
-    .catch(function(e){ console.warn('Sheet not loaded, using built-in data',e) })
-    .then(end);
-  }catch(e){ end() }
-}
+    const tickerQuoteEl = document.getElementById('tickerQuote');
 
-/* ═══ State ═══ */
-var selCats={}, selTags={}, shown=CONFIG.PAGE_SIZE, lastResults=[];
-function keys(o){return Object.keys(o)}
-function $(id){return document.getElementById(id)}
-function esc(s){return String(s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+    function typewriterLoop(index = 0) {
+      const quote = TICKER_QUOTES[index];
+      let charIndex = 0;
 
-/* ═══ Search logic (single place — swap as decisions are made) ═══ */
-function matches(c,cats,tags){
-  /* (company has ANY selected category) AND (company has the selected tag(s)); no category = no results */
-  if(!cats.length) return false;
-  var okC = CONFIG.CAT_LOGIC==='OR'
-    ? cats.some(function(x){return c.cats.indexOf(x)>-1})
-    : cats.every(function(x){return c.cats.indexOf(x)>-1});
-  if(!okC) return false;
-  if(!tags.length) return true;
-  return CONFIG.TAG_LOGIC==='OR'
-    ? tags.some(function(x){return c.tags.indexOf(x)>-1})
-    : tags.every(function(x){return c.tags.indexOf(x)>-1});
-}
-function run(cats,tags){return DB.filter(function(c){return matches(c,cats,tags)})}
-function count(cats,tags){return run(cats,tags).length}
-
-/* ═══ Result ordering ═══
-   1) most selected categories + tags matched first
-   2) within a tie: a shuffle that is fixed for one search (seed), so scrolling, the back button and
-      removing a chip never reorder the list, but a fresh search gives a fresh order.
-   (Future: focus / rarity tie-breakers, paid priority — add them between 1 and 2.) */
-var seed=Math.floor(Math.random()*4294967296);
-function newSeed(){seed=Math.floor(Math.random()*4294967296)}
-function shuffleKey(id){
-  var x=Math.imul(id+1,374761393)^Math.imul(seed|0,668265263);
-  x=Math.imul(x^(x>>>13),1274126177);
-  return (x^(x>>>16))>>>0;
-}
-function rank(list,cats,tags){
-  var sc={};
-  list.forEach(function(c){
-    sc[c.id]=cats.filter(function(x){return c.cats.indexOf(x)>-1}).length+tags.filter(function(x){return c.tags.indexOf(x)>-1}).length;
-  });
-  return list.slice().sort(function(a,b){return (sc[b.id]-sc[a.id])||(shuffleKey(a.id)-shuffleKey(b.id))});
-}
-
-/* ═══ Saved (per device / browser; no saved searches by design) ═══ */
-function getSaved(){try{return JSON.parse(localStorage.getItem('bureau.saved')||'[]')}catch(e){return window.__saved||[]}}
-function setSaved(a){window.__saved=a;try{localStorage.setItem('bureau.saved',JSON.stringify(a))}catch(e){}}
-function isSaved(id){return getSaved().indexOf(id)>-1}
-function toggleSaved(id){
-  var a=getSaved(), i=a.indexOf(id);
-  if(i>-1)a.splice(i,1); else { if(a.length>=CONFIG.MAX_BOOKMARKS){alert('Saved limit reached ('+CONFIG.MAX_BOOKMARKS+').');return} a.push(id) }
-  setSaved(a);
-}
-
-/* ═══ Search view ═══ */
-function renderSearch(){
-  var cats=keys(selCats), tags=keys(selTags);
-  $('resetBtn').hidden=!(cats.length||tags.length);
-  var total=(cats.length+tags.length)? count(cats,tags) : 0;
-  $('counterN').textContent=total;
-  $('counterL').textContent=total===1?'search result':'search results';
-
-  /* Categories: once the maximum is chosen, the rest are locked (unclickable).
-     Tags: greyed out and locked until a category is chosen; after that, dimmed (still clickable) only if no company in the chosen categories has that tag. Any number of tags can be selected. */
-  var atMax=cats.length>=CONFIG.MAX_CATEGORIES, atMaxT=tags.length>=CONFIG.MAX_TAGS;
-  $('catList').innerHTML=CATS.map(function(c){return optBtn(c,'cat','pill',false,atMax&&!selCats[c])}).join('');
-  $('tagList').innerHTML=TAGS.map(function(t){
-    if(!cats.length) return optBtn(t,'tag','pill',true,!selTags[t]);          /* no category: all tags greyed; unselected ones locked */
-    var dim=CONFIG.DIM_TAGS&&count(cats,[t])===0;                            /* greyed if no company in the chosen categories has it (selected tags too; they stay removable) */
-    return optBtn(t,'tag','pill',dim,dim||(atMaxT&&!selTags[t]))}).join('');
-  $('catMeta').textContent=cats.length+' / '+CONFIG.MAX_CATEGORIES+' selected';
-  $('tagMeta').textContent=tags.length+' / '+CONFIG.MAX_TAGS+' selected';
-
-  var chips=cats.map(function(c){return chip(c,'cat')}).concat(tags.map(function(t){return chip(t,'tag')})).join('');
-  $('chosen').innerHTML=chips;
-
-  var n=cats.length+tags.length;
-  $('goBtn').hidden = false;                      /* always visible in the header on the search page; enabled once a category is chosen */
-  $('goBtn').disabled = cats.length<CONFIG.MIN_CATEGORIES || total===0;
-  $('intro').hidden = n>0;                         /* instruction text goes away once the user starts selecting */
-  $('hint').classList.toggle('dim',n===0);   /* "No selections made." is the faded grey it was before */
-  $('hint').textContent = n===0 ? 'No selections made.' : total===0 ? 'No results yet. Select more filters to find a match.' : '';   /* same slot under the counter for both messages */
-}
-function optBtn(label,type,cls,dim,locked){
-  var sel=(type==='cat'?selCats:selTags)[label];
-  return '<button type="button" class="'+cls+(dim?' off':'')+'" data-type="'+type+'" data-v="'+esc(label)+'" aria-pressed="'+(!!sel)+'"'+(locked?' disabled':'')+'><span>'+esc(label)+'</span></button>';
-}
-function chip(v,type){return '<button type="button" class="chip" data-type="'+type+'" data-v="'+esc(v)+'" aria-label="Remove '+esc(v)+'">'+esc(v)+'<svg class="x" viewBox="0 0 10 10" width="11" height="11" aria-hidden="true"><path d="M1 1 9 9M9 1 1 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>'}
-/* When categories change, drop any selected tag that no company in the remaining categories has,
-   so a greyed-out tag always looks (and is) unselected. */
-function pruneTags(){
-  var cats=keys(selCats);
-  keys(selTags).forEach(function(t){ if(!cats.length||count(cats,[t])===0) delete selTags[t]; });
-}
-function toggle(type,v){
-  if(type==='tag'&&!selTags[v]&&(!keys(selCats).length||count(keys(selCats),[v])===0))return;   /* greyed-out tags can never be selected */
-  var o=type==='cat'?selCats:selTags;
-  if(o[v])delete o[v]; else { if(type==='cat'&&keys(selCats).length>=CONFIG.MAX_CATEGORIES)return; if(type==='tag'&&keys(selTags).length>=CONFIG.MAX_TAGS)return; o[v]=1; }
-  if(type==='cat') pruneTags();
-  renderSearch();
-}
-document.addEventListener('click',function(e){
-  var b=e.target.closest('[data-type]'); if(!b||b.disabled)return;
-  if(b.closest('#v-search')) toggle(b.dataset.type,b.dataset.v);
-  else if(b.closest('#resultsBox')&&b.classList.contains('chip')) { var sc=Object.assign({},selCats), st=Object.assign({},selTags); toggle(b.dataset.type,b.dataset.v); if(keys(selCats).length>=CONFIG.MIN_CATEGORIES){ if(!searchAllowed()){ selCats=sc; selTags=st; saveSel(); renderSearch(); showWall(true); return } shown=CONFIG.PAGE_SIZE; renderResults(); } else location.hash=DIR; }
-});
-/* ═══ Weekly search limit ═══
-   A search is a distinct set of categories and tags. The same set again in the same week is free (going back, reloading,
-   reopening); a new set uses one of the FREE_SEARCHES. The week starts on Sunday 00:00 in the visitor's own time zone.
-   The count is kept in this browser (there are no accounts yet), so it is a soft limit. */
-function weekStart(){ var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-d.getDay()); return d.getTime() }
-function searchAllowed(){
-  var w=weekStart(), s=null, k=keys(selCats).sort().join('~')+'|'+keys(selTags).sort().join('~');
-  try{ s=JSON.parse(localStorage.getItem('bureau.searches')||'null') }catch(e){ s=window.__srch||null }
-  if(!s||s.w!==w) s={w:w,k:[]};
-  if(s.k.indexOf(k)>-1) return true;
-  if(s.k.length>=FREE_SEARCHES) return false;
-  s.k.push(k); window.__srch=s; try{ localStorage.setItem('bureau.searches',JSON.stringify(s)) }catch(e){}
-  return true;
-}
-var wallT=0;
-function wallTick(){ try{ $('wallClock').textContent='London '+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()) }catch(e){} }
-function wallLight(light){ document.documentElement.classList.toggle('wall-light',light); $('wall').classList.toggle('lb-light',light); $('wallMode').textContent=light?'Dark mode':'Light mode' }
-function showWall(on){
-  var w=$('wall'); w.classList.toggle('on',on); w.setAttribute('aria-hidden',on?'false':'true');
-  document.documentElement.classList.toggle('wall-open',on); clearInterval(wallT);
-  if(on){
-    wallLight(false);   /* the limit lightbox always opens wine */
-    $('wallForm').hidden=false; $('wallThanks').hidden=true; $('wallForm').reset(); $('wallName').placeholder='company name'; $('wallName').setAttribute('aria-label','Company name');
-    wallTick(); wallT=setInterval(wallTick,1000); alignMark('wallMenu'); setTimeout(function(){ w.focus({preventScroll:true}) },60);
-  }
-}
-$('wallMenu').addEventListener('click',openHome);
-$('wallMode').addEventListener('click',function(){
-  wallLight(!$('wall').classList.contains('lb-light'));
-});
-document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&$('wall').classList.contains('on')){ if(location.hash==='#/limit') location.hash=DIR; else showWall(false) } });
-[].forEach.call(document.querySelectorAll('#wallForm input[name="wkind"]'),function(r){   /* the name field follows the choice, as in create an account */
-  r.addEventListener('change',function(){ var biz=r.value==='business', nm=$('wallName');
-    nm.placeholder=biz?'company name':'first name'; nm.setAttribute('aria-label',biz?'Company name':'First name'); nm.setAttribute('autocomplete',biz?'organization':'given-name'); nm.name=biz?'company':'first-name' });
-});
-$('wallForm').addEventListener('submit',function(e){
-  e.preventDefault(); var em=$('wallEmail').value.trim(); if(!em) return;
-  var k=document.querySelector('#wallForm input[name="wkind"]:checked'), rec={email:em,kind:k?k.value:'',name:$('wallName').value.trim(),at:new Date().toISOString()};
-  var list=[]; try{ list=JSON.parse(localStorage.getItem('bureau.interest')||'[]') }catch(x){}
-  list.push(rec); try{ localStorage.setItem('bureau.interest',JSON.stringify(list)) }catch(x){}
-  /* same fields as the create-an-account form, so both can feed one list. Nothing to send it to yet: listen for this event when it exists */
-  window.dispatchEvent(new CustomEvent('bureau:interest',{detail:rec}));
-  $('wallForm').hidden=true; $('wall').querySelector('.wall-sub').hidden=true; $('wallThanks').hidden=false;
-});
-/* ═══ "See results" transition: the SABI asterisk spins (gently speeding up) for 1.3s under the header, slowing to a stop, then fades out to the results ═══ */
-var loading=false;
-(function(){
-  var PETAL='M-19 0C-19-100-43-150-43-225C-43-285-28-309 0-309C28-309 43-285 43-225C43-150 19-100 19 0Z', petals='';
-  for(var i=0;i<6;i++) petals+='<path transform="rotate('+(i*60)+')" d="'+PETAL+'"/>';
-  var ov=document.createElement('div'); ov.id='loader'; ov.setAttribute('aria-hidden','true');
-  ov.innerHTML='<svg viewBox="-330 -330 660 660" xmlns="http://www.w3.org/2000/svg">'+petals+'<polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31"/></svg>';
-  document.body.appendChild(ov);
-})();
-function showLoader(done){
-  var ov=$('loader'), svg=ov.querySelector('svg'), hd=document.querySelector('.head').getBoundingClientRect();
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=reduce?400:1300, TURN=540, t0=performance.now();
-  var top=Math.round(hd.bottom), h=innerHeight-top, w=document.documentElement.clientWidth;
-  /* keep the content box an even number of pixels so the asterisk is centred on a whole pixel (half-pixel positions look fuzzy) */
-  ov.style.top=top+'px'; ov.style.boxSizing='border-box'; ov.style.paddingBottom=(h%2)+'px'; ov.style.paddingRight=(w%2)+'px';
-  ov.classList.remove('out'); ov.classList.add('on');
-  function finish(){
-    done();
-    setTimeout(function(){ ov.classList.add('out'); setTimeout(function(){ ov.classList.remove('on','out'); svg.style.transform='' },300) },60);
-  }
-  (function frame(now){
-    var t=Math.min(1,((now||performance.now())-t0)/DUR);
-    if(!reduce) svg.style.transform='rotate('+(TURN*(1-(1-t)*(1-t)))+'deg)';   /* starts fast, slows smoothly to a complete stop at the end, then the overlay fades out */
-    if(t<1) requestAnimationFrame(frame); else finish();
-  })(t0);
-}
-$('goBtn').addEventListener('click',function(){
-  if($('goBtn').disabled||loading) return;
-  if(!searchAllowed()){ showWall(true); return }
-  loading=true;
-  showLoader(function(){ newSeed(); shown=CONFIG.PAGE_SIZE; location.hash='#/results'; loading=false });
-});
-
-/* ═══ Results view ═══ */
-var resultsObserver=null;
-/* the searched-for categories and tags this company matched: categories first, then tags */
-function filtersOf(c){
-  return c.cats.filter(function(x){return selCats[x]}).concat(c.tags.filter(function(x){return selTags[x]}));
-}
-/* each category / tag stays on one line; the line only breaks between them (an item longer than the column still wraps inside itself) */
-function filtersHtml(c){
-  var a=filtersOf(c);
-  return a.map(function(v,i){return '<span class="ct">'+esc(v)+(i<a.length-1?',':'')+'</span>'}).join(' ');
-}
-function rowHtml(c){
-  return '<a class="row" href="#/c/'+c.id+'"><span class="nm">'+esc(c.name)+'</span><span class="ds">'+c.dh+'</span><span class="m">'+filtersHtml(c)+'</span><span class="m">'+(hqRaw(c)?'<span class="hql">HQ</span><span class="hqv">'+esc(hqRaw(c))+'</span>':'')+'</span><span class="bk" aria-hidden="true">'+(isSaved(c.id)?'●':'→')+'</span></a>';
-}
-function renderResults(){
-  if(resultsObserver){resultsObserver.disconnect();resultsObserver=null}
-  var cats=keys(selCats), tags=keys(selTags);
-  lastResults=rank(run(cats,tags),cats,tags);
-  var chips=cats.map(function(c){return chip(c,'cat')}).concat(tags.map(function(t){return chip(t,'tag')})).join('');
-  shown=Math.min(Math.max(shown,CONFIG.PAGE_SIZE),Math.max(lastResults.length,CONFIG.PAGE_SIZE));
-  var rows=lastResults.slice(0,shown).map(rowHtml).join('');
-  $('resultsBox').innerHTML=
-    '<div class="r-top"><div><a class="back" href="'+DIR+'">← Refine search</a><h1 class="r-title">'+lastResults.length+' '+(lastResults.length===1?'result':'results')+'</h1></div><div class="chosen">'+chips+'</div></div>'+
-    (lastResults.length?'<div class="rows"><div class="row hd"><span>Company</span><span>Details</span><span>Categories &amp; tags</span><span>HQ</span><span></span></div><div id="rowsBody">'+rows+'</div></div><div id="sentinel"></div>':'<p class="empty">No matches</p>');
-  watchSentinel();
-}
-/* Continuous scroll: when the end of the list nears the screen, the next batch is added */
-function watchSentinel(){
-  var sen=$('sentinel'); if(!sen) return;
-  if(!('IntersectionObserver' in window)){ $('rowsBody').insertAdjacentHTML('beforeend',lastResults.slice(shown).map(rowHtml).join('')); shown=lastResults.length; return; }
-  resultsObserver=new IntersectionObserver(function(es){
-    if(!es[0].isIntersecting) return;
-    if(shown>=lastResults.length){resultsObserver.disconnect();return}
-    var from=shown; shown=Math.min(shown+CONFIG.PAGE_SIZE,lastResults.length);
-    $('rowsBody').insertAdjacentHTML('beforeend',lastResults.slice(from,shown).map(rowHtml).join(''));
-    if(shown>=lastResults.length){resultsObserver.disconnect();return}
-    resultsObserver.unobserve(sen); resultsObserver.observe(sen);   /* re-check straight away in case it is still in view */
-  },{rootMargin:'600px 0px'});
-  resultsObserver.observe(sen);
-}
-function pad(n){return (n<10?'0':'')+n}
-function hqRaw(c){return [c.city,c.country].filter(Boolean).join(', ')}
-function ethosRaw(c){return c.ethos.join(' · ')}
-function hq(c){return hqRaw(c)||'—'}          /* profile page keeps the dash */
-function ethosTxt(c){return ethosRaw(c)||'—'}
-
-/* ═══ Profile view ═══ */
-function similar(c){
-  /* Order: 1) the curated "Similar" column, 2) companies that list this one as similar,
-     3) automatic fallback (shared categories weigh most, then shared tags, then description words).
-     The brief leaves the final mechanism open (curated / automated / hybrid). */
-  var out=[], seen={}; seen[c.id]=1;
-  var low=function(x){return x.toLowerCase()};
-  var byName={}; DB.forEach(function(o){byName[low(o.name)]=o});
-  c.similar.forEach(function(n){var o=byName[low(n)]; if(o&&!seen[o.id]){seen[o.id]=1;out.push({o:o,why:'Curated lead'})}});
-  DB.forEach(function(o){ if(!seen[o.id]&&o.similar.some(function(n){return low(n)===low(c.name)})){seen[o.id]=1;out.push({o:o,why:'Curated lead'})} });
-  var tokens=c.desc.toLowerCase().split(/\W+/).filter(function(w){return w.length>5});
-  DB.filter(function(o){return !seen[o.id]}).map(function(o){
-    var sc=o.cats.filter(function(x){return c.cats.indexOf(x)>-1}), st=o.tags.filter(function(x){return c.tags.indexOf(x)>-1});
-    var dw=tokens.filter(function(w){return o.desc.toLowerCase().indexOf(w)>-1}).length;
-    var why='Shares: '+sc.concat(st).join(', ');
-    return {o:o,why:why,score:sc.length*3+st.length*2+dw*.5};
-  }).filter(function(x){return x.score>=3}).sort(function(a,b){return b.score-a.score}).forEach(function(x){out.push(x)});
-  return out.slice(0,5);
-}
-function niceUrl(u){
-  /* display form: www.domain.com/path (link target is untouched). www. is only added to bare domains, never to subdomains like blog.x.com */
-  var t=u.replace(/^https?:\/\//,'').replace(/[?#].*$/,'').replace(/\/$/,''), host=t.split('/')[0], parts=host.split('.');
-  var n=/^(co|com|org|net|ac|gov)\.[a-z]{2}$/i.test(parts.slice(-2).join('.'))?3:2;
-  return (parts[0].toLowerCase()!=='www'&&parts.length<=n-0&&parts.length===n)?'www.'+t:t;
-}
-function renderProfile(id){
-  var c=DB[id]; if(!c){location.hash=DIR;return}
-  var sim=similar(c);
-  var simHtml=sim.map(function(x,i){
-    return '<a class="sim-i" href="#/c/'+x.o.id+'" target="_blank" rel="noopener"><span><b>'+esc(x.o.name)+'</b><p>'+esc(x.why)+'</p></span></a>';
-  }).join('');
-  var hasSearch=keys(selCats).length>=CONFIG.MIN_CATEGORIES;   /* no saved search (e.g. lead opened in a new tab) -> plain "Back to search" */
-  var back='<a class="back" href="'+(hasSearch?'#/results':DIR)+'">← Back to search'+(hasSearch?' results':'')+'</a>';
-  var pick=function(all,sel){return all.filter(function(x){return sel[x]})};
-  var dash=function(a){return a.length?esc(a.join(', ')):'—'};
-  var selC=pick(c.cats,selCats), selT=pick(c.tags,selTags);
-  var site=c.site?'<a href="'+esc(c.site)+'" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:.4px">'+esc(niceUrl(c.site))+'</a>':'';
-  var rows=[['Website',site],['HQ',hqRaw(c)],['Categories',selC.join(', ')],['Tags',selT.join(', ')],['Of note',c.ethos.join(', ')],['Model',c.model||'']].filter(function(x){return String(x[1]).trim()}).map(function(x){return '<dt>'+x[0]+'</dt><dd>'+(x[0]==='Website'?x[1]:esc(x[1]))+'</dd>'});
-  $('profBox').innerHTML=
-    '<div'+(hasSearch?'':' class="no-search"')+'>'+back+(keys(selCats).length?'<div class="chosen p-chips">'+keys(selCats).concat(keys(selTags)).map(function(v){return '<span class="chip">'+esc(v)+'</span>'}).join('')+'</div>':'')+'</div>'+
-    '<div>'+back.replace('class="back"','class="back back-top"')+'<h1 class="p-name" style="margin-top:0">'+esc(c.name)+'</h1>'+
-      '<p class="p-desc">'+c.dh+'</p>'+
-      (rows.length?'<div class="imprint"><dl style="grid-template-columns:105px 1fr;margin-top:44px">'+rows.join('')+'</dl></div>':'')+
-      '</div>'+
-    '<div><span class="sec-title">Similar leads</span><div class="sim">'+(simHtml||'<p class="mono" style="font-size:12px">No credible matches yet.</p>')+'</div></div>';
-}
-
-/* ═══ Saved view ═══ */
-function renderSaved(){
-  var a=getSaved().map(function(i){return DB[i]}).filter(Boolean);
-  $('savedBox').innerHTML='<div><a class="back" href="'+DIR+'">← Search</a><h1 class="r-title">Saved ('+a.length+'/'+CONFIG.MAX_BOOKMARKS+')</h1></div>'+
-    (a.length?'<div class="rows">'+a.map(function(c){return rowHtml(c)}).join('')+'</div>':'<p class="empty">Nothing saved on this device yet</p>')+
-    '<p class="mono" style="font-size:11px;letter-spacing:.8px;opacity:.6">Saved companies live on this device only.</p>';
-}
-
-/* ═══ Router ═══ */
-/* A search lasts 20 minutes from the last activity, then it is cleared and the visitor is returned to a fresh search page */
-var SEARCH_TTL=20*60*1000, lastActive=Date.now();
-function hasSel(){return keys(selCats).length>0||keys(selTags).length>0}
-function saveSel(){try{sessionStorage.setItem('bureauSel',JSON.stringify({c:selCats,t:selTags,ts:lastActive,s:seed}))}catch(e){}}
-function loadSel(){try{var v=JSON.parse(sessionStorage.getItem('bureauSel')||'null'); if(v){ if(v.ts&&Date.now()-v.ts>SEARCH_TTL){sessionStorage.removeItem('bureauSel')} else {selCats=v.c||{};selTags=v.t||{};lastActive=v.ts||Date.now();if(typeof v.s==='number')seed=v.s} }}catch(e){}}
-function checkExpiry(){
-  if(hasSel()&&Date.now()-lastActive>SEARCH_TTL){
-    selCats={};selTags={};saveSel();renderSearch();
-    if(location.hash==='#/results'||location.hash==='#/saved') location.hash=DIR;
-  }
-}
-function touch(){checkExpiry(); lastActive=Date.now(); if(hasSel()) saveSel()}
-/* ═══ Homepage lightbox ═══
-   Route #/ is the +bureau homepage. It opens over whichever page the visitor was on (that page is left exactly
-   as it was, scroll position included); × / Esc / the browser Back button return to it. A visit that starts on the
-   homepage returns to the directory search. Light or dark is remembered on this device. */
-var homeReturn=DIR, underHash=null, clockT=0;
-function openHome(){ location.hash='#/' }
-function closeHome(){ location.hash=homeReturn||DIR }
-function isHomeHash(h){ return h===''||h==='#'||h==='#/'||h==='#/home' }
-function lbMode(light){
-  $('home').classList.toggle('lb-light',light); document.documentElement.classList.toggle('lb-pagelight',light);
-  $('lbMode').textContent=light?'Dark mode':'Light mode';
-  var m=document.getElementById('themeColor'); if(m&&$('home').classList.contains('on')) m.setAttribute('content',light?'#FAFBE3':'#170006');
-}
-function buildHome(){
-  if(!$('lbStar').firstChild){
-    var P='M-19 0C-19-100-43-150-43-225C-43-285-28-309 0-309C28-309 43-285 43-225C43-150 19-100 19 0Z', p='';
-    for(var i=0;i<6;i++) p+='<path transform="rotate('+(i*60)+')" d="'+P+'"/>';
-    $('lbStar').innerHTML='<svg viewBox="-330 -330 660 660" xmlns="http://www.w3.org/2000/svg">'+p+'<polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31"/></svg>';
-  }
-}
-function tickClock(){
-  try{ $('lbClock').textContent='London '+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()) }catch(e){}
-}
-var starTurn=0;
-function starSnap(){ var s=$('lbStar').firstChild; if(!s)return; starTurn+=30; s.style.transform='rotate('+starTurn+'deg)'; }
-/* the asterisk drifts gently and is nudged away when the cursor comes near */
-var lbPin=null, floatRaf=0, mouse=null, fp={x:0,y:0,vx:0,vy:0,wx:0,wy:0,wt:0,last:0,init:false,ang:0,om:7.2,h:0,hv:0,pm:null,pt:0,ms:-1,mr:0};
-function edgeOut(o,ax,ay){   /* unit direction and distance to the nearest side of a box that contains the point */
-  var c=[[ -1,0,ax-o.l ],[ 1,0,o.r-ax ],[ 0,-1,ay-o.t ],[ 0,1,o.b-ay ]], m=c[0];
-  for(var i=1;i<4;i++) if(c[i][2]<m[2]) m=c[i];
-  return m;
-}
-var textCtx=null;
-function textRect(c){   /* where the words inside a text field actually are (what is typed, or the placeholder when it is empty) */
-  try{
-    var v=c.value||c.placeholder||''; if(!v) return null;
-    if(!textCtx) textCtx=document.createElement('canvas').getContext('2d');
-    var cs=getComputedStyle(c), cr=c.getBoundingClientRect(), fs=parseFloat(cs.fontSize)||16, ls=parseFloat(cs.letterSpacing)||0;
-    textCtx.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
-    var txt=(c.type==='password'&&c.value)?new Array(c.value.length+1).join('\u2022'):v;
-    var w=textCtx.measureText(txt).width+ls*txt.length, pl=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.borderLeftWidth)||0);
-    var pt=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.borderTopWidth)||0), pb=(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.borderBottomWidth)||0);
-    var th=fs*1.3, tt=cr.top+pt+(cr.height-pt-pb-th)/2;
-    return {l:cr.left+pl,r:cr.left+pl+w,t:tt,b:tt+th};
-  }catch(e){ return null }
-}
-function floatStep(t){
-  var el=$('lbStar'), st=document.querySelector('.lb-stage'), sr=st.getBoundingClientRect(), sz=el.offsetWidth, rad=sz/2;
-  var wide=innerWidth>1000, area=document.querySelector('.lb-body').getBoundingClientRect();   /* PC and phone: the whole space between the top and footer lines, edge to edge */
-  var sx=sr.left+sr.width/2, sy=sr.top+sr.height/2;
-  var rb=rad*.94;   /* the arm tips are a little inside the box, so the star can touch the lines at the edges of the space */
-  var x0=area.left+rb-sx, x1=area.right-rb-sx, y0=area.top+rb-sy, y1=area.bottom-rb-sy;
-  if(x1<x0) x0=x1=(x0+x1)/2; if(y1<y0) y0=y1=(y0+y1)/2;
-  /* things it must float around, never over */
-  var obs=[];
-  (wide?[['.lb-clockbox',22],['#lbDesc',28],['#lbDesc2',28],['#lbForm',28]]:[['.lb-clockbox',16],['#lbDesc',16],['#lbForm',16]]).forEach(function(o){
-    var n=document.querySelector(o[0]); if(!n||getComputedStyle(n).display==='none') return;
-    var q;
-    if(o[0].indexOf('lbDesc')>-1){   /* a description only blocks the star while it is showing, and only where its words actually are */
-      if(!n.classList.contains('on')) return;
-      /* one box per line of words, so the star follows the real shape of the text (ragged edges, a short last line) and not one big rectangle */
-      [].slice.call(n.children).forEach(function(c){ if(c.hidden) return; var rg=document.createRange(); rg.selectNodeContents(c);
-        [].forEach.call(rg.getClientRects(),function(cr){ if(cr.width>1&&cr.height>1) obs.push({l:cr.left,r:cr.right,t:cr.top,b:cr.bottom,p:o[1]}) }) });
-      return;
-    }
-    if(o[0]==='#lbForm'){   /* the form is the same: each field is just its line plus whatever is written in it (typed text, or the placeholder when empty); each question / word is its own tight box */
-      [].forEach.call(n.querySelectorAll('input:not([type=radio]):not([type=checkbox]),.lb-submit,.lb-or,.lb-q,.lb-choice span,.lb-eye'),function(c){
-        if(getComputedStyle(c).visibility==='hidden') return;
-        var cr=c.getBoundingClientRect(); if(cr.width<=1||cr.height<=1) return;
-        if(c.tagName==='INPUT'){
-          obs.push({l:cr.left,r:cr.right,t:cr.bottom-1.5,b:cr.bottom,p:o[1]});   /* the field's line */
-          var tr=textRect(c); if(tr) obs.push({l:tr.l,r:tr.r,t:tr.t,b:tr.b,p:o[1]});
+      function typeChar() {
+        tickerQuoteEl.textContent = quote.slice(0, charIndex);
+        charIndex++;
+        if (charIndex <= quote.length) {
+          setTimeout(typeChar, TYPE_SPEED_MS);
         } else {
-          var rg=document.createRange(); rg.selectNodeContents(c);
-          [].forEach.call(rg.getClientRects(),function(r){ if(r.width>1&&r.height>1) obs.push({l:r.left,r:r.right,t:r.top,b:r.bottom,p:o[1]}) });
+          setTimeout(deleteChar, HOLD_MS);
+        }
+      }
+
+      function deleteChar() {
+        charIndex--;
+        tickerQuoteEl.textContent = quote.slice(0, charIndex);
+        if (charIndex > 0) {
+          setTimeout(deleteChar, DELETE_SPEED_MS);
+        } else {
+          const nextIndex = (index + 1) % TICKER_QUOTES.length;
+          setTimeout(() => typewriterLoop(nextIndex), GAP_MS);
+        }
+      }
+
+      typeChar();
+    }
+
+    if (tickerQuoteEl && TICKER_QUOTES.length) {
+      typewriterLoop(0);
+    }
+
+    // ── Lightbox, triggered by the ticker's arrow icon ──
+    const smsLightbox = document.getElementById('smsLightbox');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const tickerLightboxTrigger = document.getElementById('tickerLightboxTrigger');
+
+    function openLightbox() {
+      smsLightbox.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      smsLightbox.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    tickerLightboxTrigger.addEventListener('click', openLightbox);
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    smsLightbox.addEventListener('click', (e) => {
+      if (e.target === smsLightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && smsLightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
+
+    // ── Sign-up form: digits-only area code, and custom validation that
+    //    only flags a field once a submit attempt has actually failed ──
+    const lightboxForm = document.getElementById('lightboxForm');
+    const areaCodeInput = lightboxForm.querySelector('input[name="areaCode"]');
+    const formSuccess = document.getElementById('formSuccess');
+    const lightboxContent = document.getElementById('lightboxContent');
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwzDo7B7pz9AsWq5Wd5lRDh37Pyhe6dqL_-Uyx-vQkAPbAIpoexq47138wB_Rv7iMLb6w/exec';
+
+    areaCodeInput.addEventListener('input', () => {
+      areaCodeInput.value = areaCodeInput.value.replace(/\D/g, '').slice(0, 3);
+    });
+
+    function fieldWrapper(field) {
+      return field.closest('[data-field]');
+    }
+
+    function clearError(field) {
+      const wrapper = fieldWrapper(field);
+      if (!wrapper) return;
+      wrapper.classList.remove('has-error');
+      const codeWrap = wrapper.querySelector('.code-input-wrap');
+      if (codeWrap) codeWrap.classList.remove('has-error');
+      if (wrapper.classList.contains('consent-label')) wrapper.classList.remove('has-error');
+    }
+
+    // Name field: first letter is always a capital as the person types
+    const nameInput = lightboxForm.querySelector('input[name="name"]');
+    if (nameInput) {
+      nameInput.addEventListener('input', () => {
+        const v = nameInput.value;
+        if (!v) return;
+        const cap = v.charAt(0).toUpperCase() + v.slice(1);
+        if (cap !== v) {
+          const a = nameInput.selectionStart, b = nameInput.selectionEnd;
+          nameInput.value = cap;
+          try { nameInput.setSelectionRange(a, b); } catch (e) {}
         }
       });
-      return;
     }
-    q=n.getBoundingClientRect(); if(q.width>0) obs.push({l:q.left,r:q.right,t:q.top,b:q.bottom,p:o[1]});
-  });
-  {   /* the logo and each menu word get their own tight box (just the words), so it can float right up to them; "coming soon" only counts while it is showing */
-    var lr=document.createRange(); lr.selectNodeContents(document.querySelector('.lb-logo')); var lq=lr.getBoundingClientRect(); if(lq.width>0) obs.push({l:lq.left,r:lq.right,t:lq.top,b:lq.bottom,p:wide?22:16});
-    [].forEach.call(document.querySelectorAll('.lb-menu .lb-name'),function(n){ var q=n.getBoundingClientRect(); if(q.width>0) obs.push({l:q.left,r:q.right,t:q.top,b:q.bottom,p:wide?22:16}) });
-    [].forEach.call(document.querySelectorAll('.lb-menu .lb-meta'),function(n){ if(parseFloat(getComputedStyle(n).opacity)<.05) return; var q=n.getBoundingClientRect(); if(q.width>0) obs.push({l:q.left,r:q.right,t:q.top,b:q.bottom,p:wide?22:16}) });
-  }
-  obs.forEach(function(o){ o.p*=.06125 });   /* the gap it keeps from things it rebounds off: half of what it was */
-  /* if words appear over the star, which side to leave by: the nearest side that is still inside the space (so it can never be pinned against an edge behind the words) */
-  function exitSide(o,ax,ay,need){
-    var c=[[-1,0,ax-(o.l-need),o.l-need>=sx+x0],[1,0,(o.r+need)-ax,o.r+need<=sx+x1],[0,-1,ay-(o.t-need),o.t-need>=sy+y0],[0,1,(o.b+need)-ay,o.b+need<=sy+y1]], best=null;
-    c.forEach(function(k){ if(k[3]&&(!best||k[2]<best[2])) best=k });
-    if(!best) c.forEach(function(k){ if(!best||k[2]<best[2]) best=k });
-    return best;
-  }
-  var dt=Math.min((t-(fp.last||t))/1000,.05); fp.last=t;
-  function clearOf(px,py){ var X=sx+px, Y=sy+py; for(var i=0;i<obs.length;i++){ var o=obs[i]; if(X>o.l-rad-o.p&&X<o.r+rad+o.p&&Y>o.t-rad-o.p&&Y<o.b+rad+o.p) return false } return true }
-  /* resting drift: it floats at a steady, slow pace along a gently wandering heading (no fixed direction), covers the whole empty space,
-     and when it touches an edge of the space or one of the things on the page it rebounds and carries on until it meets the next one */
-  if(!fp.init){ fp.init=true; fp.h=Math.random()*6.2832; fp.hv=0 }
-  fp.hv+=(-fp.hv*.5+(Math.random()-.5)*1.5)*dt; fp.hv=Math.max(-.4,Math.min(.4,fp.hv)); fp.h+=fp.hv*dt;
-  var REST=28.8, dvx=Math.cos(fp.h)*REST, dvy=Math.sin(fp.h)*REST, pushed=false;
-  /* spin: it turns slowly on its own; trace a circle round it with the cursor and it is dragged round like a wheel,
-     in your direction and at roughly your speed (capped so it still feels like it is floating), then eases back */
-  var cxs=sx+fp.x, cys=sy+fp.y, spinTo=null;
-  if(mouse){
-    var svx=mouse.x-cxs, svy=mouse.y-cys, sdd=Math.sqrt(svx*svx+svy*svy);
-    if(sdd<rad+110&&sdd>rad*.25){
-      if(mouse.s!==fp.ms){
-        if(fp.pm){
-          var dth=Math.atan2(fp.pm[0]*svy-fp.pm[1]*svx, fp.pm[0]*svx+fp.pm[1]*svy), dtm=(t-fp.pt)/1000;
-          if(Math.abs(dth)<1.3&&dtm>0){ fp.mr=fp.mr*.7+(dth*57.3/dtm)*.3; spinTo=Math.max(-150,Math.min(150,fp.mr*.8)) }
-        }
-        fp.pm=[svx,svy]; fp.pt=t; fp.ms=mouse.s;
-      }
-    } else { fp.pm=null; fp.mr=0 }
-  } else { fp.pm=null; fp.mr=0 }
-  if(spinTo!==null) fp.om+=(spinTo-fp.om)*Math.min(1,dt*4); else fp.om+=(7.2-fp.om)*Math.min(1,dt*.45);
-  fp.ang+=fp.om*dt; el.style.rotate=fp.ang.toFixed(1)+'deg';
-  /* tide: the empty space is water. Move the cursor through it, within 4 asterisk-radii of the asterisk's centre, and it is carried
-     along in the direction you moved, more strongly the closer you are; when you stop, the water settles and it drifts on again */
-  if(mouse&&mouse.t){
-    var tx=sx+fp.x-mouse.x, ty=sy+fp.y-mouse.y, td=Math.sqrt(tx*tx+ty*ty), TR=rad*4, live=Math.max(0,1-(t-mouse.t)/140);
-    if(td<TR&&live>0){
-      var fall=1-td/TR, tvx=mouse.vx*live, tvy=mouse.vy*live, tm=Math.hypot(tvx,tvy), cap=170;
-      if(tm>cap){ tvx*=cap/tm; tvy*=cap/tm }
-      dvx+=tvx*(.25+.5*fall); dvy+=tvy*(.25+.5*fall); pushed=tm>2;
-    }
-  }
-  /* words or a form appearing over the star: it is carried, steadily and slowly, to the nearest empty space and only then drifts on again */
-  var EVAC=45, evacuating=false, ax0=sx+fp.x, ay0=sy+fp.y;
-  function gapOf(o,x,y){ var qx=Math.max(o.l,Math.min(o.r,x)), qy=Math.max(o.t,Math.min(o.b,y)); return Math.hypot(x-qx,y-qy)-(rad+o.p) }
-  var worst=obs.reduce(function(m,o){ return Math.min(m,gapOf(o,ax0,ay0)) },1e9);
-  if(worst<-6||(fp.evac&&worst<.5)){
-    var X0=sx+x0,X1=sx+x1,Y0=sy+y0,Y1=sy+y1;
-    var isFree=function(x,y){ return x>=X0-.5&&x<=X1+.5&&y>=Y0-.5&&y<=Y1+.5&&obs.every(function(o){ return gapOf(o,x,y)>=1 }) };
-    if(!fp.evac||!isFree(fp.evac.x,fp.evac.y)){
-      var best=null, bd=1e9, tryPt=function(x,y){ x=Math.max(X0,Math.min(X1,x)); y=Math.max(Y0,Math.min(Y1,y)); var d=Math.hypot(x-ax0,y-ay0); if(d<bd&&isFree(x,y)){ bd=d; best={x:x,y:y} } };
-      obs.forEach(function(o){ var nd=rad+o.p+2; tryPt(o.l-nd,ay0); tryPt(o.r+nd,ay0); tryPt(ax0,o.t-nd); tryPt(ax0,o.b+nd) });
-      if(!best) for(var gx=X0;gx<=X1;gx+=16) for(var gy=Y0;gy<=Y1;gy+=16) tryPt(gx,gy);
-      fp.evac=best;
-    }
-    if(fp.evac){ var edx=fp.evac.x-ax0, edy=fp.evac.y-ay0, edd=Math.hypot(edx,edy);
-      if(edd<3) fp.evac=null; else { evacuating=true; dvx=edx/edd*EVAC; dvy=edy/edd*EVAC; fp.vx=dvx; fp.vy=dvy; fp.h=Math.atan2(edy,edx); fp.hv=0; pushed=false } }
-  } else fp.evac=null;
-  var e=Math.min(1,dt*2.5); fp.vx+=(dvx-fp.vx)*e; fp.vy+=(dvy-fp.vy)*e;
-  if(pushed) fp.h=Math.atan2(dvy,dvx);   /* after being nudged it carries on the way it was pushed */
-  fp.x+=fp.vx*dt; fp.y+=fp.vy*dt;
-  function bounce(nx,ny){   /* mirror the heading off a surface with unit normal (nx,ny), with a little random give */
-    var dot=fp.vx*nx+fp.vy*ny; if(dot>=0) return;
-    fp.vx-=2*dot*nx; fp.vy-=2*dot*ny; fp.h=Math.atan2(fp.vy,fp.vx)+(Math.random()-.5)*.5; fp.hv=0;
-    var sp=Math.hypot(fp.vx,fp.vy)||1; fp.vx=fp.vx/sp*REST; fp.vy=fp.vy/sp*REST;
-  }
-  if(fp.x>x1){ fp.x=x1; bounce(-1,0) } else if(fp.x<x0){ fp.x=x0; bounce(1,0) }
-  if(fp.y>y1){ fp.y=y1; bounce(0,-1) } else if(fp.y<y0){ fp.y=y0; bounce(0,1) }
-  /* things on the page: it never goes over them, it rebounds off them */
-  if(!evacuating) obs.forEach(function(o){
-    var ax=sx+fp.x, ay=sy+fp.y, qx=Math.max(o.l,Math.min(o.r,ax)), qy=Math.max(o.t,Math.min(o.b,ay));
-    var gx=ax-qx, gy=ay-qy, gd=Math.sqrt(gx*gx+gy*gy), need=rad+o.p;
-    if(gd===0){   /* centre is inside the box: slide out through the nearest side */
-      var nr=exitSide(o,ax,ay,need), stp=Math.min(nr[2],Math.max(1,45*dt)); fp.x+=nr[0]*stp; fp.y+=nr[1]*stp; fp.vx=nr[0]*REST; fp.vy=nr[1]*REST; fp.h=Math.atan2(nr[1],nr[0]);   /* water carries it clear of words that appear over it, gently */
-    } else if(gd<need){
-      var nx=gx/gd, ny=gy/gd, pen=Math.min(need-gd,Math.max(1,45*dt)); fp.x+=nx*pen; fp.y+=ny*pen; bounce(nx,ny);
-    }
-  });
-  el.style.translate=fp.x.toFixed(1)+'px '+fp.y.toFixed(1)+'px';
-  floatRaf=requestAnimationFrame(floatStep);
-}
-/* the × on Close and the + on Menu: centre each on the middle of the capital letters (measured from the real font, so it holds whichever font loads) */
-function alignClose(){ ['homeClose','menuBtn','wallMenu'].forEach(alignMark) }
-function alignMark(id){
-  try{
-    var b=$(id); if(!b||!b.getBoundingClientRect().width) return;
-    var sp=b.querySelector('span'), i=b.querySelector('i'), cs=getComputedStyle(sp);
-    var cx=alignClose.c||(alignClose.c=document.createElement('canvas').getContext('2d'));
-    cx.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
-    var m=cx.measureText((sp.textContent||'').toUpperCase()), capMid=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
-    var pr=document.createElement('span'); pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline'; sp.appendChild(pr);
-    var base=pr.getBoundingClientRect().bottom; pr.remove();
-    i.style.top='0px'; var r=i.getBoundingClientRect();
-    i.style.top=((base-capMid)-(r.top+r.height/2)).toFixed(2)+'px';
-  }catch(e){}
-}
-addEventListener('resize',alignClose); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(alignClose);
-function floatOn(on){
-  cancelAnimationFrame(floatRaf); fp.last=0;
-  if(on&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)) floatRaf=requestAnimationFrame(floatStep);
-}
-function showHome(on){
-  var h=$('home'); h.classList.toggle('on',on); h.setAttribute('aria-hidden',on?'false':'true');
-  document.documentElement.classList.toggle('lb-open',on); if(on) document.documentElement.classList.remove('lb-boot');
-  clearInterval(clockT); floatOn(on);
-  if(on){ buildHome(); alignClose(); lbMode(h.classList.contains('lb-light')); tickClock(); clockT=setInterval(tickClock,1000); setTimeout(function(){h.focus({preventScroll:true})},60); }
-  else { lbPin=null; $('lbDesc').classList.remove('on'); if(window.lbClearSel) lbClearSel(); var mb=$('menuBtn'); if(mb) try{mb.focus({preventScroll:true})}catch(e){} window.dispatchEvent(new Event('scroll')); }
-}
-(function(){
-  $('home').classList.add('lb-light');   /* the homepage always opens paper white */
-  alignClose();
-  if(document.documentElement.classList.contains('lb-boot')){ lbMode($('home').classList.contains('lb-light')); try{tickClock()}catch(e){} }   /* lightbox already showing while the sheet loads */
-  $('home').addEventListener('pointermove',function(e){
-    var n=e.timeStamp, vx=0, vy=0;
-    if(mouse&&mouse.t&&n>mouse.t){ var dtm=Math.max(8,n-mouse.t)/1000; vx=(e.clientX-mouse.x)/dtm; vy=(e.clientY-mouse.y)/dtm; vx=mouse.vx*.5+vx*.5; vy=mouse.vy*.5+vy*.5 }
-    mouse={x:e.clientX,y:e.clientY,s:(mouse?mouse.s:0)+1,t:n,vx:vx,vy:vy};   /* t/vx/vy: cursor speed, for the tide */
-  });
-  $('home').addEventListener('pointerleave',function(){mouse=null});
-  $('menuBtn').addEventListener('click',openHome);
-  $('homeClose').addEventListener('click',closeHome);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&$('home').classList.contains('on')) closeHome() });
-  $('lbMode').addEventListener('click',function(){
-    var light=!$('home').classList.contains('lb-light'); lbMode(light);
-  });
-  /* hovering (or focusing) a menu item shows what it is */
-  var d=$('lbDesc');
-  function narrow(){ return innerWidth<=1000 }
-  function descText(el,b){   /* the email in the Contact text is a mail link */
-    var t=b.getAttribute('data-desc'), m='office@sabi.london', i=t.indexOf(m);
-    if(i<0){ el.textContent=t; return }
-    /* the sentence stays on one line, the email goes on the line below */
-    el.textContent=''; var pre=document.createElement('span'); pre.className='lb-nw'; pre.textContent=t.slice(0,i).replace(/\s+$/,''); el.appendChild(pre); el.appendChild(document.createElement('br'));
-    var a=document.createElement('a'); a.className='lb-mail'; a.href='mailto:'+m; a.textContent=m; el.appendChild(a);
-  }
-  function showDesc(b){
-    descText($('lbDescT'),b);
-    d.classList.toggle('just',b.id==='lbAbout');
-    $('lbGo').hidden=!(narrow()&&b.id==='lbDir');
-    d.classList.add('on'); placeAbout();
-  }
-  function placeAbout(){
-    if(narrow()||!d.classList.contains('just')){ d.style.removeProperty('--ab-bottom'); d.style.removeProperty('--ab-w'); return }
-    /* the paragraph is centred in the space between the logo and the top of the menu; if that space is tight (short window,
-       five menu links) the box widens a little, up to 48ch, so it sets in fewer lines and still has air above and below */
-    var body=document.querySelector('.lb-body').getBoundingClientRect(), mt=document.querySelector('.lb-menu').getBoundingClientRect().top, lg=document.querySelector('.lb-logo').getBoundingClientRect().bottom;
-    var w=36, th; d.style.setProperty('--ab-w',w+'ch');
-    th=$('lbDescT').offsetHeight;
-    while(w<48 && (mt-lg-th)<56){ w+=2; d.style.setProperty('--ab-w',w+'ch'); th=$('lbDescT').offsetHeight }
-    var free=Math.max(0,mt-lg-th);
-    d.style.setProperty('--ab-bottom',Math.round(body.bottom-mt+free/2)+'px');
-  }
-  addEventListener('resize',placeAbout);
-  var d2=$('lbDesc2');
-  var form=$('lbForm'), ITEMS=['lbAbout','lbDir','lbCal','lbLogin3','lbContact'];
-  function setSel(id){ ITEMS.forEach(function(k){ var el=$(k); el.classList.toggle('sel',k===id); el.setAttribute('aria-expanded',k===id?'true':'false') }) }
-  window.lbClearSel=function(){ setSel(null); form.hidden=true; form.classList.remove('dim'); d2.classList.remove('on'); lbStep('login') };
-  var formHover=false;   /* PC: with About open, hovering Log in previews the form */
-  function say(e){ if(narrow())return; var b=e.target.closest('.lb-item');
-    if(formHover&&(!b||b.id!=='lbLogin3')){ form.hidden=true; formHover=false }
-    if(b&&b.id==='lbLogin3'&&lbPin==='lbAbout'&&form.hidden){ form.hidden=false; form.classList.remove('dim'); formHover=true; d2.classList.remove('on'); return }
-    if(b&&!b.hasAttribute('data-desc')){ d2.classList.remove('on'); if(!lbPin) d.classList.remove('on'); return } if(!b) return; form.classList.toggle('dim',b.id!=='lbAbout'); if(b.id==='lbAbout'&&!form.hidden) return;
-    if(lbPin==='lbAbout'&&b.id!=='lbAbout'){ /* About stays up; this description shows beside it */ descText($('lbDescT2'),b); d2.classList.add('on'); starSnap(); return }
-    showDesc(b); starSnap() }
-  function hush(e){
-    if(narrow())return;
-    if(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.lb-item')) return;
-    form.classList.remove('dim'); d2.classList.remove('on');
-    if(formHover){ form.hidden=true; formHover=false }
-    if(lbPin) showDesc($(lbPin)); else d.classList.remove('on');
-  }
-  /* click / tap: the item underlines; About and (on phone) every item shows its text; Log in shows the sign-in fields; on PC Directory opens */
-  $('lbMenu').addEventListener('click',function(e){
-    var b=e.target.closest('.lb-item'); if(!b) return;
-    var was=b.classList.contains('sel');
-    if(b.id==='lbLogin3'){
-      if(formHover){ formHover=false; was=false; form.hidden=true }   /* click on a previewed form: now it is chosen */
-      lbPin=null; d.classList.remove('on'); d2.classList.remove('on');
-      setSel(was?null:b.id); form.hidden=was; if(!was) lbStep('login');   /* always opens on the login fields */
-      if(!was&&!narrow()) setTimeout(function(){ $('lbUser').focus({preventScroll:true}) },30);
-      return;
-    }
-    form.hidden=true;
-    if(b.id==='lbDir'&&!narrow()){ setSel(b.id); homeReturn=DIR; closeHome(); return }
-    setSel(was?null:b.id);
-    if(narrow()||b.id==='lbAbout'||b.id==='lbCal'||b.id==='lbContact'){   /* PC: Calendar stays up (with "coming soon") once clicked, like About */
-      if(was){ lbPin=null; d.classList.remove('on') } else { lbPin=b.id; showDesc(b) }
-    } else { lbPin=null; d.classList.remove('on') }
-  });
-  /* ── create an account ──
-     Log in, step 1 (email, password, confirm) and step 2 (business or individual, name) are stacked in the same spot; only one is live at a time. */
-  function lbStep(n){
-    [].forEach.call(form.querySelectorAll('.lb-step'),function(s){ var on=s.getAttribute('data-step')===n; s.disabled=!on; s.classList.toggle('off',!on) });
-    form.setAttribute('data-step',n);
-  }
-  function lbFocus(n){ if(narrow()) return; setTimeout(function(){ var f=form.querySelector('.lb-step[data-step="'+n+'"] input'); if(f) f.focus({preventScroll:true}) },30) }
-  function stepOk(n){ var ok=true; [].some.call(form.querySelectorAll('.lb-step[data-step="'+n+'"] input'),function(i){ if(i.reportValidity()) return false; ok=false; return true }); return ok }
-  var suP=$('lbSuPass'), suC=$('lbSuPass2');
-  function same(){ suC.setCustomValidity(suC.value&&suC.value!==suP.value?'Passwords do not match':'') }
-  suP.addEventListener('input',same); suC.addEventListener('input',same);
-  $('lbCreate').addEventListener('click',function(){ carry(true); lbStep('su1'); lbFocus('su1') });
-  $('lbSuBack').addEventListener('click',function(){ carry(false); lbStep('login'); lbFocus('login') });
-  $('lbSuBack2').addEventListener('click',function(){ lbStep('su1'); lbFocus('su1') });
-  $('lbSuNext').addEventListener('click',function(){ same(); if(stepOk('su1')){ lbStep('su2'); lbFocus('su2') } });
-  function eye(btn,inp,word){ btn.addEventListener('click',function(){   /* each password field has its own eye */
-    var show=inp.type==='password'; inp.type=show?'text':'password';
-    this.setAttribute('aria-pressed',show?'true':'false'); this.setAttribute('aria-label',(show?'Hide ':'Show ')+word);
-  }) }
-  eye($('lbEye2'),suP,'password'); eye($('lbEye3'),suC,'confirm password');
-  /* what they have typed in the email and password fields travels with them between log in and create an account */
-  var liU=$('lbUser'), liP=$('lbPass'), suE=$('lbSuEmail');
-  function link(a,b,cb){ a.addEventListener('input',function(){ b.value=a.value; if(cb) cb() }); b.addEventListener('input',function(){ a.value=b.value }) }
-  link(liU,suE); link(liP,suP,same);
-  function carry(toSignup){ if(toSignup){ suE.value=liU.value; suP.value=liP.value } else { liU.value=suE.value; liP.value=suP.value } same() }
-  [].forEach.call(form.querySelectorAll('input[name="kind"]'),function(r){   /* the name field follows the choice */
-    r.addEventListener('change',function(){ var biz=r.value==='business', nm=$('lbSuName');
-      nm.placeholder=biz?'company name':'first name'; nm.setAttribute('aria-label',biz?'Company name':'First name'); nm.setAttribute('autocomplete',biz?'organization':'given-name'); nm.name=biz?'company':'first-name' });
-  });
-  /* The login fields set the height the create-an-account steps are squeezed into, so their last buttons sit level with "forgot password?".
-     The form itself keeps the height of the tallest step, so the fields at the top do not move. */
-  function lbFit(){
-    if(!form.offsetWidth) return;
-    var st=form.querySelectorAll('.lb-step'), L, H=0, i;
-    form.classList.remove('fit'); form.style.minHeight='';
-    for(i=0;i<st.length;i++) st[i].style.height='';
-    L=st[0].offsetHeight;
-    for(i=0;i<st.length;i++) H=Math.max(H,st[i].offsetHeight);
-    form.style.minHeight=H+'px';
-    for(i=1;i<st.length;i++) st[i].style.height=L+'px';
-    form.classList.add('fit');
-    /* Rows are then placed by their visible centres: the first stays where it is, the last sits level with "forgot password?", the ones between are spaced evenly. */
-    var mid=function(el){ var r=el.getBoundingClientRect(); return (r.top+r.bottom)/2 }, fg=form.querySelector('.lb-alt .lb-submit');
-    [].forEach.call(form.querySelectorAll('.lb-step:not([data-step="login"])'),function(step){
-      var rows=[].slice.call(step.children), n=rows.length-1, k, c0, cF, btn=rows[n].querySelector('.lb-submit');
-      rows.forEach(function(r){ r.style.top='' });
-      if(!fg||!btn||n<2) return;
-      c0=mid(rows[0]); cF=mid(fg);
-      for(k=1;k<n;k++) rows[k].style.top=(c0+k*(cF-c0)/n-mid(rows[k]))+'px';
-      rows[n].style.top=(cF-mid(btn))+'px';
-    });
-  }
-  if(window.ResizeObserver){ var fitRO=new ResizeObserver(lbFit); fitRO.observe(form); fitRO.observe(form.querySelector('.lb-step')) }
-  window.addEventListener('resize',lbFit);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(lbFit);
-  form.addEventListener('keydown',function(e){   /* Enter does the live step's main action (the hidden login button would otherwise swallow it) */
-    if(e.key!=='Enter'||e.target.tagName!=='INPUT') return;
-    var st=form.getAttribute('data-step');
-    if(st==='su1'){ e.preventDefault(); $('lbSuNext').click() }
-    else if(st==='su2'){ e.preventDefault(); if(form.requestSubmit) form.requestSubmit($('lbSuSubmit')); else $('lbSuSubmit').click() }
-  });
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(form.getAttribute('data-step')!=='su2') return;
-    /* nothing to send it to yet: listen for this event when the account service exists */
-    var kind=form.querySelector('input[name="kind"]:checked');
-    window.dispatchEvent(new CustomEvent('bureau:signup',{detail:{email:$('lbSuEmail').value,password:suP.value,kind:kind?kind.value:'',name:$('lbSuName').value}}));
-  });
-  $('lbEye').addEventListener('click',function(){
-    var pw=$('lbPass'), show=pw.type==='password'; pw.type=show?'text':'password';
-    this.setAttribute('aria-pressed',show?'true':'false'); this.setAttribute('aria-label',show?'Hide password':'Show password');
-  });
-  $('lbGo').addEventListener('click',function(e){ e.preventDefault(); homeReturn=DIR; closeHome() });
-  $('lbMenu').addEventListener('pointerover',say); $('lbMenu').addEventListener('focusin',say);
-  $('lbMenu').addEventListener('pointerout',hush); $('lbMenu').addEventListener('focusout',hush);
-})();
 
-function route(){
-  saveSel();
-  var h=location.hash, m, wasHome=$('home').classList.contains('on');
-  if(h==='#/limit'){   /* preview of the search-limit lightbox: open index.html#/limit */
-    if(underHash===null){ renderSearch(); document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')}); document.body.classList.add('is-search'); $('v-search').classList.add('on'); underHash=DIR }
-    if(wasHome) showHome(false);
-    showWall(true); return;
-  }
-  if($('wall').classList.contains('on')) showWall(false);
-  if(isHomeHash(h)){
-    var firstOpen=(underHash===null);
-    if(underHash===null){ renderSearch(); document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')}); document.body.classList.add('is-search'); $('v-search').classList.add('on'); underHash=DIR; }
-    homeReturn=underHash;   /* × goes back to the page this was opened from */
-    if(!wasHome&&firstOpen){ var hm=$('home'); hm.classList.add('instant'); showHome(true); requestAnimationFrame(function(){requestAnimationFrame(function(){hm.classList.remove('instant')})}); firstOpen=false; return }
-    firstOpen=false; showHome(true); return;
-  }
-  if(wasHome){ showHome(false); if(h===underHash) return; }   /* closing back to the page that is already underneath: leave it (and its scroll position) untouched */
-  underHash=h;
-  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});
-  var view='search';
-  if(h==='#/results'){ if(keys(selCats).length<CONFIG.MIN_CATEGORIES){location.hash=DIR;return} view='results'; renderResults(); }
-  else if(m=h.match(/^#\/c\/(\d+)$/)){ view='profile'; renderProfile(+m[1]); }
-  else if(h==='#/saved'){ view='saved'; renderSaved(); }
-  else renderSearch();
-  if(view!=='search') $('goBtn').hidden=true;
-  document.body.classList.toggle('is-search',view==='search');
-  $('v-'+view).classList.add('on');
-  window.scrollTo(0,0);
-}
-/* the search page shows the footer at the end of its own scrolling pane */
-(function(){var f=document.querySelector('footer.foot');document.querySelector('.fields').appendChild(f.cloneNode(true))})();
-window.addEventListener('hashchange',route);
-loadSel();
-['pointerdown','keydown','touchstart','wheel'].forEach(function(ev){document.addEventListener(ev,touch,{capture:true,passive:true})});
-var _scrollT=0; document.addEventListener('scroll',function(){var n=Date.now(); if(n-_scrollT>5000){_scrollT=n; touch()}},{capture:true,passive:true});
-setInterval(checkExpiry,30000);
-$('resetBtn').addEventListener('click',function(){selCats={};selTags={};saveSel();renderSearch()});
-/* browser top bar: dark while the strip is in view, paper once it has scrolled away */
-(function(){var st=document.querySelector('.strip');function h(){document.documentElement.style.setProperty('--stripH',st.offsetHeight+'px')}h();addEventListener('resize',h);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(h)})();
-(function(){var m=document.getElementById('themeColor');function u(){m.setAttribute('content',(window.scrollY<36)?'#170006':'#FAFBE3')}addEventListener('scroll',u,{passive:true});addEventListener('hashchange',u);u()})();
-loadSheet(route);
-</script>
+    lightboxForm.querySelectorAll('input').forEach((input) => {
+      const evt = input.type === 'checkbox' ? 'change' : 'input';
+      input.addEventListener(evt, () => clearError(input));
+    });
+
+    lightboxForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let firstInvalid = null;
+
+      lightboxForm.querySelectorAll('[required]').forEach((input) => {
+        const isCheckbox = input.type === 'checkbox';
+        const invalid = isCheckbox ? !input.checked : input.value.trim() === '';
+        const wrapper = fieldWrapper(input);
+        if (!wrapper) return;
+
+        if (invalid) {
+          wrapper.classList.add('has-error');
+          const codeWrap = wrapper.querySelector('.code-input-wrap');
+          if (codeWrap) codeWrap.classList.add('has-error');
+          if (!firstInvalid) firstInvalid = input;
+        } else {
+          wrapper.classList.remove('has-error');
+          const codeWrap = wrapper.querySelector('.code-input-wrap');
+          if (codeWrap) codeWrap.classList.remove('has-error');
+        }
+      });
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      // All valid — assemble the payload with keys matching the Google Sheet
+      // column headers exactly, then send to Google Apps Script.
+      const payload = {
+        'TIMESTAMP': new Date().toISOString(),
+        'NAME': lightboxForm.querySelector('input[name="name"]').value.trim(),
+        'COUNTRY CODE': '+' + areaCodeInput.value.trim(),
+        'MOBILE NUMBER': lightboxForm.querySelector('input[name="number"]').value.trim(),
+        'CONSENT': true
+      };
+
+      // Show success immediately — don't wait on the network request.
+      // Disabling the button too is a second safeguard: even a very fast
+      // double-click can't fire this handler twice once it's disabled.
+      const submitBtn = lightboxForm.querySelector('.lightbox-submit');
+      if (submitBtn) submitBtn.disabled = true;
+
+      // On the mobile layout the lightbox is bottom-anchored, so if the
+      // form (tall) is simply swapped for the success message (short)
+      // the whole block collapses and re-anchors lower on screen,
+      // dragging the heading/copy down with it. Locking in the box's
+      // current height before hiding the form keeps the heading/copy
+      // exactly where they were, and lets the success message land in
+      // the space the form used to occupy (right where "Name" was).
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        lightboxContent.style.minHeight = lightboxContent.offsetHeight + 'px';
+      }
+      lightboxForm.style.display = 'none';
+      formSuccess.classList.add('is-visible');
+
+      // no-cors: Apps Script doesn't send CORS headers back, so the response
+      // is opaque — we can't read it, but the request still goes through.
+      // Fired without awaiting it, so a slow/cold-start Apps Script response
+      // can't hold up the UI.
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(payload)
+      }).catch((err) => console.error('Sign-up submit failed', err));
+    });
+
+    // ── Hairline weather icons, matched to Open-Meteo WMO weather codes ──
+    const ICONS = {
+      clear: 'clear',
+      moon: 'moon',
+      partlyCloudy: 'partlyCloudy',
+      partlyCloudyNight: 'partlyCloudyNight',
+      cloud: 'cloud',
+      fog: 'fog',
+      rain: 'rain',
+      snow: 'snow',
+      storm: 'storm'
+    };
+
+    function iconForCode(code, isDay) {
+      if (code === 0) return isDay ? ICONS.clear : ICONS.moon;
+      if ([1,2].includes(code)) return isDay ? ICONS.partlyCloudy : ICONS.partlyCloudyNight;
+      if (code === 3) return ICONS.cloud;
+      if ([45,48].includes(code)) return ICONS.fog;
+      if ([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)) return ICONS.rain;
+      if ([71,73,75,77,85,86].includes(code)) return ICONS.snow;
+      if ([95,96,99].includes(code)) return ICONS.storm;
+      return ICONS.cloud;
+    }
+
+    const LONDON = { lat: 51.5074, lon: -0.1278, tz: 'Europe/London' };
+    const panel = document.querySelector('.station');
+
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-GB', {
+        timeZone: LONDON.tz,
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      panel.querySelector('[data-time]').textContent = timeStr;
+      // Re-fit the time font-size to match the city label's width every tick —
+      // not just on load/resize — since different digits render at slightly
+      // different widths and the match would otherwise go stale between ticks.
+      // Guarded to only run after the initial reveal so it doesn't race the
+      // webfont-loading sequencing handled in initClockReveal() below.
+      if (panel.classList.contains('clock-ready')) {
+        matchStationRowWidths();
+      }
+    }
+
+    // City + time reveal: waits only on webfonts (needed so the width-match
+    // measures against real font metrics, not a fallback font), never on the
+    // weather fetch. This is what actually needs to happen "together" with
+    // the city row, since the time's font-size is derived from it.
+    async function initClockReveal() {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      matchStationRowWidths();
+      matchLeftColumnHeightToStation();
+      panel.classList.add('clock-ready');
+    }
+
+    async function updateWeather() {
+      try {
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LONDON.lat}&longitude=${LONDON.lon}&current=temperature_2m,weather_code,is_day`);
+        const data = await res.json();
+        const temp = Math.round(data.current.temperature_2m);
+        const code = data.current.weather_code;
+        const isDay = data.current.is_day === 1;
+        panel.querySelector('.station-meta').classList.remove('is-error');
+        const tempEl = panel.querySelector('[data-temp]');
+        tempEl.textContent = `${temp}°C`;
+        const iconName = iconForCode(code, isDay);
+        panel.querySelector('[data-icon]').innerHTML =
+          `<img src="icons/${iconName}.png" alt="" width="256" height="256" onerror="this.style.display='none'">`;
+      } catch (e) {
+        panel.querySelector('.station-meta').classList.add('is-error');
+        panel.querySelector('[data-temp]').textContent = '';
+        panel.querySelector('[data-icon]').innerHTML =
+          `<button type="button" class="station-refresh-btn" aria-label="Retry weather">
+             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+               <polyline points="1 4 1 10 7 10"/>
+               <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+             </svg>
+           </button>`;
+        const retryBtn = panel.querySelector('.station-refresh-btn');
+        if (retryBtn) retryBtn.addEventListener('click', updateWeather);
+      } finally {
+        // Same webfont-readiness guard as initClockReveal(), applied here so
+        // the weather row's icon/temperature width-match is also measured
+        // against real font metrics rather than a fallback font.
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        matchStationRowWidths();
+        matchLeftColumnHeightToStation();
+        panel.classList.add('is-ready');
+      }
+    }
+
+    updateClock();
+    initClockReveal();
+    updateWeather();
+    setInterval(updateClock, 1000);
+    // No periodic refresh — a failed fetch now shows a clickable retry icon
+    // instead (see the catch block above), which is a more direct fix for
+    // the one scenario this interval was actually covering.
+
+    // ── Force all three station rows (city/time/meta) to share the exact same width ──
+    function matchStationRowWidths() {
+      const cityEl = document.querySelector('.station-city');
+      const timeEl = document.querySelector('.station-time');
+      const metaEl = document.querySelector('.station-meta');
+      if (!cityEl || !timeEl || !metaEl) return;
+
+      // Reset any previous scaling before measuring fresh
+      timeEl.style.fontSize = '';
+      metaEl.style.fontSize = '';
+      const weatherRowEl = metaEl.closest('.station-row');
+      if (weatherRowEl) { weatherRowEl.style.height = ''; weatherRowEl.style.flexShrink = ''; }
+      const stationBox = document.getElementById('station');
+      if (stationBox) stationBox.style.width = '';
+
+      // ── PC only: scale the weather block down proportionally so LONDON is the same font size
+      //    as CONTACT, with the same letter-spacing, and make the block exactly as tall as the
+      //    contact block (rows spread to fill it), bottoms aligned. Everything is measured unscaled,
+      //    and the scale is applied at the very end of this function. ──
+      const stationEl = document.getElementById('station');
+      const isPC = window.matchMedia('(min-width: 761px) and (not ((orientation: landscape) and (max-height: 500px)))').matches;
+      let pcScale = 1;
+      cityEl.style.letterSpacing = '';
+      const contactBlockEl = document.querySelector('.contact-block');
+      if (contactBlockEl) contactBlockEl.style.gap = '';
+      if (stationEl) {
+        stationEl.style.transform = '';
+        stationEl.style.removeProperty('--pc-station-h');
+      }
+      if (isPC && stationEl) {
+        const contactCol = document.querySelector('.footer-col-left');
+        const contactLabel = document.querySelector('.contact-label');
+        if (contactCol && contactLabel) {
+          // PC only: make the contact block 10% taller by opening up the gaps between its rows
+          // evenly (text sizes unchanged). The weather block then matches this taller height.
+          const naturalH = contactCol.getBoundingClientRect().height;
+          const naturalScale = contactCol.offsetHeight ? naturalH / contactCol.offsetHeight : 1;
+          if (contactBlockEl && naturalH > 0) {
+            const rowGaps = Math.max(contactBlockEl.children.length - 1, 1);
+            const baseGap = parseFloat(getComputedStyle(contactBlockEl).rowGap) || 0;
+            const extraPerGap = (naturalH * 0.10) / rowGaps / naturalScale;
+            contactBlockEl.style.gap = (baseGap + extraPerGap) + 'px';
+          }
+          const contactH = contactCol.getBoundingClientRect().height;
+          const contactScale = contactCol.offsetHeight ? contactH / contactCol.offsetHeight : 1;
+          const contactFont = parseFloat(getComputedStyle(contactLabel).fontSize) * contactScale;
+          const contactSpacing = (parseFloat(getComputedStyle(contactLabel).letterSpacing) || 0) * contactScale;
+          const cityFont = parseFloat(getComputedStyle(cityEl).fontSize);
+          if (contactH > 0 && contactFont > 0 && cityFont > 0) {
+            pcScale = contactFont / cityFont;
+            cityEl.style.letterSpacing = (contactSpacing / pcScale) + 'px';
+            stationEl.style.setProperty('--pc-station-h', (contactH / pcScale) + 'px');
+          }
+        }
+      }
+
+      const cityWidth = cityEl.getBoundingClientRect().width;
+
+      const timeWidth = timeEl.getBoundingClientRect().width;
+      const timeFontSize = parseFloat(getComputedStyle(timeEl).fontSize);
+      if (timeWidth > 0) {
+        const newTimeSize = timeFontSize * (cityWidth / timeWidth);
+        timeEl.style.fontSize = newTimeSize + 'px';
+      }
+
+      // Error state ("weather update" note + retry icon): line the left edge of the note up
+      // with the left edge of LONDON by adjusting the gap between the note and the icon.
+      // (Right edge stays pinned: the icon already lines up with the right of LONDON.)
+      metaEl.style.gap = '';
+      if (metaEl.classList.contains('is-error')) {
+        const noteEl = metaEl.querySelector('[data-refresh-text]');
+        if (noteEl && noteEl.getClientRects().length) {
+          const baseGap = parseFloat(getComputedStyle(metaEl).gap) || 0;
+          const diff = cityEl.getBoundingClientRect().left - noteEl.getBoundingClientRect().left;
+          if (Math.abs(diff) > 0.5) metaEl.style.gap = Math.max(3, baseGap - diff) + 'px';
+        }
+      }
+
+      const metaIcon = metaEl.querySelector('.station-icon');
+      const metaTemp = metaEl.querySelector('[data-temp]');
+      if (metaIcon && metaTemp) {
+        const iconWidth = metaIcon.getBoundingClientRect().width;
+        const gapPx = parseFloat(getComputedStyle(metaEl).gap) || 0;
+        const tempWidth = metaTemp.getBoundingClientRect().width;
+        const tempFontSize = parseFloat(getComputedStyle(metaTemp).fontSize) || parseFloat(getComputedStyle(metaEl).fontSize);
+        const availableForText = cityWidth - iconWidth - gapPx;
+        if (tempWidth > 0 && availableForText > 0) {
+          let newTempSize = tempFontSize * (availableForText / tempWidth);
+          // Phone portrait only: the temperature is capped at 21px so narrow digits
+          // (e.g. "11°C") don't blow it up to the size of the time. It can still
+          // shrink below 20px if the text is ever too wide to fit the row.
+          const phonePortrait = window.innerWidth <= 760 &&
+            !window.matchMedia('(orientation: landscape) and (max-height: 500px)').matches;
+          if (phonePortrait) newTempSize = Math.min(newTempSize, 21);
+          // Phone landscape: same idea at the scaled-down size (21px x 10/15 = 14px), so the icon
+          // stays pinned left and the temperature right instead of the text filling the row.
+          const phoneLandscape = window.matchMedia('(orientation: landscape) and (max-height: 500px)').matches;
+          if (phoneLandscape) newTempSize = Math.min(newTempSize, 14);
+          // PC only: temperature +1px on screen (divided by the block's scale to get the CSS value)
+          if (isPC && pcScale > 0 && pcScale !== 1) newTempSize += 1 / pcScale;
+          metaTemp.style.fontSize = newTempSize + 'px';
+        }
+      }
+
+      // PC only: apply the proportional scale (keeps the existing 3px downward nudge)
+      if (isPC && stationEl && pcScale !== 1) {
+        stationEl.style.transform = 'translateY(3px) scale(' + pcScale + ')';
+      }
+    }
+
+    window.addEventListener('load', matchStationRowWidths);
+
+    // The very first measurement can run before the Typekit font
+    // ('owners-text') has actually finished loading — if it measures
+    // against the browser's fallback font instead, the font-size scale
+    // it calculates is wrong once the real font swaps in. Re-run once
+    // the real webfont is confirmed loaded to correct for that.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        matchStationRowWidths();
+        matchLeftColumnHeightToStation();
+      });
+    }
+
+    // Debounced instead of running on every single resize tick — rotating
+    // a phone fires a burst of resize events while the viewport is still
+    // mid-transition, and measuring during that burst risks writing an
+    // unstable font-size value.
+    let stationResizeTimer;
+    function scheduleMatchStationRowWidths() {
+      clearTimeout(stationResizeTimer);
+      stationResizeTimer = setTimeout(matchStationRowWidths, 250);
+    }
+    window.addEventListener('resize', scheduleMatchStationRowWidths);
+
+    // ── On mobile, centre the logo within the empty space between nav and footer.
+    //    On desktop, leave it to the default flex centering (dead-centre of the page). ──
+    function centreLogoInMainBlock() {
+      const logo = document.querySelector('img');
+      const nav = document.querySelector('.site-nav');
+      const footer = document.querySelector('.site-footer');
+      if (!logo || !nav || !footer) return;
+
+      const isPhone = window.innerWidth <= 760 ||
+        (window.matchMedia('(orientation: landscape)').matches && window.innerHeight <= 500);
+
+      const navBottom = nav.getBoundingClientRect().bottom;
+      const footerTop = footer.getBoundingClientRect().top;
+      const gapMid = navBottom + (footerTop - navBottom) / 2;
+
+      if (!isPhone) {
+        // Desktop: split the difference between dead-centre of the full
+        // viewport and the centre of the nav/footer gap.
+        const trueMid = window.innerHeight / 2;
+        const blendedMid = (trueMid + gapMid) / 2;
+
+        logo.style.position = 'fixed';
+        logo.style.left = '50%';
+        logo.style.top = blendedMid + 'px';
+        logo.style.transform = 'translate(-50%, -50%)';
+        return;
+      }
+
+      // 561-760px portrait: nudged 4px up (nav has 28px under its text, footer 20px above its text)
+      const nudge = (window.innerWidth >= 561 && window.innerWidth <= 760 &&
+        window.matchMedia('(orientation: portrait)').matches) ? -4 : 0;
+      logo.style.position = 'fixed';
+      logo.style.left = '50%';
+      logo.style.top = (gapMid + nudge) + 'px';
+      logo.style.transform = 'translate(-50%, -50%)';
+    }
+
+    window.addEventListener('load', centreLogoInMainBlock);
+    window.addEventListener('resize', centreLogoInMainBlock);
+    window.addEventListener('orientationchange', centreLogoInMainBlock);
+    setTimeout(centreLogoInMainBlock, 100);
+
+    // ── Phone portrait: keep the company description on exactly two lines ──
+    //    The CSS already sets a size that should fit; this measures the real rendered width
+    //    (the webfont can be a little wider or narrower than expected) and shrinks the text
+    //    just enough if the longer line would overflow. It never makes the text bigger than 15px.
+    function fitDescToTwoLines() {
+      const desc = document.querySelector('.footer-desc');
+      const footer = document.querySelector('.site-footer');
+      if (!desc || !footer) return;
+
+      desc.style.fontSize = '';   // start from the CSS size
+      if (!window.matchMedia('(max-width: 760px) and (orientation: portrait)').matches) return;
+
+      const cs = getComputedStyle(footer);
+      const available = footer.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const needed = desc.scrollWidth;
+      if (needed > available && needed > 0) {
+        const size = parseFloat(getComputedStyle(desc).fontSize);
+        desc.style.fontSize = (size * available / needed * 0.995) + 'px';
+      }
+    }
+
+    fitDescToTwoLines();
+    window.addEventListener('load', fitDescToTwoLines);
+    window.addEventListener('resize', fitDescToTwoLines);
+    window.addEventListener('orientationchange', () => setTimeout(fitDescToTwoLines, 300));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDescToTwoLines);
+
+    // ── Desktop only: match total height of (description + contact) to the weather block ──
+    function matchLeftColumnHeightToStation() {
+      const desc = document.querySelector('.footer-desc');
+      const contact = document.querySelector('.footer-col-left');
+      const station = document.querySelector('.station');
+      if (!desc || !contact || !station) return;
+
+      // Always clear any previously-written inline values FIRST, before the
+      // desktop-only check below. Rotating a phone to landscape can push its
+      // width over 760px, letting this function run and write a custom
+      // gap/margin for that wide layout — then rotating back to portrait
+      // (width <= 760) was hitting the early return below and leaving that
+      // leftover landscape-calculated spacing permanently baked in. This is
+      // the actual cause of the block appearing taller after rotating back.
+      desc.style.marginBottom = '';
+      station.style.gap = '';
+      station.style.height = '';
+
+      // Only phone landscape (compact footer) uses the matching below. Desktop has its own
+      // fixed weather height in CSS, and phone portrait stretches both blocks to the same row.
+      if (!window.matchMedia('(orientation: landscape) and (max-height: 500px)').matches) return;
+
+      // Phone landscape: the weather block is exactly as tall as the contact block, and both
+      // sit on the bottom of the footer, so their bottoms line up. The description is not
+      // touched, so it stays where it is. offsetHeight = the real layout height.
+      station.style.height = contact.offsetHeight + 'px';
+    }
+
+    window.addEventListener('load', matchLeftColumnHeightToStation);
+
+    let leftColumnResizeTimer;
+    function scheduleMatchLeftColumnHeightToStation() {
+      clearTimeout(leftColumnResizeTimer);
+      leftColumnResizeTimer = setTimeout(matchLeftColumnHeightToStation, 250);
+    }
+    window.addEventListener('resize', scheduleMatchLeftColumnHeightToStation);
+
+    // Settle delay after rotation, same reasoning as the station width matcher above.
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        matchStationRowWidths();
+        matchLeftColumnHeightToStation();
+      }, 300);
+    });
+
+  </script>
+
   <!-- ═══════════ Custom cursor: asterisk (experimental) ═══════════
        Mouse / trackpad only (phones and tablets are untouched).
        • Default: a solid ink asterisk (six club-shaped petals) exactly on the pointer, no lag.
@@ -1468,9 +1789,9 @@ loadSheet(route);
       document.body.appendChild(note);
       document.body.appendChild(cursor);
 
-      var ACTIVE_SEL = 'a, button:not([aria-disabled="true"]), [role="button"], summary, label, [data-cursor="active"]';
+      var ACTIVE_SEL = 'a, button, [role="button"], summary, label, [data-cursor="active"]';
       var NATIVE_SEL = 'input, textarea, select, [contenteditable=""], [contenteditable="true"]';
-      var DARK_SEL   = '.ticker, .lightbox-overlay, .strip';
+      var DARK_SEL   = '.ticker, .lightbox-overlay';
 
       var x = -100, y = -100, queued = false;
       var noteTarget = null, noteW = 0, noteH = 0;
